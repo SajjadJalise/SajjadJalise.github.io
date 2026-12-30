@@ -345,7 +345,7 @@
     player.armor -= absorbed;
     player.hp -= (n - absorbed);
     hurtFlash = 0.55; SFX.hurt();
-    if (player.hp <= 0) { player.hp = 0; state = 'dead'; say('YOU DIED'); }
+    if (player.hp <= 0) { player.hp = 0; state = 'dead'; say('YOU DIED'); if (window.__doomGameOver) window.__doomGameOver(kills); }
   }
   function shoot() {
     if (state !== 'playing' || player.cool > 0) return;
@@ -691,6 +691,7 @@
   }
   function begin() {
     audio();
+    if (state !== 'playing' && window.__doomScoreStart) window.__doomScoreStart();
     if (state === 'title') { state = 'playing'; say(message); }
     else if (state === 'dead') { reset(1); state = 'playing'; }
     else if (state === 'won') { reset(level + 1); state = 'playing'; }
