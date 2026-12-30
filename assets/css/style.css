@@ -292,3 +292,6 @@ main{display:block}
   .gh-counters div{border-bottom:1px solid rgba(255,255,255,.1)}
   .gh-cols{grid-template-columns:1fr}
 }
+.dos-container{width:100%;height:min(68vh,620px);background:#000;border:3px solid #2f81f7;position:relative}
+.doom-card .doom-note{margin-top:1rem}
+.doom-note a{color:#58a6ff}
