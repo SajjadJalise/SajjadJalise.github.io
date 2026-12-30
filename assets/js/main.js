@@ -582,13 +582,16 @@
   /* Site views counter, terminal style */
   var viewsEl = document.getElementById('viewsCount');
   if (viewsEl) {
-    fetch('https://abacus.jasoncameron.dev/hit/sajjadjalise.github.io/views')
+    function showViews(n) { viewsEl.textContent = '0x' + n.toString(16).toUpperCase().padStart(4, '0'); }
+    fetch('https://countapi.mileshilliard.com/api/v1/hit/sajjadjalise-views', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
-      .then(function (d) {
-        var n = (d && d.value) || 0;
-        viewsEl.textContent = '0x' + n.toString(16).toUpperCase().padStart(4, '0');
-      })
-      .catch(function () { viewsEl.textContent = '0x0000'; });
+      .then(function (d) { showViews((d && d.value) || 0); })
+      .catch(function () {
+        fetch('https://abacus.jasoncameron.dev/hit/sajjadjalise.github.io/views', { cache: 'no-store' })
+          .then(function (r) { return r.json(); })
+          .then(function (d) { showViews((d && d.value) || 0); })
+          .catch(function () { viewsEl.textContent = '0x0000'; });
+      });
   }
 
 
