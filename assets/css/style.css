@@ -374,8 +374,8 @@ body.powershell .term-chrome{background:#012456}
 /* ===== clearer mouse light (normal cursor, Sajjad 9 Dey) ===== */
 .spotlight{
   background:
-    radial-gradient(240px circle at var(--mx,50%) var(--my,20%),rgba(230,237,243,.17),transparent 70%),
-    radial-gradient(560px circle at var(--mx,50%) var(--my,20%),rgba(88,166,255,.10),transparent 68%);
+    radial-gradient(240px circle at var(--mx,50%) var(--my,20%),rgba(230,237,243,.10),transparent 70%),
+    radial-gradient(560px circle at var(--mx,50%) var(--my,20%),rgba(88,166,255,.05),transparent 68%);
 }
 
 /* ===== DOOM '93 hand-built raycaster ===== */
@@ -507,3 +507,5 @@ body{overflow-x:clip}
 .index-nav{width:100%}
 .index-nav a{width:auto;white-space:nowrap;overflow:hidden;text-overflow:clip}
 @media (max-width:560px){.index-nav{gap:.65rem .4rem;font-size:.82rem}.index-nav a span{margin-right:.3rem}.index-nav a:hover{transform:none}}
+
+.views-badge{float:right;margin-left:1rem;opacity:.85}.views-badge img{height:20px;vertical-align:middle}
