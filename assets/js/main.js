@@ -99,10 +99,10 @@
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (repos) {
       var list = document.getElementById('ghRepoList');
-      if (!repos || !repos.length) { list.innerHTML = '<p class="c-dim">No public repositories yet.</p>'; return; }
+      if (!repos || !repos.length) { list.innerHTML = '<a class="repo" href="https://github.com/SajjadJalise/SajjadJalise.github.io" target="_blank" rel="noopener"><span class="repo-name">SajjadJalise.github.io</span><span class="repo-meta">most used repository</span></a>'; return; }
       list.innerHTML = '';
       var langs = {};
-      repos.forEach(function (repo) {
+      repos.slice(0, 1).forEach(function (repo) {
         if (repo.language) langs[repo.language] = (langs[repo.language] || 0) + 1;
         var a = document.createElement('a');
         a.className = 'repo'; a.href = repo.html_url; a.target = '_blank'; a.rel = 'noopener';
