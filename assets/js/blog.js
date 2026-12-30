@@ -60,6 +60,62 @@
   }
 
   /* ---------- public blog section ---------- */
+
+  function translateChunk(text) {
+    return fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=fa&dt=t&q=' + encodeURIComponent(text))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        return (d[0] || []).map(function (seg) { return seg[0]; }).join('') || text;
+      })
+      .catch(function () {
+        return fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=en|fa')
+          .then(function (r) { return r.json(); })
+          .then(function (d) { return (d.responseData && d.responseData.translatedText) || text; });
+      });
+  }
+  function translatePost(btn) {
+    var body = btn.parentElement.querySelector('.post-body');
+    if (!body) return;
+    if (body.dataset.translated) {
+      body.innerHTML = body.dataset.original;
+      body.removeAttribute('dir'); body.style.textAlign = '';
+      delete body.dataset.translated;
+      btn.textContent = '[ ترجمه به فارسی ]';
+      return;
+    }
+    btn.disabled = true; btn.textContent = '[ در حال ترجمه… ]';
+    if (!body.dataset.original) body.dataset.original = body.innerHTML;
+    var nodes = Array.prototype.slice.call(body.querySelectorAll('p,h3,li,blockquote'));
+    var chain = Promise.resolve();
+    nodes.forEach(function (node) {
+      var text = node.textContent.trim();
+      if (!text || text.length < 2) return;
+      chain = chain.then(function () {
+        /* split long paragraphs into <450 char chunks */
+        var chunks = [], rest = text;
+        while (rest.length > 450) {
+          var cut = rest.lastIndexOf('. ', 450);
+          if (cut < 100) cut = 450;
+          chunks.push(rest.slice(0, cut + 1)); rest = rest.slice(cut + 1).trim();
+        }
+        chunks.push(rest);
+        var out = [];
+        var c2 = Promise.resolve();
+        chunks.forEach(function (ch) {
+          c2 = c2.then(function () { return translateChunk(ch).then(function (t) { out.push(t); }); });
+        });
+        return c2.then(function () { node.textContent = out.join(' '); });
+      });
+    });
+    chain.then(function () {
+      body.dataset.translated = '1';
+      body.setAttribute('dir', 'rtl'); body.style.textAlign = 'right';
+      btn.disabled = false; btn.textContent = '[ نمایش متن اصلی ]';
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = '[ ترجمه نشد — دوباره بزن ]';
+    });
+  }
+
   function renderPosts(posts) {
     posts = (posts || []).slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
     if (!listEl) return;
@@ -75,8 +131,12 @@
         '<summary><span class="post-date">' + esc(date) + '</span>' +
         '<span class="post-title">' + esc(p.title) + '</span>' +
         '<span class="post-tags">' + tags + '</span></summary>' +
+        '<button type="button" class="translate-btn">[ ترجمه به فارسی ]</button>' +
         '<div class="post-body">' + md(p.body || '') + '</div></details>';
     }).join('');
+    listEl.querySelectorAll('.translate-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () { translatePost(btn); });
+    });
     if (posts.length > 3) {
       var shownPosts = 3;
       var btn = document.createElement('button');
