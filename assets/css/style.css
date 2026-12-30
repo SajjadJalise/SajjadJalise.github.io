@@ -604,3 +604,5 @@ body.game-open{overflow:hidden!important}
 .term-dots i:nth-child(2){background:#fff!important}
 .term-dots i:nth-child(3){background:#8b949e!important}
 .term-win{display:none!important}
+
+mark.hl-search{background:#1f6feb;color:#fff;padding:0 .15em}
