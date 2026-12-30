@@ -25,3 +25,5 @@ Why am I doing this next to a full university term? Because I want two things at
 I have finished Weeks 0 and 1 of eleven. Arrays, algorithms, memory, data structures and the final project are still ahead. I will write here again when I get there.
 
 This is CS50. And this is only the beginning.
+
+S.J
