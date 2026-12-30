@@ -339,6 +339,7 @@
   function say(msg) { message = msg; messageT = 2.6; }
   function damagePlayer(n) {
     if (state !== 'playing') return;
+    n = Math.round(n);
     var absorbed = Math.min(player.armor, Math.round(n / 3));
     player.armor -= absorbed;
     player.hp -= (n - absorbed);
@@ -638,9 +639,9 @@
     ctx.fillStyle = 'rgba(0,0,0,.35)';
     for (var x = 0; x < W; x += 64) ctx.fillRect(x, VIEW, 2, H - VIEW);
     hudNum('AMMO', player.weapon === 'shotgun' ? player.shells : player.ammo, 26, '#e8c85a');
-    hudNum('HEALTH', player.hp + '%', 150, player.hp < 30 ? '#ff2a1e' : '#c81e1e');
+    hudNum('HEALTH', Math.round(player.hp) + '%', 150, player.hp < 30 ? '#ff2a1e' : '#c81e1e');
     drawFace(W / 2 - 22, VIEW + 14);
-    hudNum('ARMOR', player.armor + '%', 400, '#57a357');
+    hudNum('ARMOR', Math.round(player.armor) + '%', 400, '#57a357');
     ctx.textAlign = 'left'; ctx.font = 'bold 13px monospace'; ctx.fillStyle = '#9a8a72';
     ctx.fillText('KILLS', 540, VIEW + 24);
     ctx.font = 'bold 26px monospace'; ctx.fillStyle = '#e8ddc4';
@@ -662,10 +663,9 @@
     ctx.fillText("1 9 9 3", W / 2, 164);
     ctx.font = '15px monospace'; ctx.fillStyle = '#b8a888';
     ctx.fillText('a hand-built tribute — every pixel drawn by code', W / 2, 196);
-    if (Math.floor(performance.now() / 550) % 2 === 0) {
-      ctx.font = 'bold 19px monospace'; ctx.fillStyle = '#e8c85a';
-      ctx.fillText('PRESS ENTER', W / 2, 248);
-    }
+    ctx.font = 'bold 19px monospace';
+    ctx.fillStyle = 'rgba(232,200,90,' + (0.55 + 0.45 * Math.sin(performance.now() / 280)).toFixed(3) + ')';
+    ctx.fillText('PRESS ENTER', W / 2, 248);
     ctx.font = '13px monospace'; ctx.fillStyle = '#8a7a62';
     ctx.fillText('WASD / arrows move · mouse turns · click or CTRL fires', W / 2, 282);
     ctx.fillText('SPACE opens doors · SHIFT runs · kill them all, then EXIT', W / 2, 302);
