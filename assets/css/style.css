@@ -316,3 +316,41 @@ main{display:block}
 .dot-live{background:#2f81f7}
 .gh-cell.today{outline-color:#2f81f7}
 ::selection{background:#e6edf3;color:#000}
+
+/* ===== cleanup + signatures ===== */
+.pane{max-width:800px}
+.sec-label{font-size:.85rem;color:#8b949e;margin:0 0 1.2rem}
+.sec-label span{color:#e6edf3;margin-right:.8rem}
+.gh-counters strong{font-size:clamp(1.35rem,3vw,1.9rem)}
+.gh-counters div{padding:1rem .6rem}
+.palette{position:fixed;inset:0;z-index:130;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:flex-start;padding:12vh 1rem 1rem}
+.palette[hidden]{display:none}
+.palette-card{width:min(560px,100%);background:#0d1117;border:1px solid #30363d;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#paletteInput{width:100%;background:none;border:0;border-bottom:1px solid #30363d;outline:0;color:#fff;font-family:var(--mono);font-size:1rem;padding:1rem 1.2rem}
+#paletteList{list-style:none;margin:0;padding:.5rem;max-height:320px;overflow:auto}
+#paletteList li{padding:.65rem .8rem;color:#c9d1d9;cursor:pointer;font-size:.92rem;display:flex;justify-content:space-between;gap:1rem}
+#paletteList li small{color:#6e7681}
+#paletteList li.active{background:#161b22;color:#fff;box-shadow:inset 2px 0 0 #2f81f7}
+.palette-foot{margin:0;padding:.7rem 1.2rem;border-top:1px solid #21262d;color:#6e7681;font-size:.75rem}
+body.powershell{background:#012456}
+body.powershell .topbar{background:rgba(1,36,86,.9)}
+body.powershell .hero-term .console{background:rgba(1,36,86,.92)}
+body.powershell .term-chrome{background:#012456}
+#matrixRain{position:fixed;inset:0;z-index:125;pointer-events:none}
+
+/* ===== boot loader ===== */
+.boot{position:fixed;inset:0;z-index:200;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease,visibility .45s}
+.boot.done{opacity:0;visibility:hidden}
+.boot-inner{width:min(560px,88vw);font-size:.88rem}
+.boot-brand{color:#fff;font-weight:800;letter-spacing:.18em;font-size:1.05rem;margin:0 0 1.6rem}
+.boot-brand span{color:#8b949e}
+.boot-brand small{color:#6e7681;font-weight:400;letter-spacing:.05em}
+.boot-lines{min-height:9.5em;color:#8b949e;line-height:1.9}
+.boot-lines p{margin:0;white-space:pre-wrap}
+.boot-lines .ok{color:#e6edf3}
+.boot-lines .blue{color:#2f81f7}
+.boot-bar{height:14px;border:1px solid #30363d;margin:1.6rem 0 .8rem;padding:2px}
+.boot-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#e6edf3 0 10px,transparent 10px 13px);transition:width .12s linear}
+.boot-foot{margin:0;color:#6e7681;font-size:.8rem;display:flex;gap:.6rem}
+.boot-foot #bootPct{color:#fff;font-weight:700;min-width:3.2em}
+.boot-skip{margin-left:auto}
