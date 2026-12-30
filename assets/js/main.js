@@ -310,6 +310,7 @@
       print('  books     contact   whoami     ls [dir]');
       print('  cd <dir>  cat <file>  tree     pwd');
       print('  ls projects · ls blog · cat blog/<post>.md');
+      print('  search <word>  search blog titles + text');
       print('  clear     date');
       print('  ...and maybe a few that are not listed.');
     },
@@ -596,6 +597,7 @@
     { hidden: true, label: '> neofetch', hint: 'who is this machine?', run: function () { runCmd('neofetch'); } },
     { label: '> ls projects', hint: 'list my projects in the terminal', run: function () { runCmd('ls projects'); } },
     { label: '> ls blog', hint: 'list blog posts in the terminal', run: function () { runCmd('ls blog'); } },
+    { label: '> search blog', hint: 'search titles + text — type: search <word>', run: function () { runCmd('search'); } },
     { hidden: true, label: '> tree', hint: 'the whole workspace, as a tree', run: function () { runCmd('tree'); } },
     { hidden: true, label: '> fortune', hint: 'a small fortune', run: function () { runCmd('fortune'); } },
     { hidden: true, label: '> coffee', hint: 'brew one', run: function () { runCmd('coffee'); } },
@@ -641,7 +643,7 @@
     if (e.key === 'Escape') closePalette();
     if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = Math.min(filtered.length - 1, activeIdx + 1); renderPalette(); }
     if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = Math.max(0, activeIdx - 1); renderPalette(); }
-    if (e.key === 'Enter' && filtered[activeIdx]) { var it = filtered[activeIdx]; closePalette(); it.run(); }
+    if (e.key === 'Enter') { var q = paletteInput.value.trim(); if (/^search\s+\S/i.test(q)) { closePalette(); runCmd(q); } else if (filtered[activeIdx]) { var it = filtered[activeIdx]; closePalette(); it.run(); } }
   });
   paletteInput.addEventListener('input', function () {
     var q = paletteInput.value.toLowerCase();
