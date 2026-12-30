@@ -562,13 +562,9 @@
   var viewsEl = document.getElementById('viewsCount');
   if (viewsEl) {
     function showViews(n) { viewsEl.textContent = '0x' + n.toString(16).toUpperCase().padStart(4, '0'); }
-    fetch('https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fsajjadjalise.github.io&label=views', { cache: 'no-store' })
-      .then(function (r) { return r.text(); })
-      .then(function (svg) {
-        var m = svg.match(/VIEWS:\s*([0-9,]+)/i);
-        if (!m) throw new Error('no count');
-        showViews(parseInt(m[1].replace(/,/g, ''), 10));
-      })
+    fetch('https://sajjad-views.sajjadjalise.workers.dev/', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { showViews((d && d.value) || 0); })
       .catch(function () {
         fetch('https://countapi.mileshilliard.com/api/v1/hit/sajjadjalise-views', { cache: 'no-store' })
           .then(function (r) { return r.json(); })
@@ -596,4 +592,33 @@
       if (shown >= items.length) btn.remove(); else label();
     });
     document.querySelector('.projects').appendChild(btn);
+  })();
+
+
+  /* DOOM top records */
+  (function () {
+    var API = 'https://sajjad-views.sajjadjalise.workers.dev/scores';
+    var list = document.getElementById('doomTop');
+    var form = document.getElementById('doomScoreForm');
+    if (!list || !form) return;
+    function render(scores) {
+      list.innerHTML = scores && scores.length
+        ? scores.map(function (r) { var li = document.createElement('li'); li.textContent = r.name + ' — ' + r.score; return li.outerHTML; }).join('')
+        : '<li>no records yet — be the first</li>';
+    }
+    function load() {
+      fetch(API, { cache: 'no-store' }).then(function (r) { return r.json(); })
+        .then(function (d) { render(d.scores); })
+        .catch(function () { list.innerHTML = '<li>records unavailable</li>'; });
+    }
+    load();
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('doomName').value.trim();
+      var score = parseInt(document.getElementById('doomScore').value, 10) || 0;
+      if (!name) { document.getElementById('doomName').focus(); return; }
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, score: score }) })
+        .then(function (r) { return r.json(); }).then(function (d) { render(d.scores); form.reset(); })
+        .catch(function () {});
+    });
   })();
