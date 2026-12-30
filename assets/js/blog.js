@@ -81,10 +81,10 @@
       body.removeAttribute('dir'); body.style.textAlign = '';
       delete body.dataset.translated;
       var note0 = btn.parentElement.querySelector('.translate-note'); if (note0) note0.hidden = true;
-      btn.textContent = 'Fa';
+      btn.textContent = '[Fa]';
       return;
     }
-    btn.disabled = true; btn.textContent = '…';
+    btn.disabled = true; btn.textContent = '[…]';
     if (!body.dataset.original) body.dataset.original = body.innerHTML;
     var nodes = Array.prototype.slice.call(body.querySelectorAll('p,h3,li,blockquote'));
     var chain = Promise.resolve();
@@ -112,9 +112,9 @@
       body.dataset.translated = '1';
       body.setAttribute('dir', 'rtl'); body.style.textAlign = 'right';
       var note = btn.parentElement.querySelector('.translate-note'); if (note) note.hidden = false;
-      btn.disabled = false; btn.textContent = 'En';
+      btn.disabled = false; btn.textContent = '[En]';
     }).catch(function () {
-      btn.disabled = false; btn.textContent = '!Fa';
+      btn.disabled = false; btn.textContent = '[!Fa]';
     });
   }
 
@@ -133,7 +133,7 @@
         '<summary><span class="post-date">' + esc(date) + '</span>' +
         '<span class="post-title">' + esc(p.title) + '</span>' +
         '<span class="post-tags">' + tags + '</span>' +
-        '<button type="button" class="translate-btn" title="ترجمه به فارسی">Fa</button></summary>' +
+        '<button type="button" class="translate-btn" title="ترجمه به فارسی">[Fa]</button></summary>' +
         '<div class="post-body">' + md(p.body || '') + '</div>' +
         '<p class="translate-note" hidden>ترجمه به‌صورت خودکار برگردان فارسی شده</p></details>';
     }).join('');
