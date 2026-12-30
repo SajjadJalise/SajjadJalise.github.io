@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sajjad Jalise — Computer Engineering × Graphic Design</title>
+  <meta name="description" content="Sajjad Jalise is a Computer Engineering student at the University of Tehran and a graphic designer working with books, typography and publishing.">
+  <meta name="theme-color" content="#000844">
+  <meta property="og:title" content="Sajjad Jalise">
+  <meta property="og:description" content="Computer Engineering student & graphic designer. Books, typography, code.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sajjadjalise.github.io/">
+  <meta property="og:image" content="https://sajjadjalise.github.io/assets/images/portrait.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000844'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='28' fill='%23E5D8B8' text-anchor='middle'%3ESJ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <header class="topbar">
+    <button class="logo" id="logo" type="button" aria-label="SJ — Sajjad Jalise">
+      <span class="logo-s">S</span><span class="logo-j">J</span><span class="logo-dot">.</span>
+    </button>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#code">Code</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="top-meta">Qom, Iran <span aria-hidden="true">·</span> <span id="tehranTime">--:--</span></p>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="rule"></span> Computer Engineering × Graphic Design</p>
+        <h1 class="reveal">Sajjad<br><em>Jalise</em></h1>
+        <p class="subtitle reveal" aria-label="Computer Engineering student and graphic designer">
+          <span id="typed">Computer Engineering student</span><span class="caret" aria-hidden="true"></span>
+        </p>
+        <p class="intro reveal">
+          I study computer engineering at the University of Tehran and design
+          book covers, posters, bookmarks and publishing visuals. I am interested
+          in programming, artificial intelligence and typography — and in the
+          quiet place where a page of code and a page of a book start to resemble
+          each other.
+        </p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-solid" href="#work">View my work</a>
+          <a class="btn btn-line" href="#contact">Contact me</a>
+        </div>
+        <dl class="meta-row reveal">
+          <div><dt>University</dt><dd>University of Tehran, Farabi Branch</dd></div>
+          <div><dt>Publishing</dt><dd>Varraqan · Franklin-nameh</dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/SajjadJalise" target="_blank" rel="noopener">@SajjadJalise</a></dd></div>
+        </dl>
+      </div>
+
+      <figure class="portrait reveal">
+        <img src="assets/images/portrait.jpg" alt="Portrait of Sajjad Jalise" width="880" height="1100">
+        <figcaption><span>Fig. 01</span> The author, between engineering and typography.</figcaption>
+        <canvas id="codeWave" aria-hidden="true"></canvas>
+      </figure>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Books</span><i>✳</i><span>Typography</span><i>✳</i><span>Code</span><i>✳</i><span>Publishing</span><i>✳</i><span>Posters</span><i>✳</i><span>Python</span><i>✳</i>
+        <span>Books</span><i>✳</i><span>Typography</span><i>✳</i><span>Code</span><i>✳</i><span>Publishing</span><i>✳</i><span>Posters</span><i>✳</i><span>Python</span><i>✳</i>
+      </div>
+    </div>
+
+    <section class="section" id="about">
+      <header class="section-head reveal">
+        <p class="section-no">01</p>
+        <h2>About</h2>
+        <p class="section-note">~/about.txt</p>
+      </header>
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="focus-line reveal">I am a first-year Computer Engineering student at the University of Tehran, Farabi Branch, living in Qom.</p>
+          <p class="focus-line reveal">Outside the classroom I work with my father, Majid, on book design and publishing for <strong>Varraqan</strong> and <strong>Franklin-nameh</strong> — covers, bookmarks, pre-sale posters and the small printed details that make a book feel finished.</p>
+          <p class="focus-line reveal">My direction is simple: learn engineering properly, keep designing seriously, and let the two disciplines sharpen each other. Programming and artificial intelligence on one side; typography, print and publishing on the other.</p>
+        </div>
+        <aside class="terminal reveal" aria-label="A small terminal summary">
+          <div class="terminal-bar"><span></span><span></span><span></span><p>sajjad@ut: ~</p></div>
+          <pre><code><span class="t-prompt">$</span> whoami
+sajjad jalise
+<span class="t-prompt">$</span> cat focus.txt
+computer engineering
+graphic design · typography
+python · c · ai
+<span class="t-prompt">$</span> ls ~/currently-learning
+cs50x/  python/  figma/  german/
+<span class="t-prompt">$</span> <span class="t-caret"></span></code></pre>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <header class="section-head reveal">
+        <p class="section-no">02</p>
+        <h2>Selected work</h2>
+        <p class="section-note">Print &amp; publishing</p>
+      </header>
+
+      <article class="work-row reveal">
+        <p class="work-index">01</p>
+        <div class="work-main">
+          <h3>Varraqan</h3>
+          <p>Book design and publishing visuals created with my father — covers and the visual identity around the books.</p>
+        </div>
+        <p class="work-tag">Publishing design</p>
+      </article>
+
+      <article class="work-row reveal">
+        <p class="work-index">02</p>
+        <div class="work-main">
+          <h3>Franklin-nameh</h3>
+          <p>Cover, 16 × 5.5&nbsp;cm bookmark and pre-sale poster design for a book compiled by Majid Jalise.</p>
+        </div>
+        <p class="work-tag">Book campaign</p>
+      </article>
+
+      <article class="work-row reveal">
+        <p class="work-index">03</p>
+        <div class="work-main">
+          <h3>Python Exercises</h3>
+          <p>Programming practice and problem solving from my first semester — loops, functions and small programs, kept in public.</p>
+        </div>
+        <p class="work-tag"><a href="https://github.com/SajjadJalise/python_exercises" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </article>
+    </section>
+
+    <section class="section" id="code">
+      <header class="section-head reveal">
+        <p class="section-no">03</p>
+        <h2>Code, in public</h2>
+        <p class="section-note">Live from GitHub</p>
+      </header>
+
+      <div class="github-panel reveal">
+        <div class="github-stats">
+          <div><strong id="ghRepos">—</strong><span>public repositories</span></div>
+          <div><strong id="ghFollowers">—</strong><span>followers</span></div>
+          <div><strong id="ghFollowing">—</strong><span>following</span></div>
+          <a class="github-link" href="https://github.com/SajjadJalise" target="_blank" rel="noopener">github.com/SajjadJalise ↗</a>
+        </div>
+        <figure class="heatmap">
+          <img src="https://ghchart.rshah.org/000844/SajjadJalise" alt="Sajjad Jalise GitHub contribution graph" loading="lazy"
+               onerror="this.closest('.heatmap').style.display='none'">
+          <figcaption>Contribution graph — the dots I try to keep green, one commit at a time.</figcaption>
+        </figure>
+      </div>
+
+      <div class="skills reveal">
+        <div><h3>Programming</h3><p>Python · C</p></div>
+        <div><h3>Design</h3><p>Book covers · posters · typography</p></div>
+        <div><h3>Tools</h3><p>Figma · GitHub · HTML &amp; CSS</p></div>
+        <div><h3>Languages</h3><p>Persian · English · German in progress</p></div>
+      </div>
+    </section>
+
+    <section class="section currently">
+      <header class="section-head reveal">
+        <p class="section-no">04</p>
+        <h2>Currently</h2>
+        <p class="section-note">Term 1, in progress</p>
+      </header>
+      <ul class="currently-list">
+        <li class="reveal"><span>Studying</span> Programming basics, calculus, physics — first semester, University of Tehran.</li>
+        <li class="reveal"><span>Building</span> CS50x and daily Python practice; a public record of exercises on GitHub.</li>
+        <li class="reveal"><span>Designing</span> Covers and publishing visuals for Varraqan and Franklin-nameh.</li>
+        <li class="reveal"><span>Reading</span> Hard science fiction, and old Franklin / Pocket Books editions I collect and restore.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <p class="footer-eyebrow">Contact</p>
+    <h2>Let’s build something<br><em>worth reading.</em></h2>
+    <div class="footer-links">
+      <a href="mailto:sajjadjalise@ut.ac.ir">sajjadjalise@ut.ac.ir</a>
+      <a href="https://github.com/SajjadJalise" target="_blank" rel="noopener">github.com/SajjadJalise</a>
+    </div>
+    <div class="footer-base">
+      <p>© <span id="year">2026</span> Sajjad Jalise · Qom, Iran</p>
+      <p class="footer-hint">Set in serif &amp; mono. Built by hand, hosted on GitHub Pages.
+        <button class="knight" id="knight" type="button" aria-label="A small knight" title="♞">♞</button>
+      </p>
+    </div>
+  </footer>
+
+  <div class="chess-overlay" id="chessOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="chessTitle">
+    <div class="chess-card">
+      <header class="chess-head">
+        <div>
+          <p class="chess-eyebrow">You found it · Easter egg</p>
+          <h2 id="chessTitle">A quiet game of chess</h2>
+        </div>
+        <button class="chess-close" id="chessClose" type="button" aria-label="Close chess">×</button>
+      </header>
+      <p class="chess-status" id="chessStatus">Your move — you play White.</p>
+      <div class="chess-wrap">
+        <div class="chess-board" id="chessBoard" aria-label="Chess board"></div>
+        <aside class="chess-side">
+          <p class="chess-note">No account, no timer, no noise. Just you, the board, and a small opponent who thinks a couple of moves ahead.</p>
+          <div class="chess-actions">
+            <button type="button" id="chessNew">New game</button>
+            <button type="button" id="chessUndo">Undo</button>
+            <button type="button" id="chessFlip">Play Black</button>
+          </div>
+          <ol class="chess-moves" id="chessMoves" aria-label="Moves"></ol>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/chess.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
