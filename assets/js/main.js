@@ -162,7 +162,7 @@
       if (!shown) ol.innerHTML = '<li class="c-dim">No recent public activity.</li>';
     }).catch(function () {});
 
-  fetch('https://github-contributions-api.jogruber.de/v4/SajjadJalise?y=last')
+  fetch('https://github-contributions-api.jogruber.de/v4/SajjadJalise?y=last&_=' + Date.now(), {cache:'no-store'})
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (data) {
       var grid = document.getElementById('ghHeatGrid');
