@@ -12,6 +12,9 @@
   var REPO = 'SajjadJalise/SajjadJalise.github.io';
   var POSTS_PATH = 'assets/data/posts.json';
   var unlocked = false;
+  /* Sajjad's blog password, stored only as its SHA-256 hash. It opens the
+     editor UI; publishing still needs his GitHub token. */
+  var PRESET_HASH = 'e3c1939915d0f4dbfa0c085d9fae5b05833ab432f9e97bc856d93e1a6e9b0647';
   var attachments = []; /* {name, file, url, isImage} — uploaded on publish */
   var currentPosts = [];
   var editingSlug = null; /* null = new post, otherwise editing that post */
@@ -143,7 +146,10 @@
     for (var i = 0; i < text.length; i++) h = ((h << 5) + h + text.charCodeAt(i)) >>> 0;
     return Promise.resolve('fallback-' + h);
   }
-  function storedHash() { try { return localStorage.getItem('sj-blog-lock'); } catch (e) { return null; } }
+  function storedHash() {
+    if (PRESET_HASH) return PRESET_HASH;
+    try { return localStorage.getItem('sj-blog-lock'); } catch (e) { return null; }
+  }
 
   function showLock() {
     $('blogLock').hidden = false;
