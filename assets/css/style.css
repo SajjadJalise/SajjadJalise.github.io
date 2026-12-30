@@ -585,3 +585,4 @@ body.game-open{overflow:hidden!important}
 .code-block{overflow-x:hidden}
 .lines{min-width:0;font-size:clamp(.72rem,1.6vw,.92rem)}
 .lines li{white-space:pre-wrap;word-break:break-word;padding-left:4.6rem;text-indent:-4.6rem}
+.contact h2.contact-title em{color:#fff!important}
