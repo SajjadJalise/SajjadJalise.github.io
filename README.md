@@ -10,7 +10,7 @@ and graphic designer — books, typography and code.
 index.html              the page itself (text lives here)
 404.html                not-found page
 assets/
-  css/style.css         all styling: ivory paper, navy, antique gold
+  css/style.css         all styling: dark theme, black / white / blue / gray
   js/main.js            mouse light, scroll reveal, typed subtitle,
                         live GitHub numbers, code-drawn wave, Easter egg entry
   js/doom.js            the hidden Doom arcade game (raycast FPS, drawn with code)
