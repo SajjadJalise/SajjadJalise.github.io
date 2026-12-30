@@ -107,20 +107,45 @@
 
       <!-- CODE / GITHUB -->
       <section class="pane" id="code">
-        <p class="cmd reveal"><span class="prompt">sajjad@ut</span><span class="path">:~/sajjadjalise</span> <span class="dollar">$</span> git status --short</p>
-        <div class="git-panel reveal">
-          <div class="git-stats">
-            <div><strong id="ghRepos">—</strong><span>public repositories</span></div>
-            <div><strong id="ghFollowers">—</strong><span>followers</span></div>
-            <div><strong id="ghFollowing">—</strong><span>following</span></div>
-            <a class="git-link" href="https://github.com/SajjadJalise" target="_blank" rel="noopener">github.com/SajjadJalise ↗</a>
+        <p class="cmd reveal"><span class="prompt">sajjad@ut</span><span class="path">:~/sajjadjalise</span> <span class="dollar">$</span> git log --stat --live</p>
+
+        <div class="gh-head reveal">
+          <div>
+            <h2 class="gh-title">GitHub, live</h2>
+            <p class="gh-sub" id="ghBio">Computer Engineering Student at University of Tehran</p>
           </div>
-          <figure class="heatmap">
-            <img src="https://ghchart.rshah.org/2f81f7/SajjadJalise" alt="Sajjad Jalise GitHub contribution graph" loading="lazy"
-                 onerror="this.closest('.heatmap').style.display='none'">
-            <figcaption><span class="c-dim"># contribution graph — one commit at a time</span></figcaption>
-          </figure>
+          <a class="gh-open" href="https://github.com/SajjadJalise" target="_blank" rel="noopener">@SajjadJalise ↗</a>
         </div>
+
+        <div class="gh-counters reveal">
+          <div><strong data-count id="ghRepos">0</strong><span>repositories</span></div>
+          <div><strong data-count id="ghFollowers">0</strong><span>followers</span></div>
+          <div><strong data-count id="ghFollowing">0</strong><span>following</span></div>
+          <div><strong data-count id="ghTotal">0</strong><span>contributions · last year</span></div>
+          <div><strong data-count id="ghStreak">0</strong><span>day streak</span></div>
+        </div>
+
+        <figure class="gh-heat reveal">
+          <figcaption>
+            <span id="ghHeatTitle">Contribution activity</span>
+            <span class="gh-legend">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</span>
+          </figcaption>
+          <div class="gh-heat-scroll"><div class="gh-heat-grid" id="ghHeatGrid" role="img" aria-label="GitHub contribution heatmap for the last year"></div></div>
+          <p class="gh-heat-note" id="ghHeatNote">Loading live activity from GitHub…</p>
+        </figure>
+
+        <div class="gh-cols">
+          <div class="gh-box reveal">
+            <h3><span class="c-blue">$</span> ls ~/repositories</h3>
+            <div id="ghRepoList"><p class="c-dim">Loading repositories…</p></div>
+            <div class="gh-langs" id="ghLangs" aria-label="Languages"></div>
+          </div>
+          <div class="gh-box reveal">
+            <h3><span class="c-blue">$</span> git log --oneline -6</h3>
+            <ol class="gh-activity" id="ghActivity"><li class="c-dim">Loading recent activity…</li></ol>
+          </div>
+        </div>
+
         <div class="code-block reveal">
           <ol class="lines">
             <li><span class="tok-com"># stack</span></li>
