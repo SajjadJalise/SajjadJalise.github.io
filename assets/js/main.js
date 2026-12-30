@@ -368,6 +368,12 @@
     '.hidden': 'doom  pacman  mario  blog_admin  matrix'
   };
   function linux(raw) {
+
+    if (/^tell me a secret$/i.test(raw.trim()) || cmd === 'secret') {
+      var secrets = ['matrix','neofetch','fortune','coffee','42','read','quote','dance','make book','git status','sudo hire sajjad','theme powershell','doom','pacman','mario','random-post','konami','cowsay hello'];
+      print('🤫 psst… try: ' + secrets[Math.floor(Math.random()*secrets.length)]);
+      return true;
+    }
     var sb = raw.trim().match(/^search_blog\s*<([^>]*)>$/i) || raw.trim().match(/^search_blog\s+(.+)$/i);
     if (sb) {
       var q = sb[1].trim();
