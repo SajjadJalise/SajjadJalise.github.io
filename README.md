@@ -13,7 +13,7 @@ assets/
   css/style.css         all styling: dark theme, black / white / blue / gray
   js/main.js            mouse light, scroll reveal, typed subtitle,
                         live GitHub numbers, code-drawn wave, Easter egg entry
-  js/doom.js            the hidden Doom arcade game (raycast FPS, drawn with code)
+  js/doom.js            the hidden original DOOM shareware episode via js-dos
 ```
 
 ## Editing

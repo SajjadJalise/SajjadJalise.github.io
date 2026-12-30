@@ -62,7 +62,7 @@
         <div class="hero-links reveal">
           <a href="mailto:sajjadjalise@ut.ac.ir"><span>university</span> sajjadjalise@ut.ac.ir</a>
           <a href="mailto:sajjadjalise@gmail.com"><span>gmail</span> sajjadjalise@gmail.com</a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" id="linkedinLink"><span>linkedin</span> linkedin.com/in/sajjadjalise</a>
+          <a href="https://www.linkedin.com/in/sajjad-jalise" target="_blank" rel="noopener" id="linkedinLink"><span>linkedin</span> linkedin.com/in/sajjad-jalise</a>
           <a href="https://github.com/SajjadJalise" target="_blank" rel="noopener"><span>github</span> github.com/SajjadJalise</a>
         </div>
         <p class="hero-foot reveal">Qom, Iran · 34.64° N 50.87° E · <span id="year">2026</span> · scroll ↓</p>
@@ -174,7 +174,7 @@
         <div class="contact-links reveal">
           <a href="mailto:sajjadjalise@ut.ac.ir"><span class="c-dim">university →</span> sajjadjalise@ut.ac.ir</a>
           <a href="mailto:sajjadjalise@gmail.com"><span class="c-dim">gmail →</span> sajjadjalise@gmail.com</a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener"><span class="c-dim">linkedin →</span> linkedin.com/in/sajjadjalise</a>
+          <a href="https://www.linkedin.com/in/sajjad-jalise" target="_blank" rel="noopener"><span class="c-dim">linkedin →</span> linkedin.com/in/sajjad-jalise</a>
           <a href="https://github.com/SajjadJalise" target="_blank" rel="noopener"><span class="c-dim">github →</span> github.com/SajjadJalise</a>
         </div>
         <p class="signoff reveal"><span class="c-dim"># © <span id="year">2026</span> Sajjad Jalise · built by hand · hosted on GitHub Pages · no photo, only code</span>
@@ -194,38 +194,19 @@
     <span class="sb-lang">{ } HTML</span>
   </div>
 
-  <!-- doom easter egg -->
+  <!-- doom easter egg: the original 1993 shareware episode, via js-dos -->
   <div class="doom-overlay" id="doomOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="doomTitle">
     <div class="doom-card">
       <header class="doom-head">
         <div>
-          <p class="doom-eyebrow">$ ./hidden/doom — you found it</p>
-          <h2 id="doomTitle">DOOM <span>arcade</span></h2>
+          <p class="doom-eyebrow">C:\sajjad&gt; doom.exe — you found it</p>
+          <h2 id="doomTitle">DOOM <span>1993 · shareware episode</span></h2>
         </div>
         <button class="doom-close" id="doomClose" type="button" aria-label="Close Doom">×</button>
       </header>
-      <p class="doom-status" id="doomStatus">Click the screen to play — WASD to move, mouse to aim, click or Space to fire.</p>
-      <div class="doom-wrap">
-        <div class="doom-screen">
-          <canvas id="doomCanvas" width="960" height="540" aria-label="Doom arcade game screen"></canvas>
-          <div class="doom-touch" aria-hidden="false">
-            <button type="button" data-key="left" aria-label="Turn left">◀</button>
-            <button type="button" data-key="forward" aria-label="Move forward">▲</button>
-            <button type="button" data-key="right" aria-label="Turn right">▶</button>
-            <button type="button" data-key="fire" class="doom-fire" aria-label="Fire">FIRE</button>
-          </div>
-        </div>
-        <aside class="doom-side">
-          <p class="doom-note">A tiny raycast tribute to the original arcade shooter, drawn entirely with code in black, white, blue and gray. Survive the waves.</p>
-          <div class="doom-actions">
-            <button type="button" id="doomNew">New game</button>
-            <button type="button" id="doomRestart">Restart wave</button>
-            <button type="button" id="doomPause">Pause</button>
-          </div>
-          <ul class="doom-log" id="doomLog" aria-label="Game log"></ul>
-          <p class="doom-keys">W A S D / arrows — move<br>Mouse — aim · Click / Space — fire<br>Shift — run · R — restart</p>
-        </aside>
-      </div>
+      <p class="doom-status" id="doomStatus">The original game, running in DOSBox inside your browser. Click the screen, then: arrows / WASD move · Ctrl fire · Space use · Shift run · Esc menu.</p>
+      <div id="dosContainer" class="dos-container"></div>
+      <p class="doom-note">DOOM shareware v1.9 (id Software, 1993) — Episode One: Knee-Deep in the Dead, freely distributable. Emulated with <a href="https://js-dos.com/" target="_blank" rel="noopener">js-dos</a>; loads on demand, nothing downloads until you open this.</p>
     </div>
   </div>
 
