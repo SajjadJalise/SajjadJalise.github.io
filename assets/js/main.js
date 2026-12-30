@@ -334,6 +334,7 @@
     'theme cmd': function () { document.body.classList.remove('powershell'); print('theme: cmd (black).'); },
     doom: function () { print('☠ opening .hidden/doom …'); setTimeout(openDoom, 450); },
     pacman: function () { print('● opening .hidden/pacman … waka waka'); setTimeout(openPac, 450); },
+    mario: function () { print('🍄 opening .hidden/mario … let\'s-a go'); setTimeout(openMario, 450); },
     blog: function () { print('opening blog/ …'); go('blog'); },
     blog_admin: function () {
       print('opening .hidden/blog_admin … password required.');
@@ -650,6 +651,69 @@
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: name, score: pacFinalScore })
     }).then(loadPacTop).catch(loadPacTop);
+  });
+
+
+  var marioOverlay = document.getElementById('marioOverlay');
+  function openMario() {
+    if (!marioOverlay) return;
+    marioOverlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (window.SajjadMario) window.SajjadMario.start();
+    loadMarioTop();
+  }
+  function closeMario() {
+    if (!marioOverlay) return;
+    marioOverlay.hidden = true;
+    document.body.style.overflow = '';
+    if (window.SajjadMario) window.SajjadMario.stop();
+  }
+  var marioClose = document.getElementById('marioClose');
+  if (marioClose) marioClose.addEventListener('click', closeMario);
+  if (marioOverlay) marioOverlay.addEventListener('click', function (e) { if (e.target === marioOverlay) closeMario(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && marioOverlay && !marioOverlay.hidden) closeMario();
+  });
+  var marioFinalScore = null;
+  window.__marioGameOver = function (score) {
+    marioFinalScore = score;
+    var el = document.getElementById('marioTimer');
+    if (el) el.textContent = 'score: ' + score;
+    var again = document.getElementById('marioAgain');
+    if (again) again.hidden = false;
+    var nameEl = document.getElementById('marioName');
+    if (nameEl) { nameEl.placeholder = 'game over — your name'; nameEl.focus(); }
+  };
+  var marioAgain = document.getElementById('marioAgain');
+  if (marioAgain) marioAgain.addEventListener('click', function () {
+    marioAgain.hidden = true; marioFinalScore = null;
+    if (window.SajjadMario) window.SajjadMario.restart();
+  });
+  function loadMarioTop() {
+    var list = document.getElementById('marioTop');
+    if (!list) return;
+    fetch('https://sajjad-views.sajjadjalise.workers.dev/scores?game=mario')
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        list.innerHTML = '';
+        (d.scores || []).slice(0, 3).forEach(function (s) {
+          var li = document.createElement('li');
+          li.textContent = s.name + ' — ' + s.score;
+          list.appendChild(li);
+        });
+        if (!list.children.length) list.innerHTML = '<li>no records yet — be the first</li>';
+      })
+      .catch(function () { list.innerHTML = '<li>records unavailable right now</li>'; });
+  }
+  var marioForm = document.getElementById('marioScoreForm');
+  if (marioForm) marioForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('marioName').value.trim();
+    if (!name || marioFinalScore == null) return;
+    fetch('https://sajjad-views.sajjadjalise.workers.dev/scores?game=mario', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name, score: marioFinalScore })
+    }).then(loadMarioTop).catch(loadMarioTop);
   });
 
   /* DOOM top records */
