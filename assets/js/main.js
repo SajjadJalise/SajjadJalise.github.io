@@ -252,7 +252,7 @@
       var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'assets/doom/js-dos.css'; document.head.appendChild(css);
       var js = document.createElement('script'); js.src = 'assets/doom/js-dos.js';
       js.onload = function () {
-        Dos(document.getElementById('doomDos'), { url: 'assets/doom/doom.jsdos', pathPrefix: 'assets/doom/emulators/', autoStart: true });
+        Dos(document.getElementById('doomDos'), { url: 'assets/doom/doom.jsdos', pathPrefix: 'assets/doom/emulators/', autoStart: true }).then(function () { if (window.__doomScoreStart) window.__doomScoreStart(); });
       };
       document.head.appendChild(js);
     }
@@ -603,7 +603,7 @@
     if (!list || !form) return;
     function render(scores) {
       list.innerHTML = scores && scores.length
-        ? scores.map(function (r) { var li = document.createElement('li'); li.textContent = r.name + ' — ' + r.score; return li.outerHTML; }).join('')
+        ? scores.map(function (r) { var li = document.createElement('li'); li.textContent = r.name + ' — ' + r.score + 's'; return li.outerHTML; }).join('')
         : '<li>no records yet — be the first</li>';
     }
     function load() {
@@ -612,13 +612,20 @@
         .catch(function () { list.innerHTML = '<li>records unavailable</li>'; });
     }
     load();
+    var startedAt = null, timerEl = document.getElementById('doomTimer');
+    window.__doomScoreStart = function () {
+      startedAt = Date.now();
+      setInterval(function () {
+        if (startedAt && timerEl) timerEl.textContent = 'score: ' + Math.floor((Date.now() - startedAt) / 1000) + 's';
+      }, 500);
+    };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = document.getElementById('doomName').value.trim();
-      var score = parseInt(document.getElementById('doomScore').value, 10) || 0;
+      var score = startedAt ? Math.floor((Date.now() - startedAt) / 1000) : 0;
       if (!name) { document.getElementById('doomName').focus(); return; }
       fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, score: score }) })
-        .then(function (r) { return r.json(); }).then(function (d) { render(d.scores); form.reset(); })
+        .then(function (r) { return r.json(); }).then(function (d) { render(d.scores); form.reset(); startedAt = Date.now(); })
         .catch(function () {});
     });
   })();
