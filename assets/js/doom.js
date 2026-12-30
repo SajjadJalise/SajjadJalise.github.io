@@ -11,6 +11,12 @@
   var ctx = canvas.getContext('2d');
   var W = 640, H = 400, VIEW = 320; /* 320x200 soul, doubled */
   ctx.imageSmoothingEnabled = false;
+  /* original 1993 graphics, extracted from Sajjad's own DOOM1.WAD */
+  var IMG = {};
+  ['startan3','brown96','browngrn','tekwall4','door3','exitdoor','trooa1','troob1','possa1','possb1','sarga1','sargb1','pisga0','pisgb0','shtga0','shtgb0','stbar','stfst01','titlepic','media0','clipa0','arm1a0','bal1a0','floor4_8','ceil3_5'].forEach(function (n) {
+    var im = new Image(); im.src = 'assets/doom-img/' + n + '.png'; IMG[n] = im;
+  });
+  function ready(im) { return im && im.complete && im.naturalWidth > 0; }
 
   /* ---------------- map ---------------- */
   /* 1 tech wall · 2 brick · 3 marble · 4 nukage trim · 5 door · 6 exit */
@@ -345,7 +351,7 @@
     player.armor -= absorbed;
     player.hp -= (n - absorbed);
     hurtFlash = 0.55; SFX.hurt();
-    if (player.hp <= 0) { player.hp = 0; state = 'dead'; say('YOU DIED'); if (window.__doomGameOver) window.__doomGameOver(kills); }
+    if (player.hp <= 0) { player.hp = 0; state = 'dead'; say('GAME OVER'); if (window.__doomGameOver) window.__doomGameOver(kills); }
   }
   function shoot() {
     if (state !== 'playing' || player.cool > 0) return;
@@ -505,7 +511,9 @@
       var h = Math.min(VIEW * 2.2, VIEW / Math.max(dist, 0.05));
       var y0 = (VIEW - h) / 2;
       var tex = TEX[hit.tile] || TEX['1'];
-      ctx.drawImage(tex, Math.min(63, hit.frac * 64), 0, 1, 64, col * 2, y0, 2, h);
+      var realTex = {'1':IMG.startan3,'2':IMG.brown96,'3':IMG.browngrn,'4':IMG.tekwall4,'5':IMG.door3,'6':IMG.exitdoor}[hit.tile];
+      if (ready(realTex)) tex = realTex;
+      ctx.drawImage(tex, Math.min(tex.width - 1, hit.frac * tex.width), 0, 1, tex.height, col * 2, y0, 2, h);
       var shade = Math.min(0.78, dist / 11) + (hit.side ? 0.16 : 0);
       ctx.fillStyle = 'rgba(5,2,0,' + shade.toFixed(3) + ')';
       ctx.fillRect(col * 2, y0, 2, h);
@@ -513,11 +521,12 @@
 
     /* sprites, far to near, occluded by the wall depth buffer */
     var sprites = [];
-    pickups.forEach(function (p) { if (!p.taken) sprites.push({ img: PICK[p.kind], x: p.x, y: p.y, scale: 0.34, lift: 0.62 }); });
-    projectiles.forEach(function (p) { sprites.push({ img: PICK.fireball, x: p.x, y: p.y, scale: 0.3, lift: 0.32 }); });
+    pickups.forEach(function (p) { if (!p.taken) { var rp = { health: IMG.media0, ammo: IMG.clipa0, armor: IMG.arm1a0, shotgun: IMG.clipa0 }[p.kind]; sprites.push({ img: ready(rp) ? rp : PICK[p.kind], x: p.x, y: p.y, scale: 0.34, lift: 0.62 }); } });
+    projectiles.forEach(function (p) { sprites.push({ img: ready(IMG.bal1a0) ? IMG.bal1a0 : PICK.fireball, x: p.x, y: p.y, scale: 0.3, lift: 0.32 }); });
     enemies.forEach(function (e) {
       if (!e.alive && e.deathT > 1.6) return;
-      sprites.push({ img: SPR[e.kind][e.hurtT > 0 ? 2 : e.frame], x: e.x, y: e.y,
+      var realSpr = { imp: [IMG.trooa1, IMG.troob1], zombie: [IMG.possa1, IMG.possb1], pinky: [IMG.sarga1, IMG.sargb1], caco: [IMG.sarga1, IMG.sargb1] }[e.kind];
+      sprites.push({ img: ready(realSpr[e.frame]) ? realSpr[e.frame] : SPR[e.kind][e.hurtT > 0 ? 2 : e.frame], x: e.x, y: e.y,
                      scale: e.kind === 'caco' ? 0.82 : 0.92,
                      lift: e.kind === 'caco' ? 0.1 + Math.sin(performance.now() / 300 + e.x) * 0.04 : 0,
                      dead: !e.alive, deathT: e.deathT });
@@ -535,14 +544,15 @@
       var cx = W / 2 + Math.tan(diff) / Math.tan(fov / 2) * W / 2;
       var floorY = VIEW / 2 + VIEW / (2 * s.d);
       var y0 = floorY - size - s.lift * VIEW / s.d;
-      var x0 = cx - size / 2;
+      var sw = size * s.img.width / s.img.height;
+      var x0 = cx - sw / 2;
       var shade = Math.min(0.65, s.d / 13);
-      for (var sx = 0; sx < size; sx += 2) {
+      for (var sx = 0; sx < sw; sx += 2) {
         var screenX = x0 + sx;
         var colIdx = Math.floor(screenX / 2);
         if (colIdx < 0 || colIdx >= W / 2) continue;
         if (zbuf[colIdx] < s.d - 0.25) continue;
-        ctx.drawImage(s.img, sx / size * s.img.width, 0, Math.max(1, 2 / size * s.img.width),
+        ctx.drawImage(s.img, sx / sw * s.img.width, 0, Math.max(1, 2 / sw * s.img.width),
                       s.img.height, screenX, y0, 2, size);
         ctx.fillStyle = 'rgba(5,2,0,' + shade.toFixed(3) + ')';
         ctx.fillRect(screenX, y0, 2, size);
@@ -571,11 +581,18 @@
       ctx.fillStyle = '#e8c85a'; ctx.fillText(message, W / 2, 30);
     }
     if (state === 'title') drawTitle();
-    if (state === 'dead') drawEnd('YOU DIED', 'press ENTER to try again');
+    if (state === 'dead') drawEnd('GAME OVER', 'kills ' + kills + ' / ' + totalKills + ' · write your name below · ENTER to try again');
     if (state === 'won') drawEnd('LEVEL CLEARED', 'kills ' + kills + ' / ' + totalKills + ' · ENTER for level ' + (level + 1));
   }
 
   function drawWeapon() {
+    var wimg = player.weapon === 'shotgun' ? (player.cool > 0.18 ? IMG.shtgb0 : IMG.shtga0) : (player.cool > 0.12 ? IMG.pisgb0 : IMG.pisga0);
+    if (ready(wimg)) {
+      var scale = 3.4, ww = wimg.width * scale, wh = wimg.height * scale;
+      var bobX2 = Math.sin(bobT) * 7, bobY2 = Math.abs(Math.cos(bobT)) * 6;
+      ctx.drawImage(wimg, W / 2 - ww / 2 + bobX2, VIEW - wh + 14 + bobY2, ww, wh);
+      return;
+    }
     var bobX = Math.sin(bobT) * 7, bobY = Math.abs(Math.cos(bobT)) * 6;
     var recoil = player.cool > 0 ? Math.min(16, player.cool * 34) : 0;
     var cx = W / 2 + bobX, base = VIEW + 6 + bobY + recoil;
@@ -635,6 +652,17 @@
     ctx.fillText(String(value), x, VIEW + 60);
   }
   function drawHud() {
+    if (ready(IMG.stbar)) {
+      ctx.drawImage(IMG.stbar, 0, VIEW, W, H - VIEW);
+      if (ready(IMG.stfst01)) ctx.drawImage(IMG.stfst01, W / 2 - 24, VIEW + 8, 48, 58);
+      ctx.textAlign = 'right'; ctx.font = 'bold 44px monospace'; ctx.fillStyle = '#c81e1e';
+      ctx.fillText(String(player.weapon === 'shotgun' ? player.shells : player.ammo), 118, VIEW + 56);
+      ctx.fillText(Math.round(player.hp) + '%', 300, VIEW + 56);
+      ctx.fillText(Math.round(player.armor) + '%', 512, VIEW + 56);
+      ctx.font = 'bold 20px monospace'; ctx.fillStyle = '#e8ddc4'; ctx.textAlign = 'left';
+      ctx.fillText(kills + '/' + totalKills, 548, VIEW + 34);
+      return;
+    }
     ctx.fillStyle = '#241d16'; ctx.fillRect(0, VIEW, W, H - VIEW);
     ctx.fillStyle = '#4a3d2c'; ctx.fillRect(0, VIEW, W, 3);
     ctx.fillStyle = 'rgba(0,0,0,.35)';
@@ -653,12 +681,20 @@
     ctx.fillText('2 SHOTGUN', 110, VIEW + 76);
   }
   function drawTitle() {
+    if (ready(IMG.titlepic)) {
+      ctx.drawImage(IMG.titlepic, 0, 0, W, VIEW);
+      ctx.textAlign = 'center'; ctx.font = 'bold 20px monospace';
+      ctx.fillStyle = 'rgba(0,0,0,.75)'; ctx.fillRect(W / 2 - 150, VIEW - 42, 300, 30);
+      ctx.fillStyle = 'rgba(255,220,90,' + (0.6 + 0.4 * Math.sin(performance.now() / 280)).toFixed(3) + ')';
+      ctx.fillText('PRESS ENTER', W / 2, VIEW - 20);
+      return;
+    }
     ctx.fillStyle = 'rgba(10,2,2,.72)'; ctx.fillRect(0, 0, W, VIEW);
     ctx.textAlign = 'center';
     ctx.font = 'bold 96px monospace';
     ctx.fillStyle = '#3a0606'; ctx.fillText('DOOM', W / 2 + 5, 137);
     var grad = ctx.createLinearGradient(0, 50, 0, 140);
-    grad.addColorStop(0, '#ffb03a'); grad.addColorStop(0.55, '#c81e1e'); grad.addColorStop(1, '#5e0a0a');
+    grad.addColorStop(0, '#f8e8c8'); grad.addColorStop(0.28, '#c8a028'); grad.addColorStop(0.52, '#8a1414'); grad.addColorStop(0.78, '#c81e1e'); grad.addColorStop(1, '#3a0606');
     ctx.fillStyle = grad; ctx.fillText('DOOM', W / 2, 132);
     ctx.font = 'bold 19px monospace'; ctx.fillStyle = '#e8ddc4';
     ctx.fillText("1 9 9 3", W / 2, 164);
@@ -672,10 +708,14 @@
     ctx.fillText('SPACE opens doors · SHIFT runs · kill them all, then EXIT', W / 2, 302);
   }
   function drawEnd(title, sub) {
-    ctx.fillStyle = state === 'dead' ? 'rgba(90,0,0,.55)' : 'rgba(0,40,0,.5)';
+    ctx.fillStyle = state === 'dead' ? 'rgba(70,0,0,.72)' : 'rgba(0,40,0,.5)';
     ctx.fillRect(0, 0, W, VIEW);
     ctx.textAlign = 'center';
-    ctx.font = 'bold 54px monospace'; ctx.fillStyle = '#f0e6d2';
+    ctx.font = 'bold 72px monospace';
+    ctx.fillStyle = '#200404'; ctx.fillText(title, W / 2 + 4, 154);
+    var g2 = ctx.createLinearGradient(0, 90, 0, 155);
+    g2.addColorStop(0, '#ffb03a'); g2.addColorStop(0.55, '#c81e1e'); g2.addColorStop(1, '#5e0a0a');
+    ctx.fillStyle = state === 'dead' ? g2 : '#f0e6d2';
     ctx.fillText(title, W / 2, 150);
     ctx.font = '16px monospace'; ctx.fillStyle = '#e8c85a';
     ctx.fillText(sub, W / 2, 192);
@@ -760,6 +800,10 @@
       if (running) return;
       running = true; lastT = performance.now();
       raf = requestAnimationFrame(frame);
+    },
+    restart: function () {
+      reset(1); state = 'playing'; say(message);
+      if (window.__doomScoreStart) window.__doomScoreStart();
     },
     stop: function () {
       running = false;

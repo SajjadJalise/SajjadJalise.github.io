@@ -616,9 +616,15 @@
       var secs = startedAt ? Math.floor((Date.now() - startedAt) / 1000) : 0;
       window.__doomFinalScore = kills * 100 + secs;
       if (timerEl) timerEl.textContent = 'score: ' + window.__doomFinalScore;
+      var again = document.getElementById('doomAgain'); if (again) again.hidden = false;
       var nameEl = document.getElementById('doomName');
       if (nameEl) { nameEl.placeholder = 'you died — your name'; nameEl.focus(); }
     };
+    var againBtn = document.getElementById('doomAgain');
+    if (againBtn) againBtn.addEventListener('click', function () {
+      againBtn.hidden = true;
+      if (window.SajjadDoom) window.SajjadDoom.restart();
+    });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = document.getElementById('doomName').value.trim();
