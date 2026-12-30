@@ -61,6 +61,7 @@
 
   /* ---------- public blog section ---------- */
   function renderPosts(posts) {
+    posts = (posts || []).slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
     if (!listEl) return;
     if (!posts || !posts.length) {
       listEl.innerHTML = '<p class="blog-empty"><span class="c-dim">total 0</span> — no posts yet. ' +

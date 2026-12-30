@@ -564,9 +564,9 @@
         var center = r.top + r.height / 2;
         var p = (center - vh / 2) / vh;
         if (p > 1) p = 1; if (p < -1) p = -1;
-        var lean = (-p * 2.2).toFixed(2);
-        var shift = (p * 8).toFixed(1);
-        var soft = Math.abs(p) > 0.55 ? ((Math.abs(p) - 0.55) * 1.4).toFixed(2) : 0;
+        var lean = (-p * 4.5).toFixed(2);
+        var shift = (p * 16).toFixed(1);
+        var soft = Math.abs(p) > 0.55 ? ((Math.abs(p) - 0.45) * 2.2).toFixed(2) : 0;
         el.style.transform = 'perspective(1200px) rotateX(' + lean + 'deg) translateY(' + shift + 'px)';
         el.style.filter = soft > 0 ? 'blur(' + soft + 'px)' : '';
       });
@@ -576,4 +576,18 @@
     }, { passive: true });
     window.addEventListener('resize', tiltUpdate);
     tiltUpdate();
+  }
+
+
+  /* Site views counter, terminal style */
+  var viewsEl = document.getElementById('viewsCount');
+  if (viewsEl) {
+    fetch('https://komarev.com/ghpvc/?username=SajjadJalise-site&label=views&color=333333&style=flat')
+      .then(function (r) { return r.text(); })
+      .then(function (svg) {
+        var nums = svg.match(/>(\d[\d,]*)</g) || [];
+        var last = nums.length ? nums[nums.length - 1].replace(/[<>,]/g, '') : '';
+        viewsEl.textContent = last || '0';
+      })
+      .catch(function () { viewsEl.textContent = '—'; });
   }
