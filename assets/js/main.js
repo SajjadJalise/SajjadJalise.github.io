@@ -607,7 +607,7 @@
     items.forEach(function (el, i) { if (i >= shown) el.classList.add('drawer-hidden'); });
     var btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'show-more';
-    function label() { btn.textContent = 'show more ↓ (' + (items.length - shown) + ' more)'; }
+    function label() { btn.textContent = '+ show 10 more (' + (items.length - shown) + ' more)'; }
     label();
     btn.addEventListener('click', function () {
       shown = Math.min(items.length, shown + 10);

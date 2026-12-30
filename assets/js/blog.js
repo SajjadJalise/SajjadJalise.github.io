@@ -81,7 +81,7 @@
       var shownPosts = 3;
       var btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'show-more';
-      var labelBtn = function () { btn.textContent = 'show more ↓ (' + (posts.length - shownPosts) + ' more)'; };
+      var labelBtn = function () { btn.textContent = '+ show 10 more (' + (posts.length - shownPosts) + ' more)'; };
       labelBtn();
       btn.addEventListener('click', function () {
         shownPosts = Math.min(posts.length, shownPosts + 10);
