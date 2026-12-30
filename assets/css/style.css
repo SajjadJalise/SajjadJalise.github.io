@@ -504,3 +504,6 @@ body.powershell .term-chrome{background:#012456}
 [hidden]{display:none!important}
 body{overflow-x:clip}
 .index-nav a span{margin-right:.45rem}
+.index-nav{width:100%}
+.index-nav a{width:auto;white-space:nowrap;overflow:hidden;text-overflow:clip}
+@media (max-width:560px){.index-nav{gap:.65rem .4rem;font-size:.82rem}.index-nav a span{margin-right:.3rem}.index-nav a:hover{transform:none}}
