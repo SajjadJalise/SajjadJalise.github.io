@@ -8,7 +8,7 @@ tags: [intruduction, website, blog]
 
 **salam.** This is my first post, so let me tell you how this website was born — because it was not born easily.
 
-Today, 30 December 2026, this site finally feels like mine. But getting here took a full day of building, deleting, rebuilding, and arguing with my own taste. I am Sajjad Jalise, a first-year Computer Engineering student at the University of Tehran, Farabi Branch, living in Qom. I also design books with my father at Varraqan Publications — covers, typography, posters, bookmarks. So when I decided to make a personal website, I did not want a boring template with my name in the middle. I wanted a place that looks like the inside of my head: half engineering, half design studio.
+Today, 30 December 2026, this site finally feels like mine. But getting here took a full day of building, deleting, rebuilding, and arguing with my own taste. I am Sajjad Jalise, a first-year Computer Engineering student at the University of Tehran, Farabi Branch, living in Qom. I also design books with at Varraqan Publications — covers, typography, posters, bookmarks... So when I decided to make a personal website, I did not want a boring template with my name in the middle. I wanted a place that looks like the inside of my head: half engineering, half design studio.
 
 ## The first version was wrong
 
