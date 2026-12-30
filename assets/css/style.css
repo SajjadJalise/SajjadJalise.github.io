@@ -509,3 +509,5 @@ body{overflow-x:clip}
 @media (max-width:560px){.index-nav{gap:.65rem .4rem;font-size:.82rem}.index-nav a span{margin-right:.3rem}.index-nav a:hover{transform:none}}
 
 .views-badge{float:right;margin-left:1rem;color:#8b949e;font-size:.82rem;letter-spacing:.04em}.views-badge #viewsCount{color:#e6edf3}
+
+.views-badge img{height:18px;vertical-align:-4px;filter:grayscale(1) contrast(1.05);border:1px solid #30363d;border-radius:2px}
