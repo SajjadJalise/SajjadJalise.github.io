@@ -29,14 +29,14 @@
     if (started) return;
     started = true;
     statusEl.textContent = 'Loading DOSBox and the original DOOM shareware…';
-    loadCss('https://v8.js-dos.com/latest/js-dos.css');
-    loadScript('https://v8.js-dos.com/latest/js-dos.js')
+    loadCss('assets/doom/js-dos.css');
+    loadScript('assets/doom/js-dos.js')
       .then(function () {
         if (typeof window.Dos !== 'function') throw new Error('js-dos unavailable');
         window.Dos(container, {
-          url: 'https://cdn.dos.zone/custom/dos/doom.jsdos',
+          url: 'assets/doom/doom.jsdos',
           autoStart: true,
-          pathPrefix: 'https://v8.js-dos.com/latest/emulators/'
+          pathPrefix: 'assets/doom/emulators/'
         });
         statusEl.textContent = 'The original game, running in DOSBox inside your browser. Click the screen, then: arrows / WASD move · Ctrl fire · Space use · Shift run · Esc menu.';
       })
