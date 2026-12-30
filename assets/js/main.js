@@ -307,7 +307,9 @@
     help: function () {
       print('available commands:');
       print('  works     about     code       blog');
-      print('  books     contact   whoami     ls');
+      print('  books     contact   whoami     ls [dir]');
+      print('  cd <dir>  cat <file>  tree     pwd');
+      print('  ls projects · ls blog · cat blog/<post>.md');
       print('  clear     date');
       print('  ...and maybe a few that are not listed.');
     },
@@ -341,15 +343,98 @@
       setTimeout(function () { if (window.SajjadBlog) window.SajjadBlog.open(); }, 450);
     }
   };
+
+  /* ---- mini linux shell (hidden features) ---- */
+  var cwd = '~/sajjadjalise', hist = [], histIdx = -1;
+  var FS = {
+    'about.txt': ['name = "Sajjad Jalise"','field = "Computer Engineering"','university = "University of Tehran — Farabi Branch"','also = "graphic designer"'],
+    'currently.md': ['[studying] Programming basics, calculus, physics, computer workshop, Islamic thought — Term 1','[building] CS50x + daily Python','[learning] Figma, German','[reading] hard science fiction'],
+    'contact.sh': ['university -> sajjadjalise@ut.ac.ir','gmail -> sajjadjalise@gmail.com','linkedin -> linkedin.com/in/sajjad-jalise','github -> github.com/SajjadJalise'],
+    'code.py': ['# code.py','while alive:','    learn(); design(); repeat()']
+  };
+  var DIRS = {
+    '~': 'about.txt  currently.md  contact.sh  code.py  projects/  blog/  books/  .hidden/',
+    'projects': 'varraqan/  franklin-nameh/  doom-93/  python-exercises/',
+    'blog': '(run: ls blog  — fetching posts…)',
+    'books': 'top-100.txt  (001 To Kill a Mockingbird … 100 The Story of My Life)',
+    '.hidden': 'doom  pacman  mario  blog_admin  matrix'
+  };
+  function linux(raw) {
+    var parts = raw.trim().split(/\s+/), cmd = parts[0].toLowerCase(), arg = parts.slice(1).join(' ');
+    var a = arg.replace(/\/$/, '').replace(/^~\//, '').replace(/^sajjadjalise\//, '');
+    if (cmd === 'pwd') { print('/home/sajjad' + (cwd === '~/sajjadjalise' ? '' : '/' + cwd.split('/').pop())); return true; }
+    if (cmd === 'cd') {
+      if (!arg || arg === '~' || arg === '..' || arg === '/') { cwd = '~/sajjadjalise'; print(cwd); }
+      else if (DIRS[a]) { cwd = '~/sajjadjalise/' + a; print(cwd); if (a === 'blog') go('blog'); if (a === 'projects') go('projects'); if (a === 'books') go('books'); }
+      else print('cd: no such directory: ' + arg);
+      return true;
+    }
+    if (cmd === 'ls' || cmd === 'dir') {
+      var target = a && a !== '-la' && a !== '-a' && a !== '-l' ? a : (cwd.split('/').length > 2 ? cwd.split('/').pop() : '~');
+      if (target === 'blog') {
+        fetch('assets/data/posts.json', {cache:'no-store'}).then(function(r){return r.json();}).then(function(posts){
+          posts.forEach(function(p){ print('  ' + p.slug + '.md   "' + p.title + '"   ' + (p.date||'').slice(0,10)); });
+          print(posts.length + ' post(s). cat blog/<slug>.md to read one here, or: blog');
+        }).catch(function(){ print('blog/ is there — run: blog'); });
+        return true;
+      }
+      if (target === 'projects') { print('varraqan/          publishing design with my father'); print('franklin-nameh/    the book campaign'); print('doom-93/           a hidden 1993'); print('python-exercises/  daily practice'); return true; }
+      print(DIRS[target] || ('ls: cannot access ' + arg));
+      if (arg.indexOf('-a') > -1) print('.hidden/  .secrets (nice try)');
+      return true;
+    }
+    if (cmd === 'cat' || cmd === 'head' || cmd === 'tail') {
+      var f = a.replace(/^blog\//, '');
+      if (FS[a]) { FS[a].forEach(function(l){ print(l); }); return true; }
+      if (/\.md$/.test(f)) {
+        fetch('assets/data/posts.json', {cache:'no-store'}).then(function(r){return r.json();}).then(function(posts){
+          var post = posts.filter(function(p){ return p.slug + '.md' === f || p.slug === f.replace('.md',''); })[0];
+          if (!post) { print('cat: ' + arg + ': no such post. ls blog'); return; }
+          print('# ' + post.title);
+          (post.body || '').split('\n').slice(0, 12).forEach(function(l){ if (l.trim()) print(l.replace(/[#*>`]/g,'')); });
+          print('… full post: blog');
+        }).catch(function(){ print('cat: could not read ' + arg); });
+        return true;
+      }
+      print('cat: ' + (arg || '?') + ': no such file. try: ls'); return true;
+    }
+    if (cmd === 'tree') { print('~/sajjadjalise'); print('├── about.txt'); print('├── currently.md'); print('├── code.py'); print('├── contact.sh'); print('├── projects/ (4)'); print('├── blog/'); print('├── books/top-100.txt'); print('└── .hidden/ …'); return true; }
+    if (cmd === 'history') { hist.forEach(function(h,i){ print('  ' + (i+1) + '  ' + h); }); return true; }
+    if (cmd === 'uname') { print('SajjadOS 1.0 sajjadjalise x86_64 GNU/Linux (book edition)'); return true; }
+    if (cmd === 'hostname') { print('sajjadjalise.github.io'); return true; }
+    if (cmd === 'uptime') { print('up since 30 Dec 2026, 1 user, load average: books, code, design'); return true; }
+    if (cmd === 'neofetch') { print('        SJ        sajjad@sajjadjalise'); print('   sajjadjalise   ---------------------'); print('                  OS: SajjadOS (terminal edition)'); print('                  Shell: mini-cmd'); print('                  Editor: books + code'); print('                  Theme: black / white / blue'); return true; }
+    if (cmd === 'man') { print('man ' + (arg||'sajjad') + ': no manual. the blog explains things, slowly.'); return true; }
+    if (cmd === 'fortune') { var f=['A page of code can resemble a page of print.','Design is engineering for the eye.','Commit today; thank yourself tomorrow.','Old paper, new code.']; print(f[Math.floor(Math.random()*f.length)]); return true; }
+    if (cmd === 'coffee') { print('☕ brewing… done. now back to work.'); return true; }
+    if (cmd === 'vim' || cmd === 'nano' || cmd === 'emacs') { print(cmd + ': not installed. this site is edited by hand.'); return true; }
+    if (cmd === 'python' || cmd === 'python3') { print('Python 3 — try: cat code.py'); return true; }
+    if (cmd === 'rm') { print('rm: permission denied. some things are worth keeping.'); return true; }
+    if (cmd === 'exit' || cmd === 'logout') { print('there is no exit. only scroll.'); return true; }
+    if (cmd === 'sl') { print('🚂💨  choo choo — you meant ls, probably.'); return true; }
+    if (cmd === 'cowsay') { print('< ' + (arg || 'moo') + ' >'); print('        \\   ^__^'); print('         \\  (oo)\\_______'); return true; }
+    if (cmd === 'grep') { print('grep: searching… found: sajjad, books, code, design.'); return true; }
+    if (cmd === 'find') { print('./about.txt ./projects ./blog ./books ./contact.sh ./.hidden/doom'); return true; }
+    if (cmd === 'open' || cmd === 'xdg-open') { if (a) { go(a === 'projects' ? 'projects' : a); print('opening ' + a + ' …'); } else print('open what? ls'); return true; }
+    if (cmd === 'hack') { print('accessing mainframe… just kidding. try: matrix'); return true; }
+    if (cmd === 'books' && arg) { print('books/top-100.txt — run: books'); return true; }
+    return false;
+  }
+  if (input) input.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowUp' && hist.length) { e.preventDefault(); histIdx = Math.max(0, histIdx - 1); input.value = hist[histIdx] || ''; }
+    if (e.key === 'ArrowDown' && hist.length) { e.preventDefault(); histIdx = Math.min(hist.length, histIdx + 1); input.value = hist[histIdx] || ''; }
+    if (e.key === 'Tab') { e.preventDefault(); var v = input.value; var all = ['help','ls','ls projects','ls blog','cat about.txt','cat currently.md','cd projects','cd blog','tree','neofetch','fortune','whoami','works','about','code','blog','books','contact','clear','history','pwd']; var m = all.filter(function(x){ return x.indexOf(v) === 0; }); if (m.length === 1) input.value = m[0]; else if (m.length) print(m.join('   ')); }
+  });
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var raw = input.value.trim();
       input.value = '';
       if (!raw) return;
-      print('C:\\sajjad> ' + raw, 'echo');
+      print('sajjad@ut:' + cwd + ' $ ' + raw, 'echo'); hist.push(raw); histIdx = hist.length;
       var cmd = raw.toLowerCase();
       if (commands[cmd]) commands[cmd]();
+      else if (linux(raw)) {}
       else if (cmd.indexOf('echo ') === 0) print(raw.slice(5));
       else print('command not found: ' + raw + ' — try "help"');
     });
