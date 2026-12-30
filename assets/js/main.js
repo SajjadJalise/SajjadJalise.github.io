@@ -66,16 +66,146 @@
   setClock(); setInterval(setClock, 30000);
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  /* Live GitHub numbers */
-  fetch('https://api.github.com/users/SajjadJalise')
+  /* Live GitHub — counters, heatmap, repos, activity */
+  function countUp(el, target) {
+    if (!el) return;
+    if (reduced) { el.textContent = target; return; }
+    var t0 = null;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var k = Math.min(1, (ts - t0) / 1100);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function ago(iso) {
+    var s = (Date.now() - new Date(iso).getTime()) / 1000;
+    if (s < 3600) return Math.max(1, Math.floor(s / 60)) + 'm ago';
+    if (s < 86400) return Math.floor(s / 3600) + 'h ago';
+    if (s < 86400 * 30) return Math.floor(s / 86400) + 'd ago';
+    return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  var GH = 'https://api.github.com/users/SajjadJalise';
+  fetch(GH).then(function (r) { return r.ok ? r.json() : null; }).then(function (u) {
+    if (!u) return;
+    countUp(document.getElementById('ghRepos'), u.public_repos);
+    countUp(document.getElementById('ghFollowers'), u.followers);
+    countUp(document.getElementById('ghFollowing'), u.following);
+    if (u.bio) document.getElementById('ghBio').textContent = u.bio;
+  }).catch(function () {});
+
+  fetch(GH + '/repos?sort=updated&per_page=6')
     .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (u) {
-      if (!u) return;
-      document.getElementById('ghRepos').textContent = u.public_repos;
-      document.getElementById('ghFollowers').textContent = u.followers;
-      document.getElementById('ghFollowing').textContent = u.following;
+    .then(function (repos) {
+      var list = document.getElementById('ghRepoList');
+      if (!repos || !repos.length) { list.innerHTML = '<p class="c-dim">No public repositories yet.</p>'; return; }
+      list.innerHTML = '';
+      var langs = {};
+      repos.forEach(function (repo) {
+        if (repo.language) langs[repo.language] = (langs[repo.language] || 0) + 1;
+        var a = document.createElement('a');
+        a.className = 'repo'; a.href = repo.html_url; a.target = '_blank'; a.rel = 'noopener';
+        a.innerHTML = '<span class="repo-name"></span>' +
+          (repo.description ? '<span class="repo-desc"></span>' : '') +
+          '<span class="repo-meta"></span>';
+        a.querySelector('.repo-name').textContent = repo.name;
+        if (repo.description) a.querySelector('.repo-desc').textContent = repo.description;
+        a.querySelector('.repo-meta').innerHTML =
+          (repo.language ? '<span class="lang-dot"></span>' + repo.language + ' · ' : '') +
+          '★ ' + repo.stargazers_count + ' · updated ' + ago(repo.updated_at);
+        list.appendChild(a);
+      });
+      var total = Object.values(langs).reduce(function (a, b) { return a + b; }, 0);
+      var shades = ['#2f81f7', '#79c0ff', '#8b949e', '#1663c7', '#484f58'];
+      var bar = '<div class="lang-bar">', names = '<div class="lang-names">', i = 0;
+      Object.keys(langs).sort(function (a, b) { return langs[b] - langs[a]; }).forEach(function (lang) {
+        var pct = Math.round(langs[lang] / total * 100);
+        bar += '<i style="width:' + pct + '%;background:' + shades[i % shades.length] + '"></i>';
+        names += '<span>' + lang + ' ' + pct + '%</span>';
+        i++;
+      });
+      document.getElementById('ghLangs').innerHTML = bar + '</div>' + names + '</div>';
+    }).catch(function () {
+      document.getElementById('ghRepoList').innerHTML =
+        '<p class="c-dim">Live data unavailable — see <a href="https://github.com/SajjadJalise">github.com/SajjadJalise</a></p>';
+    });
+
+  fetch(GH + '/events/public?per_page=30')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (events) {
+      var ol = document.getElementById('ghActivity');
+      if (!events || !events.length) { ol.innerHTML = '<li class="c-dim">No recent public activity.</li>'; return; }
+      ol.innerHTML = '';
+      var shown = 0;
+      events.forEach(function (ev) {
+        if (shown >= 6) return;
+        var text = null;
+        var repo = ev.repo ? ev.repo.name.replace('SajjadJalise/', '') : '';
+        if (ev.type === 'PushEvent' && ev.payload && ev.payload.commits && ev.payload.commits.length) {
+          text = '<b>push</b> ' + ev.payload.commits.length + ' commit' +
+                 (ev.payload.commits.length > 1 ? 's' : '') + ' → ' + repo +
+                 '<br><span class="c-dim">“' + ev.payload.commits[ev.payload.commits.length - 1].message.split('\n')[0] + '”</span>';
+        } else if (ev.type === 'CreateEvent') {
+          text = '<b>created</b> ' + (ev.payload.ref_type || '') + ' in ' + repo;
+        } else if (ev.type === 'WatchEvent') {
+          text = '<b>starred</b> ' + ev.repo.name;
+        } else if (ev.type === 'ForkEvent') {
+          text = '<b>forked</b> ' + ev.repo.name;
+        }
+        if (!text) return;
+        var li = document.createElement('li');
+        li.innerHTML = text + '<span class="when">' + ago(ev.created_at) + '</span>';
+        ol.appendChild(li);
+        shown++;
+      });
+      if (!shown) ol.innerHTML = '<li class="c-dim">No recent public activity.</li>';
+    }).catch(function () {});
+
+  fetch('https://github-contributions-api.jogruber.de/v4/SajjadJalise?y=last')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      var grid = document.getElementById('ghHeatGrid');
+      var note = document.getElementById('ghHeatNote');
+      if (!data || !data.contributions) throw new Error('no data');
+      var days = data.contributions;
+      var total = days.reduce(function (a, d) { return a + d.count; }, 0);
+      countUp(document.getElementById('ghTotal'), total);
+      var streak = 0;
+      for (var i = days.length - 1; i >= 0; i--) {
+        if (days[i].count > 0) streak++;
+        else if (i === days.length - 1) continue;
+        else break;
+      }
+      countUp(document.getElementById('ghStreak'), streak);
+      var best = days.reduce(function (a, d) { return d.count > a.count ? d : a; }, days[0]);
+      var active = days.filter(function (d) { return d.count > 0; }).length;
+      document.getElementById('ghHeatTitle').textContent =
+        total + ' contributions in the last year';
+      note.innerHTML = 'Active on <b>' + active + ' days</b> · best day <b>' + best.count +
+        ' contributions</b> (' + best.date + ') · hover a square for its day.';
+      var today = new Date().toISOString().slice(0, 10);
+      var frag = document.createDocumentFragment();
+      days.forEach(function (d, idx) {
+        var cell = document.createElement('span');
+        cell.className = 'gh-cell' + (d.date === today ? ' today' : '');
+        var lvl = d.level != null ? d.level : Math.min(4, d.count);
+        cell.style.background = ['#161b22', '#0e3a6e', '#1663c7', '#2f81f7', '#79c0ff'][lvl];
+        cell.title = d.count + ' contribution' + (d.count === 1 ? '' : 's') + ' · ' + d.date;
+        cell.style.opacity = '0';
+        cell.style.transition = 'opacity .4s ease ' + Math.min(idx * 1.2, 900) + 'ms, transform .15s';
+        frag.appendChild(cell);
+        requestAnimationFrame(function () { cell.style.opacity = '1'; });
+      });
+      grid.appendChild(frag);
+      grid.scrollIntoView = grid.scrollIntoView; // no-op keep
+      var scroller = grid.parentElement;
+      scroller.scrollLeft = scroller.scrollWidth;
     })
-    .catch(function () { /* keep the dashes */ });
+    .catch(function () {
+      document.getElementById('ghHeatNote').innerHTML =
+        'Live heatmap unavailable — see the graph on <a href="https://github.com/SajjadJalise">GitHub</a>.';
+    });
 
   /* Code-drawn wave behind the hero — the only "image" is code */
   var canvas = document.getElementById('codeWave');
