@@ -36,7 +36,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sajjadjalise.github.io/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20fill%3D%27%23000%27%2F%3E%3Ctext%20x%3D%277%27%20y%3D%2745%27%20font-family%3D%27monospace%27%20font-weight%3D%27700%27%20font-size%3D%2736%27%20letter-spacing%3D%27-4%27%20fill%3D%27%23fff%27%3ESJ%3C%2Ftext%3E%3C%2Fsvg%3E">
-  <link rel="stylesheet" href="assets/css/style.css?v=1798658053">
+  <link rel="stylesheet" href="assets/css/style.css?v=1798658772">
 </head>
 <body>
   <div class="spotlight" aria-hidden="true"></div>
@@ -487,8 +487,37 @@
     </div>
   </div>
 
-    <script src="assets/js/doom.js?v=1798658053" defer></script>
-  <script src="assets/js/blog.js?v=1798658053" defer></script>
-  <script src="assets/js/main.js?v=1798658053" defer></script>
+  <!-- pacman easter egg: 1980 arcade -->
+  <div class="doom-overlay" id="pacOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="pacTitle">
+    <div class="doom-card">
+      <header class="doom-head">
+        <div>
+          <p class="doom-eyebrow">C:\sajjad&gt; pacman.exe — waka waka</p>
+          <h2 id="pacTitle">PAC-MAN <span>1980 · arcade</span></h2>
+        </div>
+        <button class="doom-close" id="pacClose" type="button" aria-label="Close Pac-Man">×</button>
+      </header>
+      <p class="doom-status">The original arcade maze. Press Enter — arrows / WASD move, swipe on touch. Eat every dot, dodge Blinky, Pinky, Inky and Clyde; power pellets turn the hunt around.</p>
+      <div class="doom-screen" style="height:auto;min-height:0">
+        <canvas id="pacCanvas" width="560" height="660" style="width:min(100%,440px);height:auto;display:block;margin:0 auto;background:#000" aria-label="Pac-Man game. Press Enter to start."></canvas>
+      </div>
+      <div class="doom-scores">
+        <h3>top records</h3>
+        <ol id="pacTop"><li>loading…</li></ol>
+        <button type="button" id="pacAgain" hidden>↻ play again</button>
+        <form id="pacScoreForm">
+          <input id="pacName" maxlength="24" placeholder="your name" autocomplete="name">
+          <span id="pacTimer">score: 0</span>
+          <button type="submit">submit record</button>
+        </form>
+        <p class="doom-note">Game over? Enter your name — the score is counted by the game and cannot be typed. Top 3 stay here.</p>
+      </div>
+    </div>
+  </div>
+
+    <script src="assets/js/doom.js?v=1798658772" defer></script>
+  <script src="assets/js/pacman.js?v=1798658772" defer></script>
+  <script src="assets/js/blog.js?v=1798658772" defer></script>
+  <script src="assets/js/main.js?v=1798658772" defer></script>
 </body>
 </html>
