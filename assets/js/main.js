@@ -199,11 +199,61 @@
       var raw = input.value.trim();
       input.value = '';
       if (!raw) return;
-      print('$ ' + raw, 'echo');
+      print('C:\\sajjad> ' + raw, 'echo');
       var cmd = raw.toLowerCase();
       if (commands[cmd]) commands[cmd]();
       else if (cmd.indexOf('echo ') === 0) print(raw.slice(5));
       else print('command not found: ' + raw + ' — try "help"');
     });
   }
+
+  /* Boot sequence in the hero terminal */
+  var boot = [
+    'Microsoft Windows [Version 10.0.22631] — sajjad edition',
+    '(c) Sajjad Jalise. All rights reserved.',
+    '',
+    'C:\\sajjad> whoami',
+    'sajjad jalise — computer engineering x graphic design',
+    'C:\\sajjad> dir',
+    '  about.txt   projects\\   code.py   currently.md   contact.sh',
+    '',
+    '# type "help" and press Enter — this terminal works.',
+    '# ...some commands are not listed.'
+  ];
+  if (out && !out.children.length) {
+    if (reduced) {
+      boot.forEach(function (l) { print(l, l.indexOf('C:') === 0 ? 'echo' : ''); });
+    } else {
+      var bi = 0;
+      (function bootLine() {
+        if (bi >= boot.length) return;
+        print(boot[bi], boot[bi].indexOf('C:') === 0 ? 'echo' : '');
+        bi++;
+        setTimeout(bootLine, bi < 4 ? 260 : 420);
+      })();
+    }
+  }
+
+  /* Scroll progress */
+  var bar = document.getElementById('progress');
+  if (bar) {
+    window.addEventListener('scroll', function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    }, { passive: true });
+  }
+
+  /* Click an email to copy it (still a normal mailto link) */
+  var toast = document.createElement('div');
+  toast.className = 'toast';
+  document.body.appendChild(toast);
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var addr = a.getAttribute('href').replace('mailto:', '');
+      if (navigator.clipboard) navigator.clipboard.writeText(addr).catch(function () {});
+      toast.textContent = 'copied: ' + addr;
+      toast.classList.add('show');
+      setTimeout(function () { toast.classList.remove('show'); }, 1800);
+    });
+  });
 })();
