@@ -317,7 +317,7 @@
     code: function () { print('opening code.py …'); go('code'); },
     github: function () { print('github.com/SajjadJalise'); go('code'); },
     contact: function () { print('running contact.sh …'); go('contact'); },
-    ls: function () { print('index.html  about.txt  projects/  code.py  currently.md  contact.sh'); },
+    ls: function () { print('index.html  about.txt  projects/  code.py  blog/  currently.md  contact.sh'); },
     'ls -la': function () { print('index.html  about.txt  projects/  code.py  currently.md  contact.sh  .hidden'); },
     date: function () { print(new Date().toString()); },
     clear: function () { out.innerHTML = ''; },
@@ -329,7 +329,11 @@
     matrix: function () { print('wake up, sajjad…'); matrixRain(); },
     'theme powershell': function () { document.body.classList.add('powershell'); print('theme: powershell (blue). "theme cmd" to return.'); },
     'theme cmd': function () { document.body.classList.remove('powershell'); print('theme: cmd (black).'); },
-    doom: function () { print('☠ opening .hidden/doom …'); setTimeout(openDoom, 450); }
+    doom: function () { print('☠ opening .hidden/doom …'); setTimeout(openDoom, 450); },
+    blog: function () {
+      print('opening .hidden/blog … password required.');
+      setTimeout(function () { if (window.SajjadBlog) window.SajjadBlog.open(); }, 450);
+    }
   };
   if (form) {
     form.addEventListener('submit', function (e) {
@@ -448,7 +452,8 @@
     { label: '[01] works', hint: 'projects/', run: function () { go('projects'); } },
     { label: '[02] about', hint: 'about.txt', run: function () { go('about'); } },
     { label: '[03] code', hint: 'github, live', run: function () { go('code'); } },
-    { label: '[04] contact', hint: 'contact.sh', run: function () { go('contact'); } },
+    { label: '[04] blog', hint: 'blog/', run: function () { go('blog'); } },
+    { label: '[05] contact', hint: 'contact.sh', run: function () { go('contact'); } },
     { label: 'GitHub', hint: 'github.com/SajjadJalise', run: function () { window.open('https://github.com/SajjadJalise', '_blank'); } },
     { label: 'LinkedIn', hint: 'linkedin.com/in/sajjad-jalise', run: function () { window.open('https://www.linkedin.com/in/sajjad-jalise', '_blank'); } },
     { label: 'Email — university', hint: 'sajjadjalise@ut.ac.ir', run: function () { location.href = 'mailto:sajjadjalise@ut.ac.ir'; } },
