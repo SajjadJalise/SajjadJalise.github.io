@@ -74,13 +74,13 @@
       });
   }
   function translatePost(btn) {
-    var body = btn.parentElement.querySelector('.post-body');
+    var postEl = btn.closest('.post'); var body = postEl ? postEl.querySelector('.post-body') : null;
     if (!body) return;
     if (body.dataset.translated) {
       body.innerHTML = body.dataset.original;
       body.removeAttribute('dir'); body.style.textAlign = '';
       delete body.dataset.translated;
-      var note0 = btn.parentElement.querySelector('.translate-note'); if (note0) note0.hidden = true;
+      var note0 = postEl.querySelector('.translate-note'); if (note0) note0.hidden = true;
       btn.textContent = '[Fa]';
       return;
     }
@@ -90,7 +90,7 @@
       body.innerHTML = md(post.bodyFa);
       body.dataset.translated = '1';
       body.setAttribute('dir', 'rtl'); body.style.textAlign = 'right';
-      var noteFa = btn.parentElement.querySelector('.translate-note'); if (noteFa) noteFa.hidden = false;
+      var noteFa = postEl.querySelector('.translate-note'); if (noteFa) noteFa.hidden = false;
       btn.textContent = '[En]';
       return;
     }
@@ -121,7 +121,7 @@
     chain.then(function () {
       body.dataset.translated = '1';
       body.setAttribute('dir', 'rtl'); body.style.textAlign = 'right';
-      var note = btn.parentElement.querySelector('.translate-note'); if (note) note.hidden = false;
+      var note = postEl.querySelector('.translate-note'); if (note) note.hidden = false;
       btn.disabled = false; btn.textContent = '[En]';
     }).catch(function () {
       btn.disabled = false; btn.textContent = '[!Fa]';
