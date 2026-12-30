@@ -483,3 +483,16 @@ body.powershell .term-chrome{background:#012456}
 .book-no{color:#484f58;margin-right:.55rem}
 .book-title{color:#e6edf3}
 @media (max-width:760px){.books-list{columns:1}}
+
+.blog-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.2rem 0 .6rem}
+.blog-toolbar button{background:#0d1117;border:1px solid #484f58;color:#e6edf3;font-family:var(--mono);font-size:.9rem;min-width:2.6rem;padding:.5rem .7rem}
+.blog-toolbar button:hover{background:#e6edf3;color:#000}
+.blog-toolbar-note{color:#8b949e;font-size:.8rem;margin-left:.4rem}
+.blog-file button.on{background:#e6edf3;color:#000}
+.post-img{display:block;height:auto;margin:1rem auto}
+.post-img.align-left{margin-left:0;margin-right:auto}
+.post-img.align-right{margin-left:auto;margin-right:0}
+.post-body blockquote{border-left:3px solid #484f58;margin:1rem 0;padding:.2rem 0 .2rem 1rem;color:#c9d1d9;font-style:italic}
+.post-body hr{border:0;border-top:1px dotted #484f58;margin:1.6rem 0}
+.blog-advanced{margin-top:1rem;color:#8b949e;font-size:.88rem}
+.blog-advanced summary{cursor:pointer}
