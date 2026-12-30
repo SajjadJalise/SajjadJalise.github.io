@@ -299,6 +299,13 @@
     out.appendChild(p);
     out.scrollTop = out.scrollHeight;
   }
+  function printLink(text, href) {
+    var p = document.createElement('p');
+    var a = document.createElement('a');
+    a.textContent = text; a.href = href;
+    a.addEventListener('click', function (e) { e.preventDefault(); go('blog'); });
+    p.appendChild(a); out.appendChild(p); out.scrollTop = out.scrollHeight;
+  }
   function go(id) {
     var el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
@@ -310,7 +317,7 @@
       print('  books     contact   whoami     ls [dir]');
       print('  cd <dir>  cat <file>  tree     pwd');
       print('  ls projects · ls blog · cat blog/<post>.md');
-      print('  search <word>  search blog titles + text');
+      print('  search_blog<word>  search blog titles + text');
       print('  clear     date');
       print('  ...and maybe a few that are not listed.');
     },
@@ -361,6 +368,18 @@
     '.hidden': 'doom  pacman  mario  blog_admin  matrix'
   };
   function linux(raw) {
+    var sb = raw.trim().match(/^search_blog\s*<([^>]*)>$/i) || raw.trim().match(/^search_blog\s+(.+)$/i);
+    if (sb) {
+      var q = sb[1].trim();
+      if (!q) { print('usage: search_blog<word>'); return true; }
+      fetch('assets/data/posts.json', {cache:'no-store'}).then(function(r){return r.json();}).then(function(posts){
+        var hits = posts.filter(function(p){ return (p.title + ' ' + (p.body||'') + ' ' + (p.bodyFa||'')).toLowerCase().indexOf(q.toLowerCase()) > -1; });
+        if (!hits.length) { print('no blog matches "' + q + '"'); return; }
+        print(hits.length + ' blog(s) matching "' + q + '":');
+        hits.forEach(function(p){ printLink('  → ' + p.title + '  (' + p.slug + '.md)', '#blog'); });
+      }).catch(function(){ print('search failed'); });
+      return true;
+    }
     var parts = raw.trim().split(/\s+/), cmd = parts[0].toLowerCase(), arg = parts.slice(1).join(' ');
     var a = arg.replace(/\/$/, '').replace(/^~\//, '').replace(/^sajjadjalise\//, '');
     if (cmd === 'pwd') { print('/home/sajjad' + (cwd === '~/sajjadjalise' ? '' : '/' + cwd.split('/').pop())); return true; }
@@ -597,7 +616,7 @@
     { hidden: true, label: '> neofetch', hint: 'who is this machine?', run: function () { runCmd('neofetch'); } },
     { label: '> ls projects', hint: 'list my projects in the terminal', run: function () { runCmd('ls projects'); } },
     { label: '> ls blog', hint: 'list blog posts in the terminal', run: function () { runCmd('ls blog'); } },
-    { label: '> search blog', hint: 'search titles + text — type: search <word>', run: function () { runCmd('search'); } },
+    { label: '> search blog', hint: 'search titles + text — type: search_blog<word>', run: function () { runCmd('search_blog<>'); } },
     { hidden: true, label: '> tree', hint: 'the whole workspace, as a tree', run: function () { runCmd('tree'); } },
     { hidden: true, label: '> fortune', hint: 'a small fortune', run: function () { runCmd('fortune'); } },
     { hidden: true, label: '> coffee', hint: 'brew one', run: function () { runCmd('coffee'); } },
@@ -643,7 +662,7 @@
     if (e.key === 'Escape') closePalette();
     if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = Math.min(filtered.length - 1, activeIdx + 1); renderPalette(); }
     if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = Math.max(0, activeIdx - 1); renderPalette(); }
-    if (e.key === 'Enter') { var q = paletteInput.value.trim(); if (/^search\s+\S/i.test(q)) { closePalette(); runCmd(q); } else if (filtered[activeIdx]) { var it = filtered[activeIdx]; closePalette(); it.run(); } }
+    if (e.key === 'Enter') { var q = paletteInput.value.trim(); if (/^search_blog\s*</i.test(q) || /^search\s+\S/i.test(q)) { closePalette(); runCmd(q); } else if (filtered[activeIdx]) { var it = filtered[activeIdx]; closePalette(); it.run(); } }
   });
   paletteInput.addEventListener('input', function () {
     var q = paletteInput.value.toLowerCase();
