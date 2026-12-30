@@ -586,3 +586,5 @@ body.game-open{overflow:hidden!important}
 .lines{min-width:0;font-size:clamp(.72rem,1.6vw,.92rem)}
 .lines li{white-space:pre-wrap;word-break:break-word;padding-left:4.6rem;text-indent:-4.6rem}
 .contact h2.contact-title em{color:#fff!important}
+::selection{background:#1f6feb;color:#fff}
+::-moz-selection{background:#1f6feb;color:#fff}
