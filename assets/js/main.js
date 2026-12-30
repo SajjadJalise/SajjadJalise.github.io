@@ -583,11 +583,15 @@
   var viewsEl = document.getElementById('viewsCount');
   if (viewsEl) {
     function showViews(n) { viewsEl.textContent = '0x' + n.toString(16).toUpperCase().padStart(4, '0'); }
-    fetch('https://countapi.mileshilliard.com/api/v1/hit/sajjadjalise-views', { cache: 'no-store' })
-      .then(function (r) { return r.json(); })
-      .then(function (d) { showViews((d && d.value) || 0); })
+    fetch('https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fsajjadjalise.github.io&label=views', { cache: 'no-store' })
+      .then(function (r) { return r.text(); })
+      .then(function (svg) {
+        var m = svg.match(/VIEWS:\s*([0-9,]+)/i);
+        if (!m) throw new Error('no count');
+        showViews(parseInt(m[1].replace(/,/g, ''), 10));
+      })
       .catch(function () {
-        fetch('https://abacus.jasoncameron.dev/hit/sajjadjalise.github.io/views', { cache: 'no-store' })
+        fetch('https://countapi.mileshilliard.com/api/v1/hit/sajjadjalise-views', { cache: 'no-store' })
           .then(function (r) { return r.json(); })
           .then(function (d) { showViews((d && d.value) || 0); })
           .catch(function () { viewsEl.textContent = '0x0000'; });
