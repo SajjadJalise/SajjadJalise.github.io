@@ -18,6 +18,8 @@
   var attachments = []; /* {name, file, url, isImage} — uploaded on publish */
   var currentPosts = [];
   var editingSlug = null; /* null = new post, otherwise editing that post */
+  var WORKER_URL = ''; /* automatic publish endpoint, filled after deploy */
+  var sessionPassword = '';
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -29,8 +31,12 @@
     var lines = esc(text).split(/\n/), html = '', inList = false;
     function inline(s) {
       return s
-        .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img class="post-img" src="$2" alt="$1" loading="lazy">')
+        .replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;(\d+)%\s*(left|center|right)?&quot;)?\)/g, function (m, alt, src, w, al) {
+            return '<img class="post-img align-' + (al || 'center') + '" src="' + src + '" alt="' + alt + '" loading="lazy"' +
+              (w ? ' style="width:' + w + '%"' : '') + '>';
+          })
         .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*([^*]+)\*/g, '<em>$1</em>')
         .replace(/`([^`]+)`/g, '<code>$1</code>')
         .replace(/\[([^\]]+)\]\((https?:[^)\s]+|assets\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
     }
@@ -43,7 +49,9 @@
       }
       if (inList) { html += '</ul>'; inList = false; }
       if (!t) return;
-      if (/^## /.test(t)) html += '<h4>' + inline(t.slice(3)) + '</h4>';
+      if (/^---+$/.test(t)) html += '<hr>';
+      else if (/^&gt; /.test(t)) html += '<blockquote>' + inline(t.slice(5)) + '</blockquote>';
+      else if (/^## /.test(t)) html += '<h4>' + inline(t.slice(3)) + '</h4>';
       else if (/^# /.test(t)) html += '<h3>' + inline(t.slice(2)) + '</h3>';
       else html += '<p>' + inline(t) + '</p>';
     });
@@ -187,7 +195,7 @@
       return;
     }
     hash(pass).then(function (h) {
-      if (h === existing) { unlocked = true; showEditor(); setStatus('unlocked. write something worth reading.'); }
+      if (h === existing) { unlocked = true; sessionPassword = pass; showEditor(); setStatus('unlocked. write something worth reading.'); }
       else { $('blogLockMsg').textContent = 'wrong password.'; $('blogPass').select(); }
     });
   }
@@ -302,9 +310,26 @@
       label.textContent = att.name + ' · ' + Math.max(1, Math.round(att.file.size / 1024)) + ' KB';
       row.appendChild(label);
       var insert = document.createElement('button');
-      insert.type = 'button'; insert.textContent = 'insert';
+      insert.type = 'button'; insert.textContent = 'insert here';
       insert.addEventListener('click', function () { insertAttachment(att); });
       row.appendChild(insert);
+      if (att.isImage) {
+        att.width = att.width || 100; att.align = att.align || 'center';
+        [25, 50, 75, 100].forEach(function (w) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = w + '%';
+          if (att.width === w) b.className = 'on';
+          b.addEventListener('click', function () { att.width = w; restyleAttachment(att); renderAttachments(); });
+          row.appendChild(b);
+        });
+        [['left', '◧'], ['center', '▣'], ['right', '◨']].forEach(function (pair) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = pair[1]; b.title = 'align ' + pair[0];
+          if (att.align === pair[0]) b.className = 'on';
+          b.addEventListener('click', function () { att.align = pair[0]; restyleAttachment(att); renderAttachments(); });
+          row.appendChild(b);
+        });
+      }
       var remove = document.createElement('button');
       remove.type = 'button'; remove.textContent = 'remove';
       remove.addEventListener('click', function () {
@@ -317,17 +342,25 @@
     });
   }
   function attachmentPath(att) {
-    return 'assets/blog/uploads/' + (editingSlug || slug($('blogTitle').value.trim() || 'post')) + '/' + att.name;
+    return 'blogs/uploads/' + (editingSlug || slug($('blogTitle').value.trim() || 'post')) + '/' + att.name;
   }
   function insertAttachment(att) {
     var ta = $('blogBody');
     var mdText = att.isImage
-      ? '\n![' + att.name.replace(/\.[^.]+$/, '') + '](' + attachmentPath(att) + ')\n'
+      ? '\n![' + att.name.replace(/\.[^.]+$/, '') + '](' + attachmentPath(att) + ' "' + (att.width || 100) + '% ' + (att.align || 'center') + '")\n'
       : '\n[' + att.name + '](' + attachmentPath(att) + ')\n';
     var start = ta.selectionStart || ta.value.length;
     ta.value = ta.value.slice(0, start) + mdText + ta.value.slice(ta.selectionEnd || start);
     ta.focus();
     saveDraft();
+  }
+  function restyleAttachment(att) {
+    var ta = $('blogBody');
+    var path = attachmentPath(att).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var re = new RegExp('(\\!\\[[^\\]]*\\]\\()' + path + '(?:\\s+"\\d+%\\s*(?:left|center|right)?")?(\\))', 'g');
+    ta.value = ta.value.replace(re, '$1' + attachmentPath(att) + ' "' + (att.width || 100) + '% ' + (att.align || 'center') + '"$2');
+    saveDraft();
+    setStatus(att.name + ': ' + (att.width || 100) + '% wide, aligned ' + (att.align || 'center') + '.');
   }
   function addFiles(fileList) {
     Array.prototype.forEach.call(fileList, function (file) {
@@ -393,12 +426,85 @@
     });
   }
 
+  /* ---------- formatting toolbar ---------- */
+  function wrapSelection(before, after, placeholder) {
+    var ta = $('blogBody');
+    var start = ta.selectionStart || 0, end = ta.selectionEnd || start;
+    var sel = ta.value.slice(start, end) || placeholder;
+    ta.value = ta.value.slice(0, start) + before + sel + after + ta.value.slice(end);
+    ta.focus();
+    ta.selectionStart = start + before.length;
+    ta.selectionEnd = start + before.length + sel.length;
+    saveDraft();
+  }
+  function prefixLines(prefix) {
+    var ta = $('blogBody');
+    var start = ta.selectionStart || 0, end = ta.selectionEnd || start;
+    var lineStart = ta.value.lastIndexOf('\n', start - 1) + 1;
+    var block = ta.value.slice(lineStart, end) || 'text';
+    var done = block.split('\n').map(function (l) { return prefix + l; }).join('\n');
+    ta.value = ta.value.slice(0, lineStart) + done + ta.value.slice(end);
+    ta.focus(); saveDraft();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.blog-toolbar button'), function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.getAttribute('data-fmt');
+      if (f === 'bold') wrapSelection('**', '**', 'bold text');
+      else if (f === 'italic') wrapSelection('*', '*', 'italic text');
+      else if (f === 'h2') prefixLines('## ');
+      else if (f === 'quote') prefixLines('> ');
+      else if (f === 'list') prefixLines('- ');
+      else if (f === 'link') wrapSelection('[', '](https://)', 'link text');
+      else if (f === 'code') wrapSelection('`', '`', 'code');
+      else if (f === 'divider') wrapSelection('\n\n---\n\n', '', '');
+    });
+  });
+  /* italic + quote + divider in renderer */
+  function fileToB64(file) {
+    return file.arrayBuffer().then(function (buf) {
+      var bytes = new Uint8Array(buf), bin = '';
+      for (var i = 0; i < bytes.length; i += 32768) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768));
+      }
+      return btoa(bin);
+    });
+  }
+  function publishViaWorker(post) {
+    setStatus('sending…');
+    return Promise.all(attachments.map(function (att) {
+      return fileToB64(att.file).then(function (b64) {
+        return { path: attachmentPath(att), name: att.name, content: b64 };
+      });
+    })).then(function (files) {
+      return fetch(WORKER_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: sessionPassword, post: post, files: files })
+      });
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) throw new Error(j.error || ('send failed (' + r.status + ')'));
+        return j.posts || [post];
+      });
+    }).then(function (posts) {
+      currentPosts = posts;
+      renderPosts(posts);
+      attachments.forEach(function (att) { URL.revokeObjectURL(att.url); });
+      attachments = []; renderAttachments();
+      setEditing(post.slug, post.title);
+      saveDraft();
+      setStatus('sent. It is on the site now (GitHub Pages may take up to a minute to show it). Press “new post” for the next one.');
+    }).catch(function (err) {
+      setStatus((err.message || 'sending failed') + ' — draft is still saved on this device.');
+    });
+  }
   $('blogPublishBtn').addEventListener('click', function () {
     var post = makePost();
     if (!post) return;
+    if (WORKER_URL && sessionPassword) { publishViaWorker(post); return; }
     var token = $('blogToken').value.trim();
     if (!token) {
-      setStatus('publishing needs your GitHub token (one-time setup, see the note below) — or use Copy post and send it to Jal.');
+      setStatus('automatic sending is being set up — for now use Copy post and send it to Jal, or add a token under “advanced”.');
       $('blogToken').focus();
       return;
     }
@@ -445,6 +551,19 @@
           }
           return posts;
         });
+      })
+      .then(function (posts) {
+        var mdText = '---\ntitle: ' + post.title + '\ndate: ' + post.date +
+          '\ntags: [' + (post.tags || []).join(', ') + ']\n---\n\n# ' + post.title + '\n\n' + post.body + '\n';
+        var mdApi = 'https://api.github.com/repos/' + REPO + '/contents/blogs/' + post.slug + '.md';
+        return fetch(mdApi + '?ref=main', { headers: headers })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (existing) {
+            var payload = { message: 'Blog text: ' + post.title, content: b64encodeUtf8(mdText), branch: 'main' };
+            if (existing && existing.sha) payload.sha = existing.sha;
+            return fetch(mdApi, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, headers), body: JSON.stringify(payload) });
+          })
+          .then(function () { return posts; });
       })
       .then(function (posts) {
         currentPosts = posts;
