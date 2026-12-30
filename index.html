@@ -16,6 +16,16 @@
 <body>
   <div class="spotlight" aria-hidden="true"></div>
 
+  <!-- boot loader -->
+  <div class="boot" id="boot" role="status" aria-label="Loading">
+    <div class="boot-inner">
+      <p class="boot-brand">SAJJAD<span>JALISE</span> BIOS <small>v2.6 · 2026</small></p>
+      <div class="boot-lines" id="bootLines"></div>
+      <div class="boot-bar"><i id="bootBar"></i></div>
+      <p class="boot-foot"><span id="bootPct">0%</span> · loading workspace… <span class="boot-skip">click to skip</span></p>
+    </div>
+  </div>
+
   <div class="scanlines" aria-hidden="true"></div>
   <div class="progress" id="progress" aria-hidden="true"></div>
 
@@ -56,8 +66,7 @@
           <a href="#projects"><span>[01]</span> works</a>
           <a href="#about"><span>[02]</span> about</a>
           <a href="#code"><span>[03]</span> code</a>
-          <a href="#currently"><span>[04]</span> currently</a>
-          <a href="#contact"><span>[05]</span> contact</a>
+          <a href="#contact"><span>[04]</span> contact</a>
         </nav>
         <div class="hero-links reveal">
           <a href="mailto:sajjadjalise@ut.ac.ir"><span>university</span> sajjadjalise@ut.ac.ir</a>
@@ -69,16 +78,21 @@
       </div>
     </section>
 
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker-track">
-          <span>$ git commit -m "keep the dots green"</span><i>·</i><span>$ python3 practice.py</span><i>·</i><span>$ make book-cover</span><i>·</i><span>$ gcc -Wall main.c</span><i>·</i><span>$ figma open personal-page</span><i>·</i>
-          <span>$ git commit -m "keep the dots green"</span><i>·</i><span>$ python3 practice.py</span><i>·</i><span>$ make book-cover</span><i>·</i><span>$ gcc -Wall main.c</span><i>·</i><span>$ figma open personal-page</span><i>·</i>
+      <!-- PROJECTS (intentionally empty) -->
+      <section class="pane" id="projects">
+        <p class="sec-label reveal"><span>[01]</span> works</p>
+        <p class="cmd reveal" data-cmd="ls -la projects/"><span class="prompt">sajjad@ut</span><span class="path">:~/sajjadjalise</span> <span class="dollar">$</span> <span class="cmd-text">ls -la projects/</span></p>
+        <div class="empty-dir reveal">
+          <p><span class="c-dim">total 0</span></p>
+          <p><span class="c-dim">drwxr-xr-x</span>  <span class="c-gold">.</span>   <span class="c-dim">— this directory is intentionally empty.</span></p>
+          <p><span class="c-dim">drwxr-xr-x</span>  <span class="c-gold">..</span>  <span class="c-dim">— projects and work history will be written here by Sajjad.</span></p>
         </div>
-      </div>
+      </section>
 
       <!-- ABOUT -->
       <section class="pane" id="about">
-        <p class="cmd reveal"><span class="prompt">sajjad@ut</span><span class="path">:~/sajjadjalise</span> <span class="dollar">$</span> cat about.txt</p>
+        <p class="sec-label reveal"><span>[02]</span> about</p>
+        <p class="cmd reveal" data-cmd="cat about.txt"><span class="prompt">sajjad@ut</span><span class="path">:~/sajjadjalise</span> <span class="dollar">$</span> <span class="cmd-text">cat about.txt</span></p>
         <div class="code-block reveal">
           <ol class="lines">
             <li><span class="tok-com"># about.txt</span></li>
@@ -93,21 +107,19 @@
         <p class="focus-line reveal">I am a first-year Computer Engineering student at the University of Tehran, Farabi Branch, living in Qom.</p>
         <p class="focus-line reveal">Outside the classroom I design — covers, posters, bookmarks and the small printed details that make a book feel finished.</p>
         <p class="focus-line reveal">The direction is simple: learn engineering properly, keep designing seriously, and let the two disciplines sharpen each other.</p>
-      </section>
-
-      <!-- PROJECTS (intentionally empty) -->
-      <section class="pane" id="projects">
-        <p class="cmd reveal"><span class="prompt">sajjad@ut</span><span class="path">:~/sajjadjalise</span> <span class="dollar">$</span> ls -la projects/</p>
-        <div class="empty-dir reveal">
-          <p><span class="c-dim">total 0</span></p>
-          <p><span class="c-dim">drwxr-xr-x</span>  <span class="c-gold">.</span>   <span class="c-dim">— this directory is intentionally empty.</span></p>
-          <p><span class="c-dim">drwxr-xr-x</span>  <span class="c-gold">..</span>  <span class="c-dim">— projects and work history will be written here by Sajjad.</span></p>
-        </div>
+        <p class="cmd reveal" style="margin-top:2.6rem"><span class="prompt">sajjad@ut</span><span class="path">:~/sajjadjalise</span> <span class="dollar">$</span> cat currently.md</p>
+        <ul class="currently">
+          <li class="reveal"><span>[studying]</span> Programming basics, calculus, physics — Term 1, University of Tehran.</li>
+          <li class="reveal"><span>[building]</span> CS50x and daily Python practice, kept in public on GitHub.</li>
+          <li class="reveal"><span>[learning]</span> Figma, German, and how a page of code resembles a page of a book.</li>
+          <li class="reveal"><span>[reading]</span> Hard science fiction and old pocket-book editions I collect and restore.</li>
+        </ul>
       </section>
 
       <!-- CODE / GITHUB -->
       <section class="pane" id="code">
-        <p class="cmd reveal"><span class="prompt">sajjad@ut</span><span class="path">:~/sajjadjalise</span> <span class="dollar">$</span> git log --stat --live</p>
+        <p class="sec-label reveal"><span>[03]</span> code</p>
+        <p class="cmd reveal" data-cmd="git log --stat --live"><span class="prompt">sajjad@ut</span><span class="path">:~/sajjadjalise</span> <span class="dollar">$</span> <span class="cmd-text">git log --stat --live</span></p>
 
         <div class="gh-head reveal">
           <div>
@@ -146,30 +158,12 @@
           </div>
         </div>
 
-        <div class="code-block reveal">
-          <ol class="lines">
-            <li><span class="tok-com"># stack</span></li>
-            <li><span class="tok-key">programming</span> = [<span class="tok-str">"Python"</span>, <span class="tok-str">"C"</span>]</li>
-            <li><span class="tok-key">design</span>      = [<span class="tok-str">"book covers"</span>, <span class="tok-str">"posters"</span>, <span class="tok-str">"typography"</span>]</li>
-            <li><span class="tok-key">tools</span>       = [<span class="tok-str">"Figma"</span>, <span class="tok-str">"GitHub"</span>, <span class="tok-str">"HTML/CSS"</span>]</li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- CURRENTLY -->
-      <section class="pane" id="currently">
-        <p class="cmd reveal"><span class="prompt">sajjad@ut</span><span class="path">:~/sajjadjalise</span> <span class="dollar">$</span> cat currently.md</p>
-        <ul class="currently">
-          <li class="reveal"><span>[studying]</span> Programming basics, calculus, physics — Term 1, University of Tehran.</li>
-          <li class="reveal"><span>[building]</span> CS50x and daily Python practice, kept in public on GitHub.</li>
-          <li class="reveal"><span>[learning]</span> Figma, German, and how a page of code resembles a page of a book.</li>
-          <li class="reveal"><span>[reading]</span> Hard science fiction and old pocket-book editions I collect and restore.</li>
-        </ul>
       </section>
 
       <!-- CONTACT -->
       <footer class="pane contact" id="contact">
-        <p class="cmd reveal"><span class="prompt">sajjad@ut</span><span class="path">:~/sajjadjalise</span> <span class="dollar">$</span> ./contact.sh</p>
+        <p class="sec-label reveal"><span>[04]</span> contact</p>
+        <p class="cmd reveal" data-cmd="./contact.sh"><span class="prompt">sajjad@ut</span><span class="path">:~/sajjadjalise</span> <span class="dollar">$</span> <span class="cmd-text">./contact.sh</span></p>
         <h2 class="reveal">LET'S BUILD SOMETHING<br><em>WORTH READING.</em></h2>
         <div class="contact-links reveal">
           <a href="mailto:sajjadjalise@ut.ac.ir"><span class="c-dim">university →</span> sajjadjalise@ut.ac.ir</a>
@@ -192,6 +186,15 @@
     <span>Spaces: 2</span>
     <span>UTF-8</span>
     <span class="sb-lang">{ } HTML</span>
+  </div>
+
+  <!-- Cmd+K palette -->
+  <div class="palette" id="palette" hidden role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette-card">
+      <input id="paletteInput" type="text" placeholder="Type a command or search…" aria-label="Command palette search" autocomplete="off">
+      <ul id="paletteList"></ul>
+      <p class="palette-foot">↑↓ navigate · Enter open · Esc close</p>
+    </div>
   </div>
 
   <!-- doom easter egg: the original 1993 shareware episode, via js-dos -->

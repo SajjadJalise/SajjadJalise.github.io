@@ -3,17 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>404 — Sajjad Jalise</title>
+<title>404 — command not found</title>
 <style>
-  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#F7F1E3;color:#000844;font-family:Georgia,serif;text-align:center;padding:2rem}
-  h1{font-size:clamp(4rem,14vw,8rem);margin:0;font-weight:500}
-  p{font-family:ui-monospace,Menlo,monospace;color:#4A4F66}
-  a{color:#000844;border-bottom:2px solid #9A7938;text-decoration:none;font-family:-apple-system,'Segoe UI',sans-serif;font-weight:650}
+  body{margin:0;background:#000;color:#c9d1d9;font-family:ui-monospace,Menlo,Consolas,monospace;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem}
+  main{max-width:640px}
+  .prompt{color:#e6edf3;font-weight:700}
+  h1{color:#fff;font-size:1.4rem;letter-spacing:.1em}
+  a{color:#58a6ff}
+  .caret{display:inline-block;width:9px;height:1em;background:#2f81f7;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
 </style>
 </head>
 <body>
+<main>
+  <p><span class="prompt">C:\sajjad&gt;</span> <span id="path">page</span></p>
+  <p>'<span id="path2">page</span>' is not recognized as an internal or external command,<br>operable program or batch file.</p>
   <h1>404</h1>
-  <p>$ cat this-page.txt<br>cat: this-page.txt: No such file or directory</p>
-  <p><a href="/">Back to the first page →</a></p>
+  <p><span class="prompt">C:\sajjad&gt;</span> <a href="/">cd ~</a> <span class="caret"></span></p>
+</main>
+<script>
+  var p = location.pathname.replace(/^\//,'') || 'page';
+  document.getElementById('path').textContent = p;
+  document.getElementById('path2').textContent = p;
+</script>
 </body>
 </html>
