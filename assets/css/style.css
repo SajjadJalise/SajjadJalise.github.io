@@ -403,3 +403,16 @@ input,textarea{
 .doom-touch button:active{background:#c81e1e;border-color:#c81e1e;color:#fff}
 .doom-touch .doom-fire{color:#ffb3a0;border-color:#7a1e1e}
 .doom-card .doom-note{margin-top:1rem;color:#8b949e}
+
+/* ===== projects list ===== */
+.projects{margin-top:.4rem}
+.project{padding:1.5rem .3rem 1.6rem;border-bottom:1px solid rgba(255,255,255,.09)}
+.project:first-child{border-top:1px solid rgba(255,255,255,.09)}
+.project-head{margin:0 0 .7rem;font-size:.92rem}
+.project-name{color:#fff;font-weight:700}
+.project-tag{color:#6e7681;font-size:.8rem;margin-left:.8rem}
+.project-desc{margin:0;color:#c9d1d9;max-width:62ch}
+.project-links{display:flex;flex-wrap:wrap;gap:.6rem 2rem;margin:1rem 0 0}
+.project-links a{color:#e6edf3;text-decoration:none;border-bottom:1px solid #484f58;padding-bottom:.15rem}
+.project-links a span{color:#6e7681}
+.project-links a:hover{color:#fff;border-bottom-color:#e6edf3}
