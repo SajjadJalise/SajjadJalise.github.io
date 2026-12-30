@@ -306,14 +306,16 @@
   var commands = {
     help: function () {
       print('available commands:');
-      print('  whoami    about     projects   code');
-      print('  contact   ls        clear      date');
+      print('  works     about     code       blog');
+      print('  books     contact   whoami     ls');
+      print('  clear     date');
       print('  ...and maybe a few that are not listed.');
     },
     whoami: function () { print('sajjad jalise — computer engineering × graphic design'); },
     about: function () { print('opening about.txt …'); go('about'); },
     projects: function () { print('varraqan/  franklin-nameh/  doom-93/  python-exercises/'); go('projects'); },
     work: function () { commands.projects(); },
+    works: function () { commands.projects(); },
     code: function () { print('opening code.py …'); go('code'); },
     github: function () { print('github.com/SajjadJalise'); go('code'); },
     contact: function () { print('running contact.sh …'); go('contact'); },
@@ -331,8 +333,9 @@
     'theme powershell': function () { document.body.classList.add('powershell'); print('theme: powershell (blue). "theme cmd" to return.'); },
     'theme cmd': function () { document.body.classList.remove('powershell'); print('theme: cmd (black).'); },
     doom: function () { print('☠ opening .hidden/doom …'); setTimeout(openDoom, 450); },
-    blog: function () {
-      print('opening .hidden/blog … password required.');
+    blog: function () { print('opening blog/ …'); go('blog'); },
+    blog_admin: function () {
+      print('opening .hidden/blog_admin … password required.');
       setTimeout(function () { if (window.SajjadBlog) window.SajjadBlog.open(); }, 450);
     }
   };
@@ -546,3 +549,31 @@
     })(start);
   })();
 })();
+
+
+  /* Scroll tilt-shift: a slight lean + softening as sections pass the
+     top and bottom edges of the viewport. */
+  if (!reduced) {
+    var tiltEls = Array.prototype.slice.call(document.querySelectorAll('.hero, .pane'));
+    var tiltTicking = false;
+    function tiltUpdate() {
+      tiltTicking = false;
+      var vh = window.innerHeight;
+      tiltEls.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        var center = r.top + r.height / 2;
+        var p = (center - vh / 2) / vh;
+        if (p > 1) p = 1; if (p < -1) p = -1;
+        var lean = (-p * 2.2).toFixed(2);
+        var shift = (p * 8).toFixed(1);
+        var soft = Math.abs(p) > 0.55 ? ((Math.abs(p) - 0.55) * 1.4).toFixed(2) : 0;
+        el.style.transform = 'perspective(1200px) rotateX(' + lean + 'deg) translateY(' + shift + 'px)';
+        el.style.filter = soft > 0 ? 'blur(' + soft + 'px)' : '';
+      });
+    }
+    window.addEventListener('scroll', function () {
+      if (!tiltTicking) { tiltTicking = true; requestAnimationFrame(tiltUpdate); }
+    }, { passive: true });
+    window.addEventListener('resize', tiltUpdate);
+    tiltUpdate();
+  }
