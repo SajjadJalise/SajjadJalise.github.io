@@ -246,3 +246,49 @@ main{display:block}
   .hero-term{justify-self:start;order:2}
   .hero-index{order:1}
 }
+
+/* ===== GitHub live — clear + interesting ===== */
+.gh-head{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.gh-title{font-size:clamp(1.8rem,4.5vw,2.8rem);margin:0;color:#fff;letter-spacing:-.01em}
+.gh-sub{margin:.4rem 0 0;color:#8b949e;font-size:.9rem}
+.gh-open{color:#58a6ff;text-decoration:none;font-weight:700;border:1px solid #2f81f7;padding:.55rem 1.1rem;transition:background .3s,color .3s}
+.gh-open:hover{background:#2f81f7;color:#fff}
+.gh-counters{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid rgba(255,255,255,.14);margin-bottom:1.6rem}
+.gh-counters div{padding:1.3rem 1rem;text-align:center;border-right:1px solid rgba(255,255,255,.1)}
+.gh-counters div:last-child{border-right:0}
+.gh-counters strong{display:block;font-size:clamp(1.7rem,4vw,2.6rem);line-height:1;color:#fff}
+.gh-counters span{display:block;margin-top:.55rem;font-size:.68rem;text-transform:uppercase;letter-spacing:.14em;color:#8b949e}
+.gh-heat{margin:0 0 1.6rem;border:1px solid rgba(255,255,255,.14);padding:1.3rem;background:rgba(13,17,23,.6)}
+.gh-heat figcaption{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:#e6edf3;margin-bottom:1rem}
+.gh-legend{color:#8b949e;display:inline-flex;align-items:center;gap:.3rem}
+.gh-legend i{width:11px;height:11px;display:inline-block}
+.l0{background:#161b22}.l1{background:#0e3a6e}.l2{background:#1663c7}.l3{background:#2f81f7}.l4{background:#79c0ff}
+.gh-heat-scroll{overflow-x:auto;padding-bottom:.4rem}
+.gh-heat-grid{display:grid;grid-template-rows:repeat(7,13px);grid-auto-flow:column;grid-auto-columns:13px;gap:3px;width:max-content}
+.gh-cell{width:13px;height:13px;background:#161b22;transition:transform .15s,outline .15s}
+.gh-cell:hover{transform:scale(1.45);outline:1px solid #fff;z-index:2;position:relative}
+.gh-cell.today{outline:1.5px solid #fff;outline-offset:1px}
+.gh-heat-note{margin:.9rem 0 0;font-size:.82rem;color:#8b949e}
+.gh-heat-note b{color:#58a6ff}
+.gh-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-bottom:2.2rem}
+.gh-box{border:1px solid rgba(255,255,255,.14);padding:1.3rem;background:rgba(13,17,23,.6)}
+.gh-box h3{margin:0 0 1.1rem;font-size:.92rem;color:#e6edf3}
+.repo{display:block;text-decoration:none;padding:.85rem .2rem;border-bottom:1px solid rgba(255,255,255,.08);transition:transform .3s,background .3s}
+.repo:hover{transform:translateX(6px);background:rgba(47,129,247,.07)}
+.repo-name{color:#58a6ff;font-weight:700}
+.repo-desc{display:block;color:#c9d1d9;font-size:.85rem;margin:.25rem 0}
+.repo-meta{color:#8b949e;font-size:.78rem}
+.repo-meta .lang-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2f81f7;margin-right:.35rem}
+.gh-langs{margin-top:1.2rem}
+.lang-bar{display:flex;height:9px;overflow:hidden;background:#161b22}
+.lang-bar i{display:block;height:100%}
+.lang-names{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.6rem;font-size:.78rem;color:#8b949e}
+.gh-activity{list-style:none;margin:0;padding:0;font-size:.86rem}
+.gh-activity li{padding:.7rem .2rem;border-bottom:1px solid rgba(255,255,255,.08);color:#c9d1d9}
+.gh-activity .when{color:#6e7681;font-size:.76rem;display:block;margin-top:.15rem}
+.gh-activity b{color:#58a6ff;font-weight:700}
+@media (max-width:760px){
+  .gh-counters{grid-template-columns:repeat(2,1fr)}
+  .gh-counters div{border-bottom:1px solid rgba(255,255,255,.1)}
+  .gh-cols{grid-template-columns:1fr}
+}
