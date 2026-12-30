@@ -225,7 +225,7 @@ main{display:block}
 .hero-quote{font-size:.9rem;line-height:1.9;color:#c9d1d9;margin:0;max-width:26rem}
 .dots{height:1px;margin:2rem 0;background-image:linear-gradient(90deg,#484f58 22%,transparent 0);background-size:9px 1px;background-repeat:repeat-x;transform-origin:left;animation:dots-draw 1.6s ease both .4s}
 @keyframes dots-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.index-nav{display:flex;flex-direction:column;gap:.55rem;font-size:.9rem;margin-bottom:2.4rem}
+.index-nav{display:grid;grid-template-columns:repeat(3,max-content);gap:.7rem 2.2rem;font-size:.9rem;margin-bottom:2.4rem}
 .index-nav a{color:#c9d1d9;text-decoration:none;width:max-content;transition:transform .3s cubic-bezier(.2,.8,.2,1),color .3s}
 .index-nav a span{color:#58a6ff;margin-right:.9rem}
 .index-nav a::after{content:" →";opacity:0;transition:opacity .3s}
@@ -496,3 +496,7 @@ body.powershell .term-chrome{background:#012456}
 .post-body hr{border:0;border-top:1px dotted #484f58;margin:1.6rem 0}
 .blog-advanced{margin-top:1rem;color:#8b949e;font-size:.88rem}
 .blog-advanced summary{cursor:pointer}
+
+/* scroll tilt-shift: sections lean and soften slightly at viewport edges */
+.pane,.hero{will-change:transform,filter;transform-origin:50% 50%}
+@media (prefers-reduced-motion:reduce){.pane,.hero{transform:none!important;filter:none!important}}
