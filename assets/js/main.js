@@ -247,11 +247,18 @@
     lastFocus = document.activeElement;
     overlay.hidden = false;
     document.body.style.overflow = 'hidden';
-    if (window.SajjadDoom) window.SajjadDoom.start();
+    if (!window.__doomStarted) {
+      window.__doomStarted = true;
+      var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'assets/doom/js-dos.css'; document.head.appendChild(css);
+      var js = document.createElement('script'); js.src = 'assets/doom/js-dos.js';
+      js.onload = function () {
+        Dos(document.getElementById('doomDos'), { url: 'assets/doom/doom.jsdos', pathPrefix: 'assets/doom/emulators/', autoStart: true });
+      };
+      document.head.appendChild(js);
+    }
     document.getElementById('doomClose').focus();
   }
   function closeDoom() {
-    if (window.SajjadDoom) window.SajjadDoom.stop();
     overlay.hidden = true;
     document.body.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -553,6 +560,7 @@
 
   /* Scroll tilt-shift: a slight lean + softening as sections pass the
      top and bottom edges of the viewport. */
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduced) {
     var tiltEls = Array.prototype.slice.call(document.querySelectorAll('.hero, .pane'));
     var tiltTicking = false;
