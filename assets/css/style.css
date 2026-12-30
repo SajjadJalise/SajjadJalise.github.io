@@ -481,3 +481,14 @@ input,textarea{
 .blog-post-row button:hover{background:#e6edf3;color:#000}
 .blog-editing{color:#e8c85a;font-size:.88rem;margin:0 0 .4rem}
 @media (max-width:640px){.blog-listbar{flex-direction:column}.blog-post-list{min-width:0;width:100%}}
+
+.books-details{border:1px solid #21262d;padding:1.1rem 1.2rem}
+.books-details summary{cursor:pointer;color:#fff;font-size:1rem;list-style:none}
+.books-details summary::-webkit-details-marker{display:none}
+.books-caret{display:inline-block;color:#8b949e;transition:transform .25s ease;margin-right:.4rem}
+.books-details[open] .books-caret{transform:rotate(90deg)}
+.books-list{columns:2;column-gap:3rem;margin:1.3rem 0 .4rem;padding:0;list-style:none}
+.books-list li{break-inside:avoid;padding:.32rem 0;border-bottom:1px dotted #21262d;font-size:.88rem;line-height:1.55;color:#c9d1d9}
+.book-no{color:#484f58;margin-right:.55rem}
+.book-title{color:#e6edf3}
+@media (max-width:760px){.books-list{columns:1}}
