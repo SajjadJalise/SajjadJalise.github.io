@@ -403,7 +403,18 @@
         <label class="blog-field"><span>tags</span>
           <input id="blogTags" type="text" placeholder="design, university, books">
         </label>
-        <label class="blog-field"><span>post — markdown: # heading, **bold**, - list, [link](url). Drop or paste images/files right into the text.</span>
+        <label class="blog-field"><span>post — write, format with the tools, drop or paste images/files right into the text</span>
+        <div class="blog-toolbar" role="toolbar" aria-label="Formatting">
+          <button type="button" data-fmt="bold" title="Bold"><strong>B</strong></button>
+          <button type="button" data-fmt="italic" title="Italic"><em>I</em></button>
+          <button type="button" data-fmt="h2" title="Heading">H</button>
+          <button type="button" data-fmt="quote" title="Quote">❝</button>
+          <button type="button" data-fmt="list" title="List">☰</button>
+          <button type="button" data-fmt="link" title="Link">link</button>
+          <button type="button" data-fmt="code" title="Code">&lt;/&gt;</button>
+          <button type="button" data-fmt="divider" title="Divider">—</button>
+          <span class="blog-toolbar-note">select text, then tap a tool · put the cursor where an image should go, then add it</span>
+        </div>
           <textarea id="blogBody" rows="14" placeholder="Write it here, Sajjad…"></textarea>
         </label>
         <div class="blog-attach">
@@ -415,14 +426,16 @@
         <div id="blogFiles" class="blog-files"></div>
         <div id="blogPreview" class="blog-preview post-body" hidden></div>
         <p class="blog-meta"><span id="blogWords"></span></p>
-        <label class="blog-field"><span>github token — only for publishing, stored only in this browser if you tick remember</span>
-          <input id="blogToken" type="password" autocomplete="off" placeholder="github_pat_…">
-        </label>
-        <label class="blog-check"><input id="blogRemember" type="checkbox"> remember token on this device</label>
-        <p class="blog-note dim">One-time setup: GitHub → Settings → Developer settings → Fine-grained tokens → generate one for only this repository with <strong>Contents: read and write</strong>. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create token ↗</a> — or skip it and use “copy post” to send the post to Jal.</p>
+        <details class="blog-advanced">
+          <summary>advanced: publish with a github token instead</summary>
+          <label class="blog-field"><span>github token — stored only in this browser if you tick remember</span>
+            <input id="blogToken" type="password" autocomplete="off" placeholder="github_pat_…">
+          </label>
+          <label class="blog-check"><input id="blogRemember" type="checkbox"> remember token on this device</label>
+        </details>
         <p id="blogStatus" class="blog-msg" role="status"></p>
         <div class="blog-actions">
-          <button id="blogPublishBtn" class="blog-btn primary" type="button">publish →</button>
+          <button id="blogPublishBtn" class="blog-btn primary" type="button">send →</button>
           <button id="blogPreviewBtn" class="blog-btn" type="button">preview</button>
           <button id="blogCopyBtn" class="blog-btn" type="button">copy post</button>
           <button id="blogDownloadBtn" class="blog-btn" type="button">download .md</button>
