@@ -591,3 +591,7 @@ body.game-open{overflow:hidden!important}
 
 .hl{background:#1f6feb;color:#fff;padding:.02em .18em}
 .contact h2.contact-title em{background:#1f6feb;color:#fff!important;padding:.02em .18em}
+
+.hero{align-items:start}
+.hero-term{margin-top:.15rem}
+.console-out a{color:#58a6ff;text-decoration:underline}
