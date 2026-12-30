@@ -324,7 +324,7 @@
     books: function () { print('opening books/top-100.txt …'); go('books'); },
     ls: function () { print('index.html  about.txt  projects/  code.py  blog/  books/  currently.md  contact.sh'); },
     'ls -la': function () { print('index.html  about.txt  projects/  code.py  currently.md  contact.sh  .hidden'); },
-    date: function () { print(new Date().toString()); },
+    date: function () { var n=new Date(); print(n.toString()); try{ print(new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(n)); }catch(e){} },
     clear: function () { out.innerHTML = ''; },
     sudo: function () { print('nice try. this workspace has one owner.'); },
     'sudo hire sajjad': function () {
@@ -433,10 +433,31 @@
       ['The Story of My Life — Helen Keller','Deaf and blind, she finds language at a water pump — w-a-t-e-r spelled into one hand while the other feels it flow — and the world breaks open, word by word.']
     ]; var pick=b[Math.floor(Math.random()*b.length)]; print('📖 ' + pick[0]); print(pick[1]); print('(full shelf: books)'); return true; }
     if (cmd === 'time') { print(new Date().toLocaleTimeString()); return true; }
-    if (cmd === 'cal') { print(new Date().toDateString()); return true; }
+    if (cmd === 'cal') { var n=new Date(); print(n.toDateString()); try{ print(new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(n)); }catch(e){} return true; }
     if (cmd === 'weather') { print('Qom: look out the window, then check the morning report.'); return true; }
     if (cmd === 'email') { print('sajjadjalise@ut.ac.ir · sajjadjalise@gmail.com'); go('contact'); return true; }
     if (cmd === 'doom' || cmd === 'pacman' || cmd === 'mario') return false;
+
+    if (cmd === 'keys' || cmd === 'shortcuts') { print('Cmd/Ctrl+K  command space'); print('↑ ↓         command history'); print('Tab         complete a command'); print('Esc         close things'); return true; }
+    if (cmd === 'skills') { print('graphic design · typography · watercolor painting · Python · C'); return true; }
+    if (cmd === 'now') { print('Term 1 at UT Farabi — studying, building CS50x, learning Figma + German.'); return true; }
+    if (cmd === 'top') { window.scrollTo({top:0,behavior:'smooth'}); return true; }
+    if (cmd === 'bottom') { go('contact'); return true; }
+    if (cmd === 'print') { print('opening print…'); setTimeout(function(){window.print();},400); return true; }
+    if (cmd === 'fullscreen') { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); return true; }
+    if (cmd === 'views') { var v=document.getElementById('viewsCount'); print('views: ' + (v ? v.textContent : '?')); return true; }
+    if (cmd === 'copy') { var em = arg.indexOf('gmail')>-1 ? 'sajjadjalise@gmail.com' : 'sajjadjalise@ut.ac.ir'; if (navigator.clipboard) navigator.clipboard.writeText(em); print('copied: ' + em); return true; }
+    if (cmd === 'search') {
+      if (!arg) { print('search <word> — searches blog posts'); return true; }
+      fetch('assets/data/posts.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(posts){
+        var hits=posts.filter(function(p){return (p.title+' '+(p.body||'')).toLowerCase().indexOf(arg.toLowerCase())>-1;});
+        if(!hits.length) print('no post matches "' + arg + '"');
+        hits.forEach(function(p){ print('  ' + p.slug + '.md — ' + p.title); });
+      }).catch(function(){ print('search failed'); });
+      return true;
+    }
+    if (cmd === 'random-post') { fetch('assets/data/posts.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(posts){ var p=posts[Math.floor(Math.random()*posts.length)]; print('🎲 ' + p.title + ' — cat blog/' + p.slug + '.md'); }); return true; }
+    if (cmd === 'konami') { print('↑ ↑ ↓ ↓ ← → ← → B A — some doors need the right knock.'); return true; }
     if (cmd === 'books' && arg) { print('books/top-100.txt — run: books'); return true; }
     return false;
   }
@@ -586,6 +607,8 @@
     { hidden: true, label: '> quote', hint: 'a line from this site', run: function () { runCmd('quote'); } },
     { hidden: true, label: '> git status', hint: 'working tree: books everywhere', run: function () { runCmd('git status'); } },
     { hidden: true, label: '> 42', hint: 'the answer', run: function () { runCmd('42'); } },
+    { hidden: true, label: '> keys', hint: 'keyboard shortcuts', run: function () { runCmd('keys'); } },
+    { hidden: true, label: '> random-post', hint: 'a random blog post', run: function () { runCmd('random-post'); } },
     { hidden: true, label: '> cat currently.md', hint: 'what I am doing now', run: function () { runCmd('cat currently.md'); } }
   ];
   var filtered = items.filter(function(i){return !i.hidden;}), activeIdx = 0;
