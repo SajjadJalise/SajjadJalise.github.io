@@ -299,11 +299,39 @@
     out.appendChild(p);
     out.scrollTop = out.scrollHeight;
   }
-  function printLink(text, href) {
+  function highlightWord(root, word) {
+    var rx = new RegExp('(' + word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    while (walker.nextNode()) { if (rx.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode); rx.lastIndex = 0; }
+    nodes.forEach(function (node) {
+      var frag = document.createDocumentFragment();
+      node.nodeValue.split(rx).forEach(function (part) {
+        if (part.toLowerCase() === word.toLowerCase()) {
+          var m = document.createElement('mark'); m.className = 'hl-search'; m.textContent = part; frag.appendChild(m);
+        } else frag.appendChild(document.createTextNode(part));
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+  function printLink(text, href, title, query) {
     var p = document.createElement('p');
     var a = document.createElement('a');
     a.textContent = text; a.href = href;
-    a.addEventListener('click', function (e) { e.preventDefault(); go('blog'); });
+    a.addEventListener('click', function (e) {
+      e.preventDefault(); go('blog');
+      setTimeout(function () {
+        document.querySelectorAll('.post').forEach(function (post) {
+          var t = post.querySelector('.post-title');
+          if (t && t.textContent === title) {
+            post.classList.remove('drawer-hidden'); post.open = true;
+            post.querySelectorAll('mark.hl-search').forEach(function (m) { m.replaceWith(document.createTextNode(m.textContent)); });
+            if (query) highlightWord(post, query);
+            post.scrollIntoView({behavior:'smooth', block:'start'});
+          }
+        });
+      }, 350);
+    });
     p.appendChild(a); out.appendChild(p); out.scrollTop = out.scrollHeight;
   }
   function go(id) {
@@ -382,7 +410,7 @@
         var hits = posts.filter(function(p){ return (p.title + ' ' + (p.body||'') + ' ' + (p.bodyFa||'')).toLowerCase().indexOf(q.toLowerCase()) > -1; });
         if (!hits.length) { print('no blog matches "' + q + '"'); return; }
         print(hits.length + ' blog(s) matching "' + q + '":');
-        hits.forEach(function(p){ printLink('  → ' + p.title + '  (' + p.slug + '.md)', '#blog'); });
+        hits.forEach(function(p){ printLink('  → ' + p.title + '  (' + p.slug + '.md)', '#blog', p.title, q); });
       }).catch(function(){ print('search failed'); });
       return true;
     }
