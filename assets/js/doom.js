@@ -656,11 +656,11 @@
       ctx.drawImage(IMG.stbar, 0, VIEW, W, H - VIEW);
       if (ready(IMG.stfst01)) ctx.drawImage(IMG.stfst01, W / 2 - 24, VIEW + 8, 48, 58);
       ctx.textAlign = 'right'; ctx.font = 'bold 44px monospace'; ctx.fillStyle = '#c81e1e';
-      ctx.fillText(String(player.weapon === 'shotgun' ? player.shells : player.ammo), 92, VIEW + 56);
-      ctx.fillText(Math.round(player.hp) + '%', 232, VIEW + 56);
-      ctx.fillText(Math.round(player.armor) + '%', 478, VIEW + 56);
+      ctx.fillText(String(player.weapon === 'shotgun' ? player.shells : player.ammo), 88, VIEW + 56);
+      ctx.fillText(Math.round(player.hp) + '%', 192, VIEW + 56);
+      ctx.fillText(Math.round(player.armor) + '%', 446, VIEW + 56);
       ctx.font = 'bold 20px monospace'; ctx.fillStyle = '#e8ddc4'; ctx.textAlign = 'left';
-      ctx.fillText(kills + '/' + totalKills, 322, VIEW + 34);
+      ctx.fillText(kills + '/' + totalKills, 268, VIEW + 34);
       return;
     }
     ctx.fillStyle = '#241d16'; ctx.fillRect(0, VIEW, W, H - VIEW);
