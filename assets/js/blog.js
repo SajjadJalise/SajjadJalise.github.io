@@ -80,6 +80,7 @@
       body.innerHTML = body.dataset.original;
       body.removeAttribute('dir'); body.style.textAlign = '';
       delete body.dataset.translated;
+      var note0 = btn.parentElement.querySelector('.translate-note'); if (note0) note0.hidden = true;
       btn.textContent = 'Fa';
       return;
     }
@@ -110,6 +111,7 @@
     chain.then(function () {
       body.dataset.translated = '1';
       body.setAttribute('dir', 'rtl'); body.style.textAlign = 'right';
+      var note = btn.parentElement.querySelector('.translate-note'); if (note) note.hidden = false;
       btn.disabled = false; btn.textContent = 'En';
     }).catch(function () {
       btn.disabled = false; btn.textContent = '!Fa';
@@ -132,7 +134,8 @@
         '<span class="post-title">' + esc(p.title) + '</span>' +
         '<span class="post-tags">' + tags + '</span>' +
         '<button type="button" class="translate-btn" title="ترجمه به فارسی">Fa</button></summary>' +
-        '<div class="post-body">' + md(p.body || '') + '</div></details>';
+        '<div class="post-body">' + md(p.body || '') + '</div>' +
+        '<p class="translate-note" hidden>ترجمه به‌صورت خودکار برگردان فارسی شده</p></details>';
     }).join('');
     listEl.querySelectorAll('.translate-btn').forEach(function (btn) {
       btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); translatePost(btn); });
