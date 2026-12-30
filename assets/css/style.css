@@ -354,3 +354,19 @@ body.powershell .term-chrome{background:#012456}
 .boot-foot{margin:0;color:#6e7681;font-size:.8rem;display:flex;gap:.6rem}
 .boot-foot #bootPct{color:#fff;font-weight:700;min-width:3.2em}
 .boot-skip{margin-left:auto}
+
+/* ===== github, minimal ===== */
+.gh-counters{border:0;background:none}
+.gh-counters div{border:0;padding:.4rem .4rem;text-align:left}
+.gh-counters strong{font-size:1.15rem;font-weight:700}
+.gh-counters span{font-size:.72rem}
+.gh-heat-wrap{border:0;background:none;padding:1rem 0}
+.gh-cell{width:9px;height:9px}
+.gh-heat-legend .gh-cell{width:9px;height:9px}
+.gh-lang-wrap,.gh-activity{display:none}
+.repo-grid{display:block}
+.repo-card{border:0;border-bottom:1px solid #21262d;background:none;padding:.9rem 0}
+.repo-card:hover{transform:none;border-color:#30363d}
+.repo-desc{margin:.25rem 0}
+.gh-open{border:0;padding:0;color:#8b949e}
+.gh-open:hover{background:none;color:#fff}
