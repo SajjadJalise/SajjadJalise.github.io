@@ -295,3 +295,24 @@ main{display:block}
 .dos-container{width:100%;height:min(68vh,620px);background:#000;border:3px solid #2f81f7;position:relative}
 .doom-card .doom-note{margin-top:1rem}
 .doom-note a{color:#58a6ff}
+
+/* ===== palette rebalance: black/white/gray lead, blue whispers ===== */
+.c-blue,.prompt,.dollar,.index-nav a span,.gh-activity b,.repo-name,.doom-eyebrow,.doom-note a,.gh-heat-note b{color:#e6edf3}
+.hero-links a{background-image:linear-gradient(#e6edf3,#e6edf3)}
+.gh-open{color:#e6edf3;border-color:#484f58}
+.gh-open:hover{background:#e6edf3;color:#000}
+.dos-container{border-color:#484f58}
+.term-dots i:first-child{background:#e6edf3}
+.console-prompt{color:#e6edf3}
+.logo{border-color:#484f58}
+.logo .logo-j{color:#fff}
+.tab.active{box-shadow:inset 0 2px 0 #e6edf3}
+.progress{background:#e6edf3;box-shadow:none}
+.l1{background:#21262d}.l2{background:#484f58}.l3{background:#8b949e}.l4{background:#e6edf3}
+.repo-meta .lang-dot{background:#8b949e}
+.spotlight{background:radial-gradient(600px circle at var(--mx,50%) var(--my,20%),rgba(255,255,255,.06),transparent 65%)}
+/* the only blue left: caret, live dot, today square */
+.caret,.h1-caret{background:#2f81f7}
+.dot-live{background:#2f81f7}
+.gh-cell.today{outline-color:#2f81f7}
+::selection{background:#e6edf3;color:#000}
