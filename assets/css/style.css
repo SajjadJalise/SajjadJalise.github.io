@@ -545,3 +545,21 @@ body.game-open{overflow:hidden!important}
 
 .translate-btn{margin-left:auto;align-self:center;background:none;border:0;color:#8b949e;font-family:var(--mono);font-size:.82rem;letter-spacing:.04em;padding:0;cursor:pointer}
 .translate-btn:hover{background:none;color:#e6edf3}
+
+/* mobile optimisation */
+@media (max-width:640px){
+  body{font-size:15px}
+  .hero{padding:1rem .9rem 2rem}
+  .pane,.section{padding-left:.9rem;padding-right:.9rem}
+  .index-nav{grid-template-columns:repeat(3,1fr);gap:.55rem .3rem;font-size:.8rem}
+  .term{font-size:.82rem}
+  .post summary{gap:.3rem .7rem}
+  .post-title{font-size:1rem}
+  .post-body{max-width:100%}
+  .post-body img{max-width:100%!important}
+  .doom-card{padding:.7rem}
+  .doom-head h2{font-size:1.2rem}
+  .views-badge{float:none;display:block;margin:.6rem 0 0}
+  .blog-card{padding:1rem .8rem}
+  input,textarea,select{font-size:16px}
+}
