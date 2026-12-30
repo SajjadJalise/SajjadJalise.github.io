@@ -515,3 +515,5 @@ body{overflow-x:clip}
 .drawer-hidden{display:none!important}
 .show-more{display:block;margin:1rem 0 0;background:none;border:1px solid #30363d;color:#c9d1d9;font:inherit;font-size:.85rem;padding:.45rem .9rem;cursor:pointer;border-radius:2px}
 .show-more:hover{color:#fff;border-color:#8b949e}
+
+.logo{gap:.08rem}.logo-path{margin-left:.6rem}
