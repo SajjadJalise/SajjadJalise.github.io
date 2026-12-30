@@ -742,15 +742,18 @@
     };
     window.__doomGameOver = function (kills) {
       var secs = startedAt ? Math.floor((Date.now() - startedAt) / 1000) : 0;
-      window.__doomFinalScore = kills * 100 + secs;
+      window.__doomFinalScore = kills * 100;
       if (timerEl) timerEl.textContent = 'score: ' + window.__doomFinalScore;
-      var again = document.getElementById('doomAgain'); if (again) again.hidden = false;
+      if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock();
+      var cont = document.getElementById('doomContinue'); if (cont) cont.hidden = false;
       var nameEl = document.getElementById('doomName');
       if (nameEl) { nameEl.placeholder = 'you died — your name'; nameEl.focus(); }
     };
+    var noBtn = document.getElementById('doomNo');
+    if (noBtn) noBtn.addEventListener('click', function () { closeDoom(); });
     var againBtn = document.getElementById('doomAgain');
     if (againBtn) againBtn.addEventListener('click', function () {
-      againBtn.hidden = true;
+      var cont2 = document.getElementById('doomContinue'); if (cont2) cont2.hidden = true;
       if (window.SajjadDoom) window.SajjadDoom.restart();
     });
     form.addEventListener('submit', function (e) {
