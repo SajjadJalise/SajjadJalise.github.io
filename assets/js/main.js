@@ -251,6 +251,7 @@
     document.getElementById('doomClose').focus();
   }
   function closeDoom() {
+    if (window.SajjadDoom) window.SajjadDoom.stop();
     overlay.hidden = true;
     document.body.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -494,7 +495,7 @@
   });
   palette.addEventListener('click', function (e) { if (e.target === palette) closePalette(); });
 
-  /* Boot loader — ~2 seconds, skippable, respects reduced motion */
+  /* Boot loader — ~3 seconds, skippable, respects reduced motion */
   (function bootLoader() {
     var boot = document.getElementById('boot');
     if (!boot) return;
@@ -510,7 +511,7 @@
       'Mounting /code ......... <span class="ok">live from GitHub</span>',
       'Starting CMD ........... <span class="blue">C:\\sajjad&gt;</span>'
     ];
-    var start = performance.now(), DURATION = 2000, finished = false;
+    var start = performance.now(), DURATION = 3000, finished = false;
     function finish() {
       if (finished) return;
       finished = true;
