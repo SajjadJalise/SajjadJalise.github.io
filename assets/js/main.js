@@ -539,6 +539,7 @@
   var palette = document.getElementById('palette');
   var paletteInput = document.getElementById('paletteInput');
   var paletteList = document.getElementById('paletteList');
+  function runCmd(c){ window.scrollTo({top:0,behavior:reduced?'auto':'smooth'}); setTimeout(function(){ if(input&&form){input.value=c; form.dispatchEvent(new Event('submit',{cancelable:true}));} },450); }
   var items = [
     { label: '[01] works', hint: 'projects/', run: function () { go('projects'); } },
     { label: '[02] about', hint: 'about.txt', run: function () { go('about'); } },
@@ -550,9 +551,20 @@
     { label: 'LinkedIn', hint: 'linkedin.com/in/sajjad-jalise', run: function () { window.open('https://www.linkedin.com/in/sajjad-jalise', '_blank'); } },
     { label: 'Email — university', hint: 'sajjadjalise@ut.ac.ir', run: function () { location.href = 'mailto:sajjadjalise@ut.ac.ir'; } },
     { label: 'Email — Gmail', hint: 'sajjadjalise@gmail.com', run: function () { location.href = 'mailto:sajjadjalise@gmail.com'; } },
-    { label: 'Terminal', hint: 'back to top', run: function () { window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); } }
+    { label: 'Terminal', hint: 'back to top', run: function () { window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); } },
+    { hidden: true, label: '> neofetch', hint: 'who is this machine?', run: function () { runCmd('neofetch'); } },
+    { hidden: true, label: '> ls projects', hint: 'list my projects in the terminal', run: function () { runCmd('ls projects'); } },
+    { hidden: true, label: '> ls blog', hint: 'list blog posts in the terminal', run: function () { runCmd('ls blog'); } },
+    { hidden: true, label: '> tree', hint: 'the whole workspace, as a tree', run: function () { runCmd('tree'); } },
+    { hidden: true, label: '> fortune', hint: 'a small fortune', run: function () { runCmd('fortune'); } },
+    { hidden: true, label: '> coffee', hint: 'brew one', run: function () { runCmd('coffee'); } },
+    { hidden: true, label: '> matrix', hint: 'wake up…', run: function () { runCmd('matrix'); } },
+    { hidden: true, label: '> theme powershell', hint: 'blue terminal', run: function () { runCmd('theme powershell'); } },
+    { hidden: true, label: '> theme cmd', hint: 'black terminal', run: function () { runCmd('theme cmd'); } },
+    { hidden: true, label: '> sudo hire sajjad', hint: 'permission required', run: function () { runCmd('sudo hire sajjad'); } },
+    { hidden: true, label: '> cat currently.md', hint: 'what I am doing now', run: function () { runCmd('cat currently.md'); } }
   ];
-  var filtered = items, activeIdx = 0;
+  var filtered = items.filter(function(i){return !i.hidden;}), activeIdx = 0;
   function renderPalette() {
     paletteList.innerHTML = '';
     filtered.forEach(function (item, i) {
@@ -567,7 +579,7 @@
   }
   function openPalette() {
     palette.hidden = false;
-    paletteInput.value = '';
+    paletteInput.value = ''; filtered = items.filter(function(i){return !i.hidden;}); activeIdx = 0;
     filtered = items; activeIdx = 0;
     renderPalette();
     paletteInput.focus();
@@ -586,7 +598,7 @@
   });
   paletteInput.addEventListener('input', function () {
     var q = paletteInput.value.toLowerCase();
-    filtered = items.filter(function (i) { return (i.label + ' ' + i.hint).toLowerCase().indexOf(q) > -1; });
+    filtered = items.filter(function (i) { if (i.hidden && q.length < 3) return false; return (i.label + ' ' + i.hint).toLowerCase().indexOf(q) > -1; });
     activeIdx = 0;
     renderPalette();
   });
