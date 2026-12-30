@@ -247,18 +247,11 @@
     lastFocus = document.activeElement;
     overlay.hidden = false;
     document.body.style.overflow = 'hidden';
-    if (!window.__doomStarted) {
-      window.__doomStarted = true;
-      var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'assets/doom/js-dos.css'; document.head.appendChild(css);
-      var js = document.createElement('script'); js.src = 'assets/doom/js-dos.js';
-      js.onload = function () {
-        Dos(document.getElementById('doomDos'), { url: 'assets/doom/doom.jsdos', pathPrefix: 'assets/doom/emulators/', autoStart: true }).then(function () { if (window.__doomScoreStart) window.__doomScoreStart(); });
-      };
-      document.head.appendChild(js);
-    }
+    if (window.SajjadDoom) window.SajjadDoom.start();
     document.getElementById('doomClose').focus();
   }
   function closeDoom() {
+    if (window.SajjadDoom) window.SajjadDoom.stop();
     overlay.hidden = true;
     document.body.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -614,15 +607,22 @@
     load();
     var startedAt = null, timerEl = document.getElementById('doomTimer');
     window.__doomScoreStart = function () {
-      startedAt = Date.now();
+      startedAt = Date.now(); window.__doomFinalScore = null;
       setInterval(function () {
         if (startedAt && timerEl) timerEl.textContent = 'score: ' + Math.floor((Date.now() - startedAt) / 1000) + 's';
       }, 500);
     };
+    window.__doomGameOver = function (kills) {
+      var secs = startedAt ? Math.floor((Date.now() - startedAt) / 1000) : 0;
+      window.__doomFinalScore = kills * 100 + secs;
+      if (timerEl) timerEl.textContent = 'score: ' + window.__doomFinalScore;
+      var nameEl = document.getElementById('doomName');
+      if (nameEl) { nameEl.placeholder = 'you died — your name'; nameEl.focus(); }
+    };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = document.getElementById('doomName').value.trim();
-      var score = startedAt ? Math.floor((Date.now() - startedAt) / 1000) : 0;
+      var score = (window.__doomFinalScore != null) ? window.__doomFinalScore : (startedAt ? Math.floor((Date.now() - startedAt) / 1000) : 0);
       if (!name) { document.getElementById('doomName').focus(); return; }
       fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, score: score }) })
         .then(function (r) { return r.json(); }).then(function (d) { render(d.scores); form.reset(); startedAt = Date.now(); })
