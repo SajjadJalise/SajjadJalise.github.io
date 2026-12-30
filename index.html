@@ -3,195 +3,234 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sajjad Jalise — Computer Engineering × Graphic Design</title>
-  <meta name="description" content="Sajjad Jalise is a Computer Engineering student at the University of Tehran and a graphic designer working with books, typography and publishing.">
+  <title>sajjad@workspace: ~/sajjadjalise</title>
+  <meta name="description" content="Sajjad Jalise — Computer Engineering student at the University of Tehran and graphic designer. A terminal workspace of books, typography and code.">
   <meta name="theme-color" content="#000844">
   <meta property="og:title" content="Sajjad Jalise">
-  <meta property="og:description" content="Computer Engineering student & graphic designer. Books, typography, code.">
+  <meta property="og:description" content="Computer Engineering × Graphic Design — a terminal workspace.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sajjadjalise.github.io/">
-  <meta property="og:image" content="https://sajjadjalise.github.io/assets/images/portrait.jpg">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000844'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='28' fill='%23E5D8B8' text-anchor='middle'%3ESJ%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000844'/%3E%3Ctext x='8' y='44' font-family='monospace' font-size='34' fill='%23b08a4b'%3E%3E_%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <div class="spotlight" aria-hidden="true"></div>
-  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
-  <header class="topbar">
-    <button class="logo" id="logo" type="button" aria-label="SJ — Sajjad Jalise">
-      <span class="logo-s">S</span><span class="logo-j">J</span><span class="logo-dot">.</span>
-    </button>
-    <nav aria-label="Main">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#code">Code</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <p class="top-meta">Qom, Iran <span aria-hidden="true">·</span> <span id="tehranTime">--:--</span></p>
+  <!-- window chrome -->
+  <header class="chrome">
+    <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    <p class="chrome-title">sajjad@workspace: ~/sajjadjalise — zsh</p>
+    <p class="chrome-clock"><span id="tehranTime">--:--</span> · Qom, IR</p>
   </header>
 
-  <main>
-    <section class="hero" id="top">
-      <div class="hero-copy">
-        <p class="eyebrow reveal"><span class="rule"></span> Computer Engineering × Graphic Design</p>
-        <h1 class="reveal">Sajjad<br><em>Jalise</em></h1>
-        <p class="subtitle reveal" aria-label="Computer Engineering student and graphic designer">
-          <span id="typed">Computer Engineering student</span><span class="caret" aria-hidden="true"></span>
-        </p>
-        <p class="intro reveal">
-          I study computer engineering at the University of Tehran and design
-          book covers, posters, bookmarks and publishing visuals. I am interested
-          in programming, artificial intelligence and typography — and in the
-          quiet place where a page of code and a page of a book start to resemble
-          each other.
-        </p>
-        <div class="hero-actions reveal">
-          <a class="btn btn-solid" href="#work">View my work</a>
-          <a class="btn btn-line" href="#contact">Contact me</a>
-        </div>
-        <dl class="meta-row reveal">
-          <div><dt>University</dt><dd>University of Tehran, Farabi Branch</dd></div>
-          <div><dt>Based in</dt><dd>Qom, Iran</dd></div>
-          <div><dt>GitHub</dt><dd><a href="https://github.com/SajjadJalise" target="_blank" rel="noopener">@SajjadJalise</a></dd></div>
-        </dl>
-      </div>
+  <div class="workspace">
+    <!-- activity bar -->
+    <nav class="activity" aria-label="Workspace">
+      <button class="logo" id="logo" type="button" aria-label="SJ home"><span>S</span><span class="logo-j">J</span></button>
+      <a href="#about" title="about.txt" aria-label="About">▤</a>
+      <a href="#projects" title="projects/" aria-label="Projects">▦</a>
+      <a href="#code" title="code.py" aria-label="Code">⌘</a>
+      <a href="#contact" title="contact.sh" aria-label="Contact">@</a>
+      <span class="activity-spacer"></span>
+      <a href="https://github.com/SajjadJalise" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">⎇</a>
+    </nav>
 
-      <figure class="portrait reveal">
-        <img src="assets/images/portrait.jpg" alt="Portrait of Sajjad Jalise" width="880" height="1100">
-        <figcaption><span>Fig. 01</span> The author, between engineering and typography.</figcaption>
-        <canvas id="codeWave" aria-hidden="true"></canvas>
-      </figure>
-    </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Books</span><i>✳</i><span>Typography</span><i>✳</i><span>Code</span><i>✳</i><span>Publishing</span><i>✳</i><span>Posters</span><i>✳</i><span>Python</span><i>✳</i>
-        <span>Books</span><i>✳</i><span>Typography</span><i>✳</i><span>Code</span><i>✳</i><span>Publishing</span><i>✳</i><span>Posters</span><i>✳</i><span>Python</span><i>✳</i>
-      </div>
-    </div>
-
-    <section class="section" id="about">
-      <header class="section-head reveal">
-        <p class="section-no">01</p>
-        <h2>About</h2>
-        <p class="section-note">~/about.txt</p>
-      </header>
-      <div class="about-grid">
-        <div class="about-text">
-          <p class="focus-line reveal">I am a first-year Computer Engineering student at the University of Tehran, Farabi Branch, living in Qom.</p>
-          <p class="focus-line reveal">Outside the classroom I design — covers, posters, bookmarks and the small printed details that make a book feel finished.</p>
-          <p class="focus-line reveal">My direction is simple: learn engineering properly, keep designing seriously, and let the two disciplines sharpen each other. Programming and artificial intelligence on one side; typography, print and publishing on the other.</p>
-        </div>
-        <aside class="terminal reveal" aria-label="A small terminal summary">
-          <div class="terminal-bar"><span></span><span></span><span></span><p>sajjad@ut: ~</p></div>
-          <pre><code><span class="t-prompt">$</span> whoami
-sajjad jalise
-<span class="t-prompt">$</span> cat focus.txt
-computer engineering
-graphic design · typography
-python · c · ai
-<span class="t-prompt">$</span> ls ~/currently-learning
-cs50x/  python/  figma/  german/
-<span class="t-prompt">$</span> <span class="t-caret"></span></code></pre>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section" id="work">
-      <header class="section-head reveal">
-        <p class="section-no">02</p>
-        <h2>Selected work</h2>
-        <p class="section-note">To be added</p>
-      </header>
-
-      <div class="work-empty reveal" aria-label="Projects — to be added"></div>
-    </section>
-
-    <section class="section" id="code">
-      <header class="section-head reveal">
-        <p class="section-no">03</p>
-        <h2>Code, in public</h2>
-        <p class="section-note">Live from GitHub</p>
-      </header>
-
-      <div class="github-panel reveal">
-        <div class="github-stats">
-          <div><strong id="ghRepos">—</strong><span>public repositories</span></div>
-          <div><strong id="ghFollowers">—</strong><span>followers</span></div>
-          <div><strong id="ghFollowing">—</strong><span>following</span></div>
-          <a class="github-link" href="https://github.com/SajjadJalise" target="_blank" rel="noopener">github.com/SajjadJalise ↗</a>
-        </div>
-        <figure class="heatmap">
-          <img src="https://ghchart.rshah.org/000844/SajjadJalise" alt="Sajjad Jalise GitHub contribution graph" loading="lazy"
-               onerror="this.closest('.heatmap').style.display='none'">
-          <figcaption>Contribution graph — the dots I try to keep green, one commit at a time.</figcaption>
-        </figure>
-      </div>
-
-      <div class="skills reveal">
-        <div><h3>Programming</h3><p>Python · C</p></div>
-        <div><h3>Design</h3><p>Book covers · posters · typography</p></div>
-        <div><h3>Tools</h3><p>Figma · GitHub · HTML &amp; CSS</p></div>
-        <div><h3>Languages</h3><p>Persian · English · German in progress</p></div>
-      </div>
-    </section>
-
-    <section class="section currently">
-      <header class="section-head reveal">
-        <p class="section-no">04</p>
-        <h2>Currently</h2>
-        <p class="section-note">Term 1, in progress</p>
-      </header>
-      <ul class="currently-list">
-        <li class="reveal"><span>Studying</span> Programming basics, calculus, physics — first semester, University of Tehran.</li>
-        <li class="reveal"><span>Building</span> CS50x and daily Python practice; a public record of exercises on GitHub.</li>
-        <li class="reveal"><span>Reading</span> Hard science fiction, and old Franklin / Pocket Books editions I collect and restore.</li>
+    <!-- file explorer -->
+    <aside class="explorer" aria-label="File explorer">
+      <p class="explorer-head">EXPLORER</p>
+      <p class="tree-root">▾ sajjadjalise</p>
+      <ul class="tree">
+        <li><a href="#top"><span class="f-html">&lt;/&gt;</span> index.html</a></li>
+        <li><a href="#about"><span class="f-txt">≡</span> about.txt</a></li>
+        <li><a href="#projects"><span class="f-dir">▸</span> projects/</a></li>
+        <li><a href="#code"><span class="f-py">py</span> code.py</a></li>
+        <li><a href="#currently"><span class="f-md">#</span> currently.md</a></li>
+        <li><a href="#contact"><span class="f-sh">$</span> contact.sh</a></li>
+        <li class="tree-hidden" aria-hidden="true"><span class="f-lock">.</span> .hidden</li>
       </ul>
-    </section>
-  </main>
+      <div class="explorer-foot">
+        <p><span class="dot-live"></span> main · up to date</p>
+        <p>UTF-8 · LF · EN</p>
+      </div>
+    </aside>
 
-  <footer class="footer" id="contact">
-    <p class="footer-eyebrow">Contact</p>
-    <h2>Let’s build something<br><em>worth reading.</em></h2>
-    <div class="footer-links">
-      <a href="mailto:sajjadjalise@ut.ac.ir">sajjadjalise@ut.ac.ir</a>
-      <a href="https://github.com/SajjadJalise" target="_blank" rel="noopener">github.com/SajjadJalise</a>
-    </div>
-    <div class="footer-base">
-      <p>© <span id="year">2026</span> Sajjad Jalise · Qom, Iran</p>
-      <p class="footer-hint">Set in serif &amp; mono. Built by hand, hosted on GitHub Pages.
-        <button class="knight" id="knight" type="button" aria-label="A small knight" title="♞">♞</button>
-      </p>
-    </div>
-  </footer>
+    <!-- editor -->
+    <main class="editor" id="top">
+      <div class="tabs" role="tablist" aria-label="Open files">
+        <span class="tab active"><i class="f-html">&lt;/&gt;</i> index.html <b>×</b></span>
+        <a class="tab" href="#about"><i class="f-txt">≡</i> about.txt</a>
+        <a class="tab" href="#projects"><i class="f-dir">▸</i> projects/</a>
+        <a class="tab" href="#code"><i class="f-py">py</i> code.py</a>
+      </div>
 
-  <div class="chess-overlay" id="chessOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="chessTitle">
-    <div class="chess-card">
-      <header class="chess-head">
-        <div>
-          <p class="chess-eyebrow">You found it · Easter egg</p>
-          <h2 id="chessTitle">A quiet game of chess</h2>
-        </div>
-        <button class="chess-close" id="chessClose" type="button" aria-label="Close chess">×</button>
-      </header>
-      <p class="chess-status" id="chessStatus">Your move — you play White.</p>
-      <div class="chess-wrap">
-        <div class="chess-board" id="chessBoard" aria-label="Chess board"></div>
-        <aside class="chess-side">
-          <p class="chess-note">No account, no timer, no noise. Just you, the board, and a small opponent who thinks a couple of moves ahead.</p>
-          <div class="chess-actions">
-            <button type="button" id="chessNew">New game</button>
-            <button type="button" id="chessUndo">Undo</button>
-            <button type="button" id="chessFlip">Play Black</button>
+      <!-- HERO / terminal -->
+      <section class="pane hero">
+        <canvas id="codeWave" aria-hidden="true"></canvas>
+        <div class="hero-inner">
+          <p class="cmd reveal"><span class="prompt">sajjad@ut</span><span class="path">:~/sajjadjalise</span> <span class="dollar">$</span> whoami</p>
+          <h1 class="reveal">SAJJAD<br>JALISE<span class="h1-caret" aria-hidden="true"></span></h1>
+          <p class="cmd reveal"><span class="prompt">sajjad@ut</span><span class="path">:~/sajjadjalise</span> <span class="dollar">$</span> cat role.txt</p>
+          <p class="role reveal"><span class="arrow">&gt;</span> <span id="typed">Computer Engineering student</span><span class="caret" aria-hidden="true"></span></p>
+          <p class="intro reveal">
+            Computer Engineering at the University of Tehran, graphic design
+            beside it. Books, typography and code — kept in one workspace,
+            versioned, and built to stay.
+          </p>
+          <div class="hero-meta reveal">
+            <span><b>university</b> University of Tehran · Farabi</span>
+            <span><b>based</b> Qom, Iran</span>
+            <span><b>github</b> <a href="https://github.com/SajjadJalise" target="_blank" rel="noopener">@SajjadJalise</a></span>
           </div>
-          <ol class="chess-moves" id="chessMoves" aria-label="Moves"></ol>
+
+          <!-- interactive command line -->
+          <div class="console reveal">
+            <div class="console-out" id="consoleOut" aria-live="polite">
+              <p><span class="c-dim"># type</span> <span class="c-gold">help</span> <span class="c-dim">and press Enter — this terminal works.</span></p>
+            </div>
+            <form class="console-form" id="consoleForm" autocomplete="off">
+              <label class="console-prompt" for="consoleInput"><span class="prompt">sajjad@ut</span><span class="path">:~</span> <span class="dollar">$</span></label>
+              <input id="consoleInput" type="text" spellcheck="false" autocapitalize="off"
+                     aria-label="Terminal command input" placeholder="help">
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>$ git commit -m "keep the dots green"</span><i>·</i><span>$ python3 practice.py</span><i>·</i><span>$ make book-cover</span><i>·</i><span>$ gcc -Wall main.c</span><i>·</i><span>$ figma open personal-page</span><i>·</i>
+          <span>$ git commit -m "keep the dots green"</span><i>·</i><span>$ python3 practice.py</span><i>·</i><span>$ make book-cover</span><i>·</i><span>$ gcc -Wall main.c</span><i>·</i><span>$ figma open personal-page</span><i>·</i>
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <section class="pane" id="about">
+        <p class="cmd reveal"><span class="prompt">sajjad@ut</span><span class="path">:~/sajjadjalise</span> <span class="dollar">$</span> cat about.txt</p>
+        <div class="code-block reveal">
+          <ol class="lines">
+            <li><span class="tok-com"># about.txt</span></li>
+            <li><span class="tok-key">name</span>       = <span class="tok-str">"Sajjad Jalise"</span></li>
+            <li><span class="tok-key">field</span>      = <span class="tok-str">"Computer Engineering"</span></li>
+            <li><span class="tok-key">university</span> = <span class="tok-str">"University of Tehran — Farabi Branch"</span></li>
+            <li><span class="tok-key">also</span>       = <span class="tok-str">"graphic designer"</span></li>
+            <li><span class="tok-key">interests</span>  = [<span class="tok-str">"programming"</span>, <span class="tok-str">"AI"</span>, <span class="tok-str">"typography"</span>, <span class="tok-str">"publishing"</span>]</li>
+            <li><span class="tok-key">languages</span>  = [<span class="tok-str">"Persian"</span>, <span class="tok-str">"English"</span>, <span class="tok-str">"German (in progress)"</span>]</li>
+          </ol>
+        </div>
+        <p class="focus-line reveal">I am a first-year Computer Engineering student at the University of Tehran, Farabi Branch, living in Qom.</p>
+        <p class="focus-line reveal">Outside the classroom I design — covers, posters, bookmarks and the small printed details that make a book feel finished.</p>
+        <p class="focus-line reveal">The direction is simple: learn engineering properly, keep designing seriously, and let the two disciplines sharpen each other.</p>
+      </section>
+
+      <!-- PROJECTS (intentionally empty) -->
+      <section class="pane" id="projects">
+        <p class="cmd reveal"><span class="prompt">sajjad@ut</span><span class="path">:~/sajjadjalise</span> <span class="dollar">$</span> ls -la projects/</p>
+        <div class="empty-dir reveal">
+          <p><span class="c-dim">total 0</span></p>
+          <p><span class="c-dim">drwxr-xr-x</span>  <span class="c-gold">.</span>   <span class="c-dim">— this directory is intentionally empty.</span></p>
+          <p><span class="c-dim">drwxr-xr-x</span>  <span class="c-gold">..</span>  <span class="c-dim">— projects and work history will be written here by Sajjad.</span></p>
+        </div>
+      </section>
+
+      <!-- CODE / GITHUB -->
+      <section class="pane" id="code">
+        <p class="cmd reveal"><span class="prompt">sajjad@ut</span><span class="path">:~/sajjadjalise</span> <span class="dollar">$</span> git status --short</p>
+        <div class="git-panel reveal">
+          <div class="git-stats">
+            <div><strong id="ghRepos">—</strong><span>public repositories</span></div>
+            <div><strong id="ghFollowers">—</strong><span>followers</span></div>
+            <div><strong id="ghFollowing">—</strong><span>following</span></div>
+            <a class="git-link" href="https://github.com/SajjadJalise" target="_blank" rel="noopener">github.com/SajjadJalise ↗</a>
+          </div>
+          <figure class="heatmap">
+            <img src="https://ghchart.rshah.org/b08a4b/SajjadJalise" alt="Sajjad Jalise GitHub contribution graph" loading="lazy"
+                 onerror="this.closest('.heatmap').style.display='none'">
+            <figcaption><span class="c-dim"># contribution graph — one commit at a time</span></figcaption>
+          </figure>
+        </div>
+        <div class="code-block reveal">
+          <ol class="lines">
+            <li><span class="tok-com"># stack</span></li>
+            <li><span class="tok-key">programming</span> = [<span class="tok-str">"Python"</span>, <span class="tok-str">"C"</span>]</li>
+            <li><span class="tok-key">design</span>      = [<span class="tok-str">"book covers"</span>, <span class="tok-str">"posters"</span>, <span class="tok-str">"typography"</span>]</li>
+            <li><span class="tok-key">tools</span>       = [<span class="tok-str">"Figma"</span>, <span class="tok-str">"GitHub"</span>, <span class="tok-str">"HTML/CSS"</span>]</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- CURRENTLY -->
+      <section class="pane" id="currently">
+        <p class="cmd reveal"><span class="prompt">sajjad@ut</span><span class="path">:~/sajjadjalise</span> <span class="dollar">$</span> cat currently.md</p>
+        <ul class="currently">
+          <li class="reveal"><span>[studying]</span> Programming basics, calculus, physics — Term 1, University of Tehran.</li>
+          <li class="reveal"><span>[building]</span> CS50x and daily Python practice, kept in public on GitHub.</li>
+          <li class="reveal"><span>[learning]</span> Figma, German, and how a page of code resembles a page of a book.</li>
+          <li class="reveal"><span>[reading]</span> Hard science fiction and old pocket-book editions I collect and restore.</li>
+        </ul>
+      </section>
+
+      <!-- CONTACT -->
+      <footer class="pane contact" id="contact">
+        <p class="cmd reveal"><span class="prompt">sajjad@ut</span><span class="path">:~/sajjadjalise</span> <span class="dollar">$</span> ./contact.sh</p>
+        <h2 class="reveal">LET'S BUILD SOMETHING<br><em>WORTH READING.</em></h2>
+        <div class="contact-links reveal">
+          <a href="mailto:sajjadjalise@ut.ac.ir"><span class="c-dim">mail →</span> sajjadjalise@ut.ac.ir</a>
+          <a href="https://github.com/SajjadJalise" target="_blank" rel="noopener"><span class="c-dim">git →</span> github.com/SajjadJalise</a>
+        </div>
+        <p class="signoff reveal"><span class="c-dim"># © <span id="year">2026</span> Sajjad Jalise · built by hand · hosted on GitHub Pages · no photo, only code</span>
+          <button class="knight" id="knight" type="button" aria-label="A small skull" title="☠">☠</button>
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- status bar -->
+  <div class="statusbar" aria-hidden="true">
+    <span class="sb-branch">⎇ main</span>
+    <span>✓ 0 problems</span>
+    <span class="sb-spacer"></span>
+    <span>Ln 1, Col 1</span>
+    <span>Spaces: 2</span>
+    <span>UTF-8</span>
+    <span class="sb-lang">{ } HTML</span>
+  </div>
+
+  <!-- doom easter egg -->
+  <div class="doom-overlay" id="doomOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="doomTitle">
+    <div class="doom-card">
+      <header class="doom-head">
+        <div>
+          <p class="doom-eyebrow">$ ./hidden/doom — you found it</p>
+          <h2 id="doomTitle">DOOM <span>arcade</span></h2>
+        </div>
+        <button class="doom-close" id="doomClose" type="button" aria-label="Close Doom">×</button>
+      </header>
+      <p class="doom-status" id="doomStatus">Click the screen to play — WASD to move, mouse to aim, click or Space to fire.</p>
+      <div class="doom-wrap">
+        <div class="doom-screen">
+          <canvas id="doomCanvas" width="960" height="540" aria-label="Doom arcade game screen"></canvas>
+          <div class="doom-touch" aria-hidden="false">
+            <button type="button" data-key="left" aria-label="Turn left">◀</button>
+            <button type="button" data-key="forward" aria-label="Move forward">▲</button>
+            <button type="button" data-key="right" aria-label="Turn right">▶</button>
+            <button type="button" data-key="fire" class="doom-fire" aria-label="Fire">FIRE</button>
+          </div>
+        </div>
+        <aside class="doom-side">
+          <p class="doom-note">A tiny raycast tribute to the original arcade shooter, drawn entirely with code in this site's navy, ivory and gold. Survive the waves.</p>
+          <div class="doom-actions">
+            <button type="button" id="doomNew">New game</button>
+            <button type="button" id="doomRestart">Restart wave</button>
+            <button type="button" id="doomPause">Pause</button>
+          </div>
+          <ul class="doom-log" id="doomLog" aria-label="Game log"></ul>
+          <p class="doom-keys">W A S D / arrows — move<br>Mouse — aim · Click / Space — fire<br>Shift — run · R — restart</p>
         </aside>
       </div>
     </div>
   </div>
 
-  <script src="assets/js/chess.js" defer></script>
+  <script src="assets/js/doom.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 # Sajjad Jalise — personal website
 
 The source of [sajjadjalise.github.io](https://sajjadjalise.github.io):
-a simple, editorial one-page site for a Computer Engineering student
+a terminal-workspace one-page site for a Computer Engineering student
 and graphic designer — books, typography and code.
 
 ## Structure
@@ -13,8 +13,7 @@ assets/
   css/style.css         all styling: ivory paper, navy, antique gold
   js/main.js            mouse light, scroll reveal, typed subtitle,
                         live GitHub numbers, code-drawn wave, Easter egg entry
-  js/chess.js           the hidden chess game (full legal moves + small engine)
-  images/portrait.jpg   portrait photo
+  js/doom.js            the hidden Doom arcade game (raycast FPS, drawn with code)
 ```
 
 ## Editing
@@ -28,5 +27,5 @@ GitHub Pages republishes automatically after every commit.
 
 ## Easter egg
 
-There is a playable chess game hidden in the page. It is not in the
+There is a playable Doom-style arcade game hidden in the page. It is not in the
 navigation. Finding the way in is part of the design.
