@@ -581,3 +581,7 @@ body.game-open{overflow:hidden!important}
 .contact-title{cursor:default;width:max-content;max-width:100%}
 ::selection{background:#2f81f7;color:#fff}
 .contact-title em{color:#fff}
+
+.code-block{overflow-x:hidden}
+.lines{min-width:0;font-size:clamp(.72rem,1.6vw,.92rem)}
+.lines li{white-space:pre-wrap;word-break:break-word;padding-left:4.6rem;text-indent:-4.6rem}
