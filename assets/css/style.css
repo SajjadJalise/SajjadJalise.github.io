@@ -563,3 +563,14 @@ body.game-open{overflow:hidden!important}
   .blog-card{padding:1rem .8rem}
   input,textarea,select{font-size:16px}
 }
+
+/* contact: minimal, book-like, one line, live blue code behind */
+.contact{position:relative;overflow:hidden}
+#contactRain{position:absolute;inset:0;width:100%;height:100%;opacity:.16;pointer-events:none}
+.contact>*:not(#contactRain){position:relative;z-index:1}
+.contact-title{font-family:Georgia,'Times New Roman',serif!important;font-weight:400!important;font-size:clamp(1.15rem,3.4vw,2.1rem)!important;letter-spacing:.01em;white-space:nowrap;margin:1.6rem 0 1.1rem!important;color:#e6edf3}
+.contact-title em{font-style:italic;color:#58a6ff}
+.contact-links{flex-direction:row!important;flex-wrap:nowrap;gap:1.4rem;font-size:clamp(.62rem,1.35vw,.92rem);white-space:nowrap;overflow-x:auto;padding-bottom:.4rem;scrollbar-width:none}
+.contact-links::-webkit-scrollbar{display:none}
+.contact-links a{border-bottom:1px dotted #30363d;padding-bottom:.15rem}
+@media (max-width:640px){.contact-title{white-space:normal}.contact-links{flex-wrap:wrap;white-space:normal}}
