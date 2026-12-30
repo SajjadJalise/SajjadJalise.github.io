@@ -780,36 +780,26 @@
     });
   })();
 
-/* live blue code rain behind contact */
+/* contact background: same live code wave as hero */
 (function () {
   var canvas = document.getElementById('contactRain');
   if (!canvas) return;
-  var ctx = canvas.getContext('2d');
-  var chars = '01<>/{}[]();:=+*#$@abcdef';
-  var cols = [], running = false, raf = null;
-  function resize() {
-    canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight;
-    cols = [];
-    for (var x = 0; x < canvas.width / 16; x++) cols.push(Math.random() * canvas.height / 16);
+  var ctx = canvas.getContext('2d'), running=false, raf=null, t=0;
+  var chars='01<>/{}[]();:=+*#$@abcdef';
+  function resize(){canvas.width=canvas.offsetWidth||1200;canvas.height=canvas.offsetHeight||600;}
+  function draw(){
+    t+=0.018; ctx.clearRect(0,0,canvas.width,canvas.height); ctx.font='13px monospace';
+    var cols=Math.ceil(canvas.width/22), rows=Math.ceil(canvas.height/24);
+    for(var col=0;col<cols;col++)for(var row=0;row<rows;row++){
+      var wave=Math.sin(col*0.32+t)+Math.cos(row*0.55-t*0.8);
+      if(wave>0.85){ctx.fillStyle=wave>1.55?'rgba(88,166,255,.75)':'rgba(127,179,213,.34)';
+        ctx.fillText(chars[(col*7+row*13)%chars.length],col*22,row*24);}
+    }
+    if(running)raf=requestAnimationFrame(draw);
   }
-  function draw() {
-    ctx.fillStyle = 'rgba(0,0,0,0.08)';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.font = '14px monospace';
-    cols.forEach(function (y, idx) {
-      var ch = chars[Math.floor(Math.random() * chars.length)];
-      ctx.fillStyle = Math.random() > 0.97 ? '#c9e7ff' : '#1f6feb';
-      ctx.fillText(ch, idx * 16, y * 16);
-      cols[idx] = y * 16 > canvas.height && Math.random() > 0.976 ? 0 : y + 0.55;
-    });
-    if (running) raf = requestAnimationFrame(draw);
-  }
-  resize();
-  window.addEventListener('resize', resize);
-  new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting && !running) { running = true; resize(); draw(); }
-      else if (!e.isIntersecting && running) { running = false; cancelAnimationFrame(raf); }
-    });
-  }).observe(canvas);
+  resize();window.addEventListener('resize',resize);
+  new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting&&!running){running=true;resize();draw();}
+    else if(!e.isIntersecting&&running){running=false;cancelAnimationFrame(raf);}
+  });}).observe(canvas);
 })();
