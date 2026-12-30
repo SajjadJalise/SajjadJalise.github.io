@@ -312,7 +312,7 @@
     },
     whoami: function () { print('sajjad jalise — computer engineering × graphic design'); },
     about: function () { print('opening about.txt …'); go('about'); },
-    projects: function () { print('projects/ is empty for now — Sajjad will write it himself.'); go('projects'); },
+    projects: function () { print('varraqan/  franklin-nameh/  doom-93/  python-exercises/'); go('projects'); },
     work: function () { commands.projects(); },
     code: function () { print('opening code.py …'); go('code'); },
     github: function () { print('github.com/SajjadJalise'); go('code'); },
@@ -507,7 +507,7 @@
       'Memory Test :  65536K OK',
       'Detecting IDE drives ... sajjadjalise.github.io',
       'Loading kernel ......... <span class="ok">OK</span>',
-      'Mounting /works ........ <span class="ok">empty, by design</span>',
+      'Mounting /works ........ <span class="ok">OK</span>',
       'Mounting /code ......... <span class="ok">live from GitHub</span>',
       'Starting CMD ........... <span class="blue">C:\\sajjad&gt;</span>'
     ];

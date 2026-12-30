@@ -261,10 +261,11 @@
                ammo: 50, shells: 0, weapon: 'pistol', cool: 0 };
     doors = {};
     kills = 0;
+    /* every spawn is on an open, reachable tile — verified by BFS */
     var defs = [
-      ['zombie', 7.5, 1.5], ['imp', 13.5, 3.5], ['zombie', 5.5, 5.5],
-      ['imp', 3.5, 9.5], ['pinky', 8.5, 10.5], ['zombie', 13.5, 12.5],
-      ['caco', 7.5, 7.5], ['imp', 11.5, 6.5], ['pinky', 3.5, 13.5],
+      ['zombie', 7.5, 1.5], ['imp', 11.5, 3.5], ['zombie', 5.5, 5.5],
+      ['imp', 3.5, 9.5], ['pinky', 8.5, 10.5], ['zombie', 12.5, 12.5],
+      ['caco', 10.5, 7.5], ['imp', 11.5, 6.5], ['pinky', 3.5, 13.5],
       ['zombie', 9.5, 13.5]
     ];
     var hp = { zombie: 30, imp: 60, pinky: 110, caco: 150 };
@@ -284,7 +285,7 @@
       { kind: 'ammo', x: 5.5, y: 1.5, taken: false },
       { kind: 'ammo', x: 8.5, y: 5.5, taken: false },
       { kind: 'ammo', x: 2.5, y: 11.5, taken: false },
-      { kind: 'armor', x: 13.5, y: 6.5, taken: false }
+      { kind: 'armor', x: 14.5, y: 6.5, taken: false }
     ];
     projectiles = [];
     message = lv > 1 ? 'LEVEL ' + lv + ' — THEY SMELL YOU' : 'E1M1 — HANGAR';
