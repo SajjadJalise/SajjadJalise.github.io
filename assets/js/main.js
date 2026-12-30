@@ -779,3 +779,37 @@
         .catch(function () {});
     });
   })();
+
+/* live blue code rain behind contact */
+(function () {
+  var canvas = document.getElementById('contactRain');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var chars = '01<>/{}[]();:=+*#$@abcdef';
+  var cols = [], running = false, raf = null;
+  function resize() {
+    canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight;
+    cols = [];
+    for (var x = 0; x < canvas.width / 16; x++) cols.push(Math.random() * canvas.height / 16);
+  }
+  function draw() {
+    ctx.fillStyle = 'rgba(0,0,0,0.08)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.font = '14px monospace';
+    cols.forEach(function (y, idx) {
+      var ch = chars[Math.floor(Math.random() * chars.length)];
+      ctx.fillStyle = Math.random() > 0.97 ? '#c9e7ff' : '#1f6feb';
+      ctx.fillText(ch, idx * 16, y * 16);
+      cols[idx] = y * 16 > canvas.height && Math.random() > 0.976 ? 0 : y + 0.55;
+    });
+    if (running) raf = requestAnimationFrame(draw);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && !running) { running = true; resize(); draw(); }
+      else if (!e.isIntersecting && running) { running = false; cancelAnimationFrame(raf); }
+    });
+  }).observe(canvas);
+})();
