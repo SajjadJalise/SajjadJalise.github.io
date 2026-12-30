@@ -588,3 +588,6 @@ body.game-open{overflow:hidden!important}
 .contact h2.contact-title em{color:#fff!important}
 ::selection{background:#1f6feb;color:#fff}
 ::-moz-selection{background:#1f6feb;color:#fff}
+
+.hl{background:#1f6feb;color:#fff;padding:.02em .18em}
+.contact h2.contact-title em{background:#1f6feb;color:#fff!important;padding:.02em .18em}
