@@ -558,35 +558,6 @@
 })();
 
 
-  /* Scroll tilt-shift: a slight lean + softening as sections pass the
-     top and bottom edges of the viewport. */
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduced) {
-    var tiltEls = Array.prototype.slice.call(document.querySelectorAll('.hero, .pane'));
-    var tiltTicking = false;
-    function tiltUpdate() {
-      tiltTicking = false;
-      var vh = window.innerHeight;
-      tiltEls.forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        var center = r.top + r.height / 2;
-        var p = (center - vh / 2) / vh;
-        if (p > 1) p = 1; if (p < -1) p = -1;
-        var lean = (-p * 4.5).toFixed(2);
-        var shift = (p * 16).toFixed(1);
-        var soft = Math.abs(p) > 0.55 ? ((Math.abs(p) - 0.45) * 2.2).toFixed(2) : 0;
-        el.style.transform = 'perspective(1200px) rotateX(' + lean + 'deg) translateY(' + shift + 'px)';
-        el.style.filter = soft > 0 ? 'blur(' + soft + 'px)' : '';
-      });
-    }
-    window.addEventListener('scroll', function () {
-      if (!tiltTicking) { tiltTicking = true; requestAnimationFrame(tiltUpdate); }
-    }, { passive: true });
-    window.addEventListener('resize', tiltUpdate);
-    tiltUpdate();
-  }
-
-
   /* Site views counter, terminal style */
   var viewsEl = document.getElementById('viewsCount');
   if (viewsEl) {
