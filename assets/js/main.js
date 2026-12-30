@@ -117,7 +117,7 @@
         list.appendChild(a);
       });
       var total = Object.values(langs).reduce(function (a, b) { return a + b; }, 0);
-      var shades = ['#2f81f7', '#79c0ff', '#8b949e', '#1663c7', '#484f58'];
+      var shades = ['#e6edf3', '#8b949e', '#484f58', '#30363d', '#21262d'];
       var bar = '<div class="lang-bar">', names = '<div class="lang-names">', i = 0;
       Object.keys(langs).sort(function (a, b) { return langs[b] - langs[a]; }).forEach(function (lang) {
         var pct = Math.round(langs[lang] / total * 100);
@@ -190,7 +190,7 @@
         var cell = document.createElement('span');
         cell.className = 'gh-cell' + (d.date === today ? ' today' : '');
         var lvl = d.level != null ? d.level : Math.min(4, d.count);
-        cell.style.background = ['#161b22', '#0e3a6e', '#1663c7', '#2f81f7', '#79c0ff'][lvl];
+        cell.style.background = ['#161b22', '#21262d', '#484f58', '#8b949e', '#e6edf3'][lvl];
         cell.title = d.count + ' contribution' + (d.count === 1 ? '' : 's') + ' · ' + d.date;
         cell.style.opacity = '0';
         cell.style.transition = 'opacity .4s ease ' + Math.min(idx * 1.2, 900) + 'ms, transform .15s';
@@ -321,6 +321,13 @@
     date: function () { print(new Date().toString()); },
     clear: function () { out.innerHTML = ''; },
     sudo: function () { print('nice try. this workspace has one owner.'); },
+    'sudo hire sajjad': function () {
+      print('permission granted. opening contact…');
+      setTimeout(function () { go('contact'); }, 600);
+    },
+    matrix: function () { print('wake up, sajjad…'); matrixRain(); },
+    'theme powershell': function () { document.body.classList.add('powershell'); print('theme: powershell (blue). "theme cmd" to return.'); },
+    'theme cmd': function () { document.body.classList.remove('powershell'); print('theme: cmd (black).'); },
     doom: function () { print('☠ opening .hidden/doom …'); setTimeout(openDoom, 450); }
   };
   if (form) {
@@ -386,4 +393,148 @@
       setTimeout(function () { toast.classList.remove('show'); }, 1800);
     });
   });
+
+  /* Section commands type themselves when scrolled into view */
+  if (!reduced) {
+    var cmdIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        cmdIo.unobserve(en.target);
+        var span = en.target.querySelector('.cmd-text');
+        var full = en.target.getAttribute('data-cmd') || '';
+        if (!span || !full) return;
+        span.textContent = '';
+        var i = 0;
+        (function type() {
+          span.textContent = full.slice(0, ++i);
+          if (i < full.length) setTimeout(type, 42);
+        })();
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.cmd[data-cmd]').forEach(function (el) { cmdIo.observe(el); });
+  }
+
+  /* Matrix rain (secret command) */
+  function matrixRain() {
+    if (document.getElementById('matrixRain')) return;
+    var c = document.createElement('canvas');
+    c.id = 'matrixRain';
+    document.body.appendChild(c);
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    var x = c.getContext('2d');
+    var cols = Math.floor(c.width / 16);
+    var drops = Array.from({ length: cols }, function () { return Math.random() * -40; });
+    var chars = '01<>/{}#$SJ_';
+    var iv = setInterval(function () {
+      x.fillStyle = 'rgba(0,0,0,.12)';
+      x.fillRect(0, 0, c.width, c.height);
+      x.font = '15px ui-monospace, monospace';
+      drops.forEach(function (y, i) {
+        x.fillStyle = Math.random() > 0.92 ? '#ffffff' : '#8b949e';
+        x.fillText(chars[Math.floor(Math.random() * chars.length)], i * 16, y * 16);
+        drops[i] = y * 16 > c.height && Math.random() > 0.976 ? 0 : y + 1;
+      });
+    }, 50);
+    setTimeout(function () { clearInterval(iv); c.remove(); }, 6000);
+    c.addEventListener('click', function () { clearInterval(iv); c.remove(); });
+  }
+
+  /* Cmd+K command palette */
+  var palette = document.getElementById('palette');
+  var paletteInput = document.getElementById('paletteInput');
+  var paletteList = document.getElementById('paletteList');
+  var items = [
+    { label: '[01] works', hint: 'projects/', run: function () { go('projects'); } },
+    { label: '[02] about', hint: 'about.txt', run: function () { go('about'); } },
+    { label: '[03] code', hint: 'github, live', run: function () { go('code'); } },
+    { label: '[04] contact', hint: 'contact.sh', run: function () { go('contact'); } },
+    { label: 'GitHub', hint: 'github.com/SajjadJalise', run: function () { window.open('https://github.com/SajjadJalise', '_blank'); } },
+    { label: 'LinkedIn', hint: 'linkedin.com/in/sajjad-jalise', run: function () { window.open('https://www.linkedin.com/in/sajjad-jalise', '_blank'); } },
+    { label: 'Email — university', hint: 'sajjadjalise@ut.ac.ir', run: function () { location.href = 'mailto:sajjadjalise@ut.ac.ir'; } },
+    { label: 'Email — Gmail', hint: 'sajjadjalise@gmail.com', run: function () { location.href = 'mailto:sajjadjalise@gmail.com'; } },
+    { label: 'Terminal', hint: 'back to top', run: function () { window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); } }
+  ];
+  var filtered = items, activeIdx = 0;
+  function renderPalette() {
+    paletteList.innerHTML = '';
+    filtered.forEach(function (item, i) {
+      var li = document.createElement('li');
+      if (i === activeIdx) li.className = 'active';
+      li.innerHTML = '<span></span><small></small>';
+      li.querySelector('span').textContent = item.label;
+      li.querySelector('small').textContent = item.hint;
+      li.addEventListener('click', function () { closePalette(); item.run(); });
+      paletteList.appendChild(li);
+    });
+  }
+  function openPalette() {
+    palette.hidden = false;
+    paletteInput.value = '';
+    filtered = items; activeIdx = 0;
+    renderPalette();
+    paletteInput.focus();
+  }
+  function closePalette() { palette.hidden = true; }
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      palette.hidden ? openPalette() : closePalette();
+    }
+    if (palette.hidden) return;
+    if (e.key === 'Escape') closePalette();
+    if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = Math.min(filtered.length - 1, activeIdx + 1); renderPalette(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = Math.max(0, activeIdx - 1); renderPalette(); }
+    if (e.key === 'Enter' && filtered[activeIdx]) { var it = filtered[activeIdx]; closePalette(); it.run(); }
+  });
+  paletteInput.addEventListener('input', function () {
+    var q = paletteInput.value.toLowerCase();
+    filtered = items.filter(function (i) { return (i.label + ' ' + i.hint).toLowerCase().indexOf(q) > -1; });
+    activeIdx = 0;
+    renderPalette();
+  });
+  palette.addEventListener('click', function (e) { if (e.target === palette) closePalette(); });
+
+  /* Boot loader — ~2 seconds, skippable, respects reduced motion */
+  (function bootLoader() {
+    var boot = document.getElementById('boot');
+    if (!boot) return;
+    if (reduced) { boot.remove(); return; }
+    var linesEl = document.getElementById('bootLines');
+    var barEl = document.getElementById('bootBar');
+    var pctEl = document.getElementById('bootPct');
+    var lines = [
+      'Memory Test :  65536K OK',
+      'Detecting IDE drives ... sajjadjalise.github.io',
+      'Loading kernel ......... <span class="ok">OK</span>',
+      'Mounting /works ........ <span class="ok">empty, by design</span>',
+      'Mounting /code ......... <span class="ok">live from GitHub</span>',
+      'Starting CMD ........... <span class="blue">C:\\sajjad&gt;</span>'
+    ];
+    var start = performance.now(), DURATION = 2000, finished = false;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      boot.classList.add('done');
+      setTimeout(function () { boot.remove(); }, 500);
+    }
+    boot.addEventListener('click', finish);
+    document.addEventListener('keydown', function skip() {
+      finish();
+      document.removeEventListener('keydown', skip);
+    });
+    (function frame(now) {
+      if (finished) return;
+      var k = Math.min(1, (now - start) / DURATION);
+      var shown = Math.floor(k * lines.length);
+      while (linesEl.children.length < shown) {
+        var p = document.createElement('p');
+        p.innerHTML = lines[linesEl.children.length];
+        linesEl.appendChild(p);
+      }
+      barEl.style.width = (k * 100) + '%';
+      pctEl.textContent = Math.round(k * 100) + '%';
+      if (k < 1) requestAnimationFrame(frame);
+      else setTimeout(finish, 140);
+    })(start);
+  })();
 })();
