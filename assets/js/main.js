@@ -333,6 +333,7 @@
     'theme powershell': function () { document.body.classList.add('powershell'); print('theme: powershell (blue). "theme cmd" to return.'); },
     'theme cmd': function () { document.body.classList.remove('powershell'); print('theme: cmd (black).'); },
     doom: function () { print('☠ opening .hidden/doom …'); setTimeout(openDoom, 450); },
+    pacman: function () { print('● opening .hidden/pacman … waka waka'); setTimeout(openPac, 450); },
     blog: function () { print('opening blog/ …'); go('blog'); },
     blog_admin: function () {
       print('opening .hidden/blog_admin … password required.');
@@ -587,6 +588,69 @@
     document.querySelector('.projects').appendChild(btn);
   })();
 
+
+
+  var pacOverlay = document.getElementById('pacOverlay');
+  function openPac() {
+    if (!pacOverlay) return;
+    pacOverlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (window.SajjadPac) window.SajjadPac.start();
+    loadPacTop();
+  }
+  function closePac() {
+    if (!pacOverlay) return;
+    pacOverlay.hidden = true;
+    document.body.style.overflow = '';
+    if (window.SajjadPac) window.SajjadPac.stop();
+  }
+  var pacClose = document.getElementById('pacClose');
+  if (pacClose) pacClose.addEventListener('click', closePac);
+  if (pacOverlay) pacOverlay.addEventListener('click', function (e) { if (e.target === pacOverlay) closePac(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && pacOverlay && !pacOverlay.hidden) closePac();
+  });
+  var pacFinalScore = null;
+  window.__pacGameOver = function (score) {
+    pacFinalScore = score;
+    var el = document.getElementById('pacTimer');
+    if (el) el.textContent = 'score: ' + score;
+    var again = document.getElementById('pacAgain');
+    if (again) again.hidden = false;
+    var nameEl = document.getElementById('pacName');
+    if (nameEl) { nameEl.placeholder = 'game over — your name'; nameEl.focus(); }
+  };
+  var pacAgain = document.getElementById('pacAgain');
+  if (pacAgain) pacAgain.addEventListener('click', function () {
+    pacAgain.hidden = true; pacFinalScore = null;
+    if (window.SajjadPac) window.SajjadPac.restart();
+  });
+  function loadPacTop() {
+    var list = document.getElementById('pacTop');
+    if (!list) return;
+    fetch('https://sajjad-views.sajjadjalise.workers.dev/scores?game=pacman')
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        list.innerHTML = '';
+        (d.scores || []).slice(0, 3).forEach(function (s) {
+          var li = document.createElement('li');
+          li.textContent = s.name + ' — ' + s.score;
+          list.appendChild(li);
+        });
+        if (!list.children.length) list.innerHTML = '<li>no records yet — be the first</li>';
+      })
+      .catch(function () { list.innerHTML = '<li>records unavailable right now</li>'; });
+  }
+  var pacForm = document.getElementById('pacScoreForm');
+  if (pacForm) pacForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('pacName').value.trim();
+    if (!name || pacFinalScore == null) return;
+    fetch('https://sajjad-views.sajjadjalise.workers.dev/scores?game=pacman', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name, score: pacFinalScore })
+    }).then(loadPacTop).catch(loadPacTop);
+  });
 
   /* DOOM top records */
   (function () {
