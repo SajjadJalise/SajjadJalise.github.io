@@ -511,3 +511,7 @@ body{overflow-x:clip}
 .views-badge{float:right;margin-left:1rem;color:#8b949e;font-size:.82rem;letter-spacing:.04em}.views-badge #viewsCount{color:#e6edf3}
 
 .views-badge img{height:18px;vertical-align:-4px;filter:grayscale(1) contrast(1.05);border:1px solid #30363d;border-radius:2px}
+
+.drawer-hidden{display:none!important}
+.show-more{display:block;margin:1rem 0 0;background:none;border:1px solid #30363d;color:#c9d1d9;font:inherit;font-size:.85rem;padding:.45rem .9rem;cursor:pointer;border-radius:2px}
+.show-more:hover{color:#fff;border-color:#8b949e}
