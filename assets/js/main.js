@@ -1,5 +1,7 @@
 'use strict';
 (function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   /* Mouse-following light */
   var spot = document.querySelector('.spotlight');
   window.addEventListener('pointermove', function (e) {
@@ -7,24 +9,15 @@
     spot.style.setProperty('--my', e.clientY + 'px');
   }, { passive: true });
 
-  /* Reading progress */
-  var bar = document.getElementById('progressBar');
-  function onScroll() {
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
   /* Reveal on scroll */
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
       if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 
-  /* Focus line: the paragraph being read stays clear, the rest fade */
+  /* Focus line while reading */
   var lines = document.querySelectorAll('.focus-line');
   var focusIo = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
@@ -37,7 +30,7 @@
   lines.forEach(function (l) { focusIo.observe(l); });
   if (lines[0]) lines[0].classList.add('active');
 
-  /* Rotating subtitle, typed */
+  /* Typed role */
   var roles = [
     'Computer Engineering student',
     'graphic designer',
@@ -46,11 +39,9 @@
     'Python & C programmer'
   ];
   var typed = document.getElementById('typed');
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduced && typed) {
     var ri = 0, ci = roles[0].length, deleting = true;
     (function tick() {
-      var word = roles[ri];
       if (deleting) {
         ci--;
         if (ci <= 0) { deleting = false; ri = (ri + 1) % roles.length; ci = 0; }
@@ -59,23 +50,23 @@
         if (ci >= roles[ri].length) { deleting = true; typed.textContent = roles[ri]; setTimeout(tick, 2100); return; }
       }
       typed.textContent = roles[ri].slice(0, ci);
-      setTimeout(tick, deleting ? 34 : 68);
+      setTimeout(tick, deleting ? 32 : 64);
     })();
   }
 
-  /* Tehran clock */
+  /* Tehran clock + year */
   var clock = document.getElementById('tehranTime');
   function setClock() {
     try {
       clock.textContent = new Intl.DateTimeFormat('en-GB', {
         hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tehran'
-      }).format(new Date()) + ' Tehran';
+      }).format(new Date());
     } catch (e) { clock.textContent = ''; }
   }
   setClock(); setInterval(setClock, 30000);
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  /* Live GitHub numbers (graceful if the API is unreachable) */
+  /* Live GitHub numbers */
   fetch('https://api.github.com/users/SajjadJalise')
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (u) {
@@ -86,55 +77,60 @@
     })
     .catch(function () { /* keep the dashes */ });
 
-  /* Code-drawn wave beside the portrait */
+  /* Code-drawn wave behind the hero — the only "image" is code */
   var canvas = document.getElementById('codeWave');
   if (canvas && canvas.getContext) {
     var ctx = canvas.getContext('2d');
-    var chars = '01<>/{}#*=+SJ';
+    var chars = '01<>/{}#*=+$SJ_';
     var t = 0;
-    canvas.width = 360; canvas.height = 240;
-    ctx.font = '15px ui-monospace, Menlo, monospace';
+    function size() {
+      canvas.width = canvas.offsetWidth || 1200;
+      canvas.height = canvas.offsetHeight || 700;
+    }
+    size(); window.addEventListener('resize', size);
     (function draw() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (var row = 0; row < 12; row++) {
-        for (var col = 0; col < 22; col++) {
-          var wave = Math.sin(col * 0.45 + t) + Math.cos(row * 0.7 - t * 0.8);
-          if (wave > 0.55) {
-            ctx.fillStyle = wave > 1.35 ? 'rgba(154,121,56,.9)' : 'rgba(0,8,68,.55)';
-            ctx.fillText(chars[(row * 7 + col * 3) % chars.length], col * 16, row * 19 + 15);
+      ctx.font = '15px ui-monospace, Menlo, monospace';
+      var cols = Math.ceil(canvas.width / 22), rows = Math.ceil(canvas.height / 24);
+      for (var row = 0; row < rows; row++) {
+        for (var col = 0; col < cols; col++) {
+          var wave = Math.sin(col * 0.32 + t) + Math.cos(row * 0.55 - t * 0.8);
+          if (wave > 0.85) {
+            ctx.fillStyle = wave > 1.55 ? 'rgba(88,166,255,.75)' : 'rgba(127,179,213,.34)';
+            ctx.fillText(chars[(row * 7 + col * 3) % chars.length], col * 22, row * 24 + 16);
           }
         }
       }
-      t += 0.035;
+      t += 0.03;
       if (!reduced) requestAnimationFrame(draw);
     })();
   }
 
-  /* ---- Easter egg: the hidden chess game ----
-     Three ways in, none of them announced:
-       1. click the SJ logo three times
-       2. click the small knight in the footer
-       3. type the word "chess" anywhere on the page            */
-  var overlay = document.getElementById('chessOverlay');
+  /* ---- Easter egg: hidden Doom arcade ----
+     Ways in (none announced in the navigation):
+       1. type "doom" in the terminal (or anywhere on the page)
+       2. triple-click the SJ logo
+       3. click the small knight in the footer            */
+  var overlay = document.getElementById('doomOverlay');
   var lastFocus = null;
-  function openChess() {
+  function openDoom() {
     lastFocus = document.activeElement;
     overlay.hidden = false;
     document.body.style.overflow = 'hidden';
-    if (window.SajjadChess) window.SajjadChess.start();
-    document.getElementById('chessClose').focus();
+    if (window.SajjadDoom) window.SajjadDoom.start();
+    document.getElementById('doomClose').focus();
   }
-  function closeChess() {
+  function closeDoom() {
     overlay.hidden = true;
     document.body.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
-  document.getElementById('chessClose').addEventListener('click', closeChess);
-  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeChess(); });
+  document.getElementById('doomClose').addEventListener('click', closeDoom);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeDoom(); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !overlay.hidden) closeChess();
+    if (e.key === 'Escape' && !overlay.hidden) closeDoom();
   });
-  document.getElementById('knight').addEventListener('click', openChess);
+  document.getElementById('knight').addEventListener('click', openDoom);
 
   var logo = document.getElementById('logo');
   var clicks = 0, clickTimer = null;
@@ -143,10 +139,10 @@
     logo.classList.remove('spin'); void logo.offsetWidth; logo.classList.add('spin');
     clearTimeout(clickTimer);
     clickTimer = setTimeout(function () { clicks = 0; }, 1400);
-    if (clicks >= 3) { clicks = 0; openChess(); }
+    if (clicks >= 3) { clicks = 0; openDoom(); }
     else if (clicks === 1) {
       setTimeout(function () {
-        if (clicks === 1) document.getElementById('top').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+        if (clicks === 1) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
       }, 450);
     }
   });
@@ -154,9 +150,60 @@
   var buffer = '';
   document.addEventListener('keydown', function (e) {
     if (!overlay.hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (document.activeElement && document.activeElement.id === 'consoleInput') return;
     if (e.key && e.key.length === 1) {
-      buffer = (buffer + e.key.toLowerCase()).slice(-5);
-      if (buffer === 'chess') { buffer = ''; openChess(); }
+      buffer = (buffer + e.key.toLowerCase()).slice(-4);
+      if (buffer === 'doom') { buffer = ''; openDoom(); }
     }
   });
+
+  /* ---- Interactive terminal ---- */
+  var form = document.getElementById('consoleForm');
+  var input = document.getElementById('consoleInput');
+  var out = document.getElementById('consoleOut');
+  function print(text, cls) {
+    var p = document.createElement('p');
+    if (cls) p.className = cls;
+    p.textContent = text;
+    out.appendChild(p);
+    out.scrollTop = out.scrollHeight;
+  }
+  function go(id) {
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  }
+  var commands = {
+    help: function () {
+      print('available commands:');
+      print('  whoami    about     projects   code');
+      print('  contact   ls        clear      date');
+      print('  ...and maybe a few that are not listed.');
+    },
+    whoami: function () { print('sajjad jalise — computer engineering × graphic design'); },
+    about: function () { print('opening about.txt …'); go('about'); },
+    projects: function () { print('projects/ is empty for now — Sajjad will write it himself.'); go('projects'); },
+    work: function () { commands.projects(); },
+    code: function () { print('opening code.py …'); go('code'); },
+    github: function () { print('github.com/SajjadJalise'); go('code'); },
+    contact: function () { print('running contact.sh …'); go('contact'); },
+    ls: function () { print('index.html  about.txt  projects/  code.py  currently.md  contact.sh'); },
+    'ls -la': function () { print('index.html  about.txt  projects/  code.py  currently.md  contact.sh  .hidden'); },
+    date: function () { print(new Date().toString()); },
+    clear: function () { out.innerHTML = ''; },
+    sudo: function () { print('nice try. this workspace has one owner.'); },
+    doom: function () { print('☠ opening .hidden/doom …'); setTimeout(openDoom, 450); }
+  };
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var raw = input.value.trim();
+      input.value = '';
+      if (!raw) return;
+      print('$ ' + raw, 'echo');
+      var cmd = raw.toLowerCase();
+      if (commands[cmd]) commands[cmd]();
+      else if (cmd.indexOf('echo ') === 0) print(raw.slice(5));
+      else print('command not found: ' + raw + ' — try "help"');
+    });
+  }
 })();
