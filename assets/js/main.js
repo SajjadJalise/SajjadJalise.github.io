@@ -417,6 +417,26 @@
     if (cmd === 'find') { print('./about.txt ./projects ./blog ./books ./contact.sh ./.hidden/doom'); return true; }
     if (cmd === 'open' || cmd === 'xdg-open') { if (a) { go(a === 'projects' ? 'projects' : a); print('opening ' + a + ' …'); } else print('open what? ls'); return true; }
     if (cmd === 'hack') { print('accessing mainframe… just kidding. try: matrix'); return true; }
+
+    if (cmd === '42') { print('42 — the answer. the question is in the books section.'); return true; }
+    if (cmd === 'hello' || cmd === 'hi' || cmd === 'salam') { print('salam, sajjad. type help — or don\'t, and explore.'); return true; }
+    if (cmd === 'ping') { print('pong — 0.42ms from sajjadjalise.github.io'); return true; }
+    if (cmd === 'ssh') { print('ssh: connected to sajjad@ut — welcome home.'); return true; }
+    if (cmd === 'git') { if (arg === 'status') print('on branch main — working tree clean, books everywhere.'); else if (arg === 'log') print('latest commits live in the code section.'); else print('git: try git status'); return true; }
+    if (cmd === 'make') { print('make ' + (arg||'book') + ': compiling pages… done. bound by hand.'); return true; }
+    if (cmd === 'dance') { print('  \\o/   |o|   /o\\   — terminal dance break.'); return true; }
+    if (cmd === 'quote') { var q=['"I study engineering and design books."','"Nothing decorative without a reason."','"Old paper, new code."']; print(q[Math.floor(Math.random()*q.length)]); return true; }
+    if (cmd === 'read' || cmd === 'random-book') { var b=[
+      ['To Kill a Mockingbird — Harper Lee','A small town, a brave father, and a child learning that courage is not a man with a gun — it is standing up when you know you are licked before you begin, and beginning anyway.'],
+      ['East of Eden — John Steinbeck','Two families, one valley, and the oldest story retold: that a man may choose. Steinbeck turns Cain and Abel into a question every reader must answer alone — timshel: thou mayest.'],
+      ['The Diary of Anne Frank','A girl in hiding writes to an imaginary friend, and the hiding place becomes the whole world: fear, first love, quarrels over potatoes — and a voice that refused to go quiet.'],
+      ['The Story of My Life — Helen Keller','Deaf and blind, she finds language at a water pump — w-a-t-e-r spelled into one hand while the other feels it flow — and the world breaks open, word by word.']
+    ]; var pick=b[Math.floor(Math.random()*b.length)]; print('📖 ' + pick[0]); print(pick[1]); print('(full shelf: books)'); return true; }
+    if (cmd === 'time') { print(new Date().toLocaleTimeString()); return true; }
+    if (cmd === 'cal') { print(new Date().toDateString()); return true; }
+    if (cmd === 'weather') { print('Qom: look out the window, then check the morning report.'); return true; }
+    if (cmd === 'email') { print('sajjadjalise@ut.ac.ir · sajjadjalise@gmail.com'); go('contact'); return true; }
+    if (cmd === 'doom' || cmd === 'pacman' || cmd === 'mario') return false;
     if (cmd === 'books' && arg) { print('books/top-100.txt — run: books'); return true; }
     return false;
   }
@@ -520,13 +540,13 @@
     var x = c.getContext('2d');
     var cols = Math.floor(c.width / 16);
     var drops = Array.from({ length: cols }, function () { return Math.random() * -40; });
-    var chars = '01<>/{}#$SJ_';
+    var chars = 'アイウエオカキクケコサシスセソタチツテト0123456789';
     var iv = setInterval(function () {
       x.fillStyle = 'rgba(0,0,0,.12)';
       x.fillRect(0, 0, c.width, c.height);
       x.font = '15px ui-monospace, monospace';
       drops.forEach(function (y, i) {
-        x.fillStyle = Math.random() > 0.92 ? '#ffffff' : '#8b949e';
+        x.fillStyle = Math.random() > 0.92 ? '#ccffcc' : '#00ff41';
         x.fillText(chars[Math.floor(Math.random() * chars.length)], i * 16, y * 16);
         drops[i] = y * 16 > c.height && Math.random() > 0.976 ? 0 : y + 1;
       });
@@ -553,8 +573,8 @@
     { label: 'Email — Gmail', hint: 'sajjadjalise@gmail.com', run: function () { location.href = 'mailto:sajjadjalise@gmail.com'; } },
     { label: 'Terminal', hint: 'back to top', run: function () { window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); } },
     { hidden: true, label: '> neofetch', hint: 'who is this machine?', run: function () { runCmd('neofetch'); } },
-    { hidden: true, label: '> ls projects', hint: 'list my projects in the terminal', run: function () { runCmd('ls projects'); } },
-    { hidden: true, label: '> ls blog', hint: 'list blog posts in the terminal', run: function () { runCmd('ls blog'); } },
+    { label: '> ls projects', hint: 'list my projects in the terminal', run: function () { runCmd('ls projects'); } },
+    { label: '> ls blog', hint: 'list blog posts in the terminal', run: function () { runCmd('ls blog'); } },
     { hidden: true, label: '> tree', hint: 'the whole workspace, as a tree', run: function () { runCmd('tree'); } },
     { hidden: true, label: '> fortune', hint: 'a small fortune', run: function () { runCmd('fortune'); } },
     { hidden: true, label: '> coffee', hint: 'brew one', run: function () { runCmd('coffee'); } },
@@ -562,6 +582,10 @@
     { hidden: true, label: '> theme powershell', hint: 'blue terminal', run: function () { runCmd('theme powershell'); } },
     { hidden: true, label: '> theme cmd', hint: 'black terminal', run: function () { runCmd('theme cmd'); } },
     { hidden: true, label: '> sudo hire sajjad', hint: 'permission required', run: function () { runCmd('sudo hire sajjad'); } },
+    { hidden: true, label: '> read', hint: 'a random book from the shelf', run: function () { runCmd('read'); } },
+    { hidden: true, label: '> quote', hint: 'a line from this site', run: function () { runCmd('quote'); } },
+    { hidden: true, label: '> git status', hint: 'working tree: books everywhere', run: function () { runCmd('git status'); } },
+    { hidden: true, label: '> 42', hint: 'the answer', run: function () { runCmd('42'); } },
     { hidden: true, label: '> cat currently.md', hint: 'what I am doing now', run: function () { runCmd('cat currently.md'); } }
   ];
   var filtered = items.filter(function(i){return !i.hidden;}), activeIdx = 0;
