@@ -590,7 +590,7 @@
     if (ready(wimg)) {
       var scale = 3.4, ww = wimg.width * scale, wh = wimg.height * scale;
       var bobX2 = Math.sin(bobT) * 7, bobY2 = Math.abs(Math.cos(bobT)) * 6;
-      ctx.drawImage(wimg, W / 2 - ww / 2 + bobX2, VIEW - wh + 14 + bobY2, ww, wh);
+      ctx.drawImage(wimg, W / 2 - ww / 2 + bobX2, VIEW - wh + 64 + bobY2, ww, wh);
       return;
     }
     var bobX = Math.sin(bobT) * 7, bobY = Math.abs(Math.cos(bobT)) * 6;
