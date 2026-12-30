@@ -520,3 +520,13 @@ body{overflow-x:clip}
 .doom-scores{margin-top:1rem;font-family:var(--mono)}.doom-scores h3{margin:0 0 .5rem}.doom-scores ol{margin:0 0 .8rem;padding-left:1.4rem}.doom-scores form{display:flex;gap:.5rem;flex-wrap:wrap}.doom-scores input{background:#000;border:1px solid #30363d;color:#fff;padding:.45rem .6rem;font:inherit}.doom-scores button{background:#fff;color:#000;border:0;padding:.45rem .8rem;font:inherit;cursor:pointer}
 
 .doom-screen{height:min(65vh,560px);min-height:320px}#doomDos{width:100%;height:100%}
+
+/* game overlays: fit one screen, never scroll */
+.doom-overlay{padding:.5rem;overflow:hidden}
+.doom-card{max-height:100dvh;overflow:hidden;display:flex;flex-direction:column;padding:clamp(.7rem,2vw,1.2rem)}
+.doom-screen{flex:0 1 auto;min-height:0}
+.doom-screen canvas{max-height:52dvh;object-fit:contain;margin:0 auto;width:auto;max-width:100%}
+#pacCanvas{max-height:58dvh}
+.doom-scores{flex:0 0 auto}
+.doom-status{margin:.4rem 0}
+@media (max-height:760px){.doom-status{display:none}.doom-screen canvas{max-height:48dvh}}
