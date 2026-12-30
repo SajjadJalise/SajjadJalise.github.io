@@ -368,6 +368,54 @@
       body: d.body
     };
   }
+
+  /* Offline translation in the editor: NLLB-200 (Meta, distilled 600M,
+     quantized) via Transformers.js. First publish downloads the model
+     (~900 MB) into the browser cache; after that it runs fully offline.
+     The Persian result is saved as bodyFa inside posts.json, so visitors
+     never download anything. */
+  var translatorPromise = null;
+  function getTranslator() {
+    if (!translatorPromise) {
+      translatorPromise = import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2')
+        .then(function (tf) {
+          return tf.pipeline('translation', 'Xenova/nllb-200-distilled-600M', {
+            dtype: 'q8',
+            progress_callback: function (p) {
+              if (p && p.status === 'progress' && p.file) {
+                setStatus('downloading offline translator… ' + Math.round(p.progress || 0) + '% (' + p.file + ')');
+              }
+            }
+          });
+        });
+    }
+    return translatorPromise;
+  }
+  function translateOffline(body) {
+    return getTranslator().then(function (translator) {
+      var lines = body.split('\n');
+      var out = [];
+      var chain = Promise.resolve();
+      lines.forEach(function (line, idx) {
+        chain = chain.then(function () {
+          var t = line.trim();
+          if (!t || t.indexOf('![') === 0 || t === 'S.J' || !/[A-Za-z]{3}/.test(t)) {
+            out[idx] = line; return;
+          }
+          var prefix = '';
+          var m = line.match(/^(#{1,3}\s+|>\s+|[-*]\s+)/);
+          var text = line;
+          if (m) { prefix = m[1]; text = line.slice(prefix.length); }
+          text = text.replace(/\*\*/g, '').replace(/\*/g, '');
+          setStatus('translating to Persian offline… line ' + (idx + 1) + '/' + lines.length);
+          return translator(text, { src_lang: 'eng_Latn', tgt_lang: 'pes_Arab' })
+            .then(function (res) { out[idx] = prefix + res[0].translation_text; });
+        });
+      });
+      return chain.then(function () { return out.join('\n'); });
+    });
+  }
+
   function b64encodeUtf8(s) {
     var bytes = new TextEncoder().encode(s), bin = '';
     bytes.forEach(function (b) { bin += String.fromCharCode(b); });
@@ -609,7 +657,9 @@
     };
     var api = 'https://api.github.com/repos/' + REPO + '/contents/' + POSTS_PATH;
     setStatus(attachments.length ? 'uploading ' + attachments.length + ' attachment(s), then publishing…' : 'publishing…');
-    var chain = Promise.resolve();
+    var chain = translateOffline(post.body)
+      .then(function (fa) { post.bodyFa = fa; setStatus('Persian translation ready — publishing…'); })
+      .catch(function () { setStatus('offline translation failed — publishing English only.'); });
     attachments.forEach(function (att) {
       chain = chain.then(function () { return uploadAttachment(att, headers); });
     });
