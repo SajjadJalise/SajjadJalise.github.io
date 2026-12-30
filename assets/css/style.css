@@ -530,3 +530,10 @@ body{overflow-x:clip}
 .doom-scores{flex:0 0 auto}
 .doom-status{margin:.4rem 0}
 @media (max-height:760px){.doom-status{display:none}.doom-screen canvas{max-height:48dvh}}
+
+.translate-btn{font-family:var(--mono);font-size:.82rem;letter-spacing:.04em;background:#0d1117;border:1px dashed #484f58;color:#c9d1d9;padding:.45rem .9rem;margin:.7rem 0 0;cursor:pointer;border-radius:2px}
+.translate-btn:hover{background:#e6edf3;color:#000;border-style:solid}
+.translate-btn:disabled{opacity:.55;cursor:wait}
+.post-body[dir=rtl]{font-family:Tahoma,sans-serif;line-height:2}
+body.game-open{overflow:hidden!important}
+.doom-overlay{touch-action:none;overscroll-behavior:none}
