@@ -38,4 +38,4 @@ I am building two futures at the same time: graphic designer and art director on
 
 So: salam, welcome, and stay tuned. The terminal is open, the demons are reachable, and the next post is already loading.
 
-— Sajjad
+— S.J
