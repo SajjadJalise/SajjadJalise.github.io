@@ -516,3 +516,5 @@ body{overflow-x:clip}
 .show-more:hover{color:#fff;border-color:#8b949e}
 
 .logo{gap:.08rem}.logo-path{margin-left:.6rem}
+
+.doom-scores{margin-top:1rem;font-family:var(--mono)}.doom-scores h3{margin:0 0 .5rem}.doom-scores ol{margin:0 0 .8rem;padding-left:1.4rem}.doom-scores form{display:flex;gap:.5rem;flex-wrap:wrap}.doom-scores input{background:#000;border:1px solid #30363d;color:#fff;padding:.45rem .6rem;font:inherit}.doom-scores button{background:#fff;color:#000;border:0;padding:.45rem .8rem;font:inherit;cursor:pointer}
