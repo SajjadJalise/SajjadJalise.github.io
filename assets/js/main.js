@@ -582,12 +582,32 @@
   /* Site views counter, terminal style */
   var viewsEl = document.getElementById('viewsCount');
   if (viewsEl) {
-    fetch('https://komarev.com/ghpvc/?username=SajjadJalise-site&label=views&color=333333&style=flat')
-      .then(function (r) { return r.text(); })
-      .then(function (svg) {
-        var nums = svg.match(/>(\d[\d,]*)</g) || [];
-        var last = nums.length ? nums[nums.length - 1].replace(/[<>,]/g, '') : '';
-        viewsEl.textContent = last || '0';
+    fetch('https://abacus.jasoncameron.dev/hit/sajjadjalise.github.io/views')
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var n = (d && d.value) || 0;
+        viewsEl.textContent = '0x' + n.toString(16).toUpperCase().padStart(4, '0');
       })
-      .catch(function () { viewsEl.textContent = '—'; });
+      .catch(function () { viewsEl.textContent = '0x0000'; });
   }
+
+
+  /* Drawer: show 3 works, click to reveal next 10, repeat */
+  (function () {
+    var items = Array.prototype.slice.call(document.querySelectorAll('.projects .project'));
+    if (items.length <= 3) return;
+    var shown = 3;
+    items.forEach(function (el, i) { if (i >= shown) el.classList.add('drawer-hidden'); });
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'show-more';
+    function label() { btn.textContent = 'show more ↓ (' + (items.length - shown) + ' more)'; }
+    label();
+    btn.addEventListener('click', function () {
+      shown = Math.min(items.length, shown + 10);
+      items.forEach(function (el, i) {
+        if (i < shown) { el.classList.remove('drawer-hidden'); el.classList.add('in'); }
+      });
+      if (shown >= items.length) btn.remove(); else label();
+    });
+    document.querySelector('.projects').appendChild(btn);
+  })();

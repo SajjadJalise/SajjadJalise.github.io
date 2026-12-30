@@ -71,12 +71,27 @@
     listEl.innerHTML = posts.map(function (p, i) {
       var date = (p.date || '').slice(0, 10);
       var tags = (p.tags || []).map(function (t) { return '#' + esc(t); }).join(' ');
-      return '<details class="post"' + (i === 0 ? ' open' : '') + '>' +
+      return '<details class="post' + (i >= 3 ? ' drawer-hidden' : '') + '"' + (i === 0 ? ' open' : '') + '>' +
         '<summary><span class="post-date">' + esc(date) + '</span>' +
         '<span class="post-title">' + esc(p.title) + '</span>' +
         '<span class="post-tags">' + tags + '</span></summary>' +
         '<div class="post-body">' + md(p.body || '') + '</div></details>';
     }).join('');
+    if (posts.length > 3) {
+      var shownPosts = 3;
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'show-more';
+      var labelBtn = function () { btn.textContent = 'show more ↓ (' + (posts.length - shownPosts) + ' more)'; };
+      labelBtn();
+      btn.addEventListener('click', function () {
+        shownPosts = Math.min(posts.length, shownPosts + 10);
+        listEl.querySelectorAll('.post').forEach(function (el, i) {
+          if (i < shownPosts) el.classList.remove('drawer-hidden');
+        });
+        if (shownPosts >= posts.length) btn.remove(); else labelBtn();
+      });
+      listEl.appendChild(btn);
+    }
   }
   function loadPosts() {
     fetch(POSTS_PATH, { cache: 'no-store' })
