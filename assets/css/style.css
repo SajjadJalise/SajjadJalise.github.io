@@ -508,4 +508,4 @@ body{overflow-x:clip}
 .index-nav a{width:auto;white-space:nowrap;overflow:hidden;text-overflow:clip}
 @media (max-width:560px){.index-nav{gap:.65rem .4rem;font-size:.82rem}.index-nav a span{margin-right:.3rem}.index-nav a:hover{transform:none}}
 
-.views-badge{float:right;margin-left:1rem;opacity:.85}.views-badge img{height:20px;vertical-align:middle}
+.views-badge{float:right;margin-left:1rem;color:#8b949e;font-size:.82rem;letter-spacing:.04em}.views-badge #viewsCount{color:#e6edf3}
