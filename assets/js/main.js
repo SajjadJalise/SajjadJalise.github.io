@@ -246,14 +246,14 @@
   function openDoom() {
     lastFocus = document.activeElement;
     overlay.hidden = false;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden'; document.body.classList.add('game-open');
     if (window.SajjadDoom) window.SajjadDoom.start();
     document.getElementById('doomClose').focus();
   }
   function closeDoom() {
     if (window.SajjadDoom) window.SajjadDoom.stop();
     overlay.hidden = true;
-    document.body.style.overflow = '';
+    if (!document.querySelector('.doom-overlay:not([hidden])')) { document.body.style.overflow = ''; document.body.classList.remove('game-open'); }
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   document.getElementById('doomClose').addEventListener('click', closeDoom);
@@ -553,21 +553,34 @@
 })();
 
 
-  /* Site views counter, terminal style */
+  /* Site views counter, terminal style — several counters, first that answers */
   var viewsEl = document.getElementById('viewsCount');
   if (viewsEl) {
     function showViews(n) { viewsEl.textContent = '0x' + n.toString(16).toUpperCase().padStart(4, '0'); }
-    fetch('https://sajjad-views.sajjadjalise.workers.dev/', { cache: 'no-store' })
-      .then(function (r) { return r.json(); })
-      .then(function (d) { showViews((d && d.value) || 0); })
-      .catch(function () {
-        fetch('https://countapi.mileshilliard.com/api/v1/hit/sajjadjalise-views', { cache: 'no-store' })
-          .then(function (r) { return r.json(); })
-          .then(function (d) { showViews((d && d.value) || 0); })
-          .catch(function () { viewsEl.textContent = '0x0000'; });
-      });
+    var counters = [
+      function () {
+        return fetch('https://countapi.mileshilliard.com/api/v1/hit/sajjadjalise-views', { cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+          .then(function (d) { return d.value; });
+      },
+      function () {
+        return fetch('https://abacus.jasoncameron.dev/hit/sajjadjalise.github.io/views', { cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+          .then(function (d) { return d.value; });
+      },
+      function () {
+        return fetch('https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fsajjadjalise.github.io&label=views', { cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+          .then(function (t) { var m = t.match(/VIEWS:\s*(\d+)/i); if (!m) throw 0; return +m[1]; });
+      }
+    ];
+    (function tryNext(i) {
+      if (i >= counters.length) { viewsEl.textContent = '0x0000'; return; }
+      counters[i]()
+        .then(function (n) { if (typeof n === 'number' && n > 0) showViews(n); else tryNext(i + 1); })
+        .catch(function () { tryNext(i + 1); });
+    })(0);
   }
-
 
   /* Drawer: show 3 works, click to reveal next 10, repeat */
   (function () {
@@ -595,14 +608,14 @@
   function openPac() {
     if (!pacOverlay) return;
     pacOverlay.hidden = false;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden'; document.body.classList.add('game-open');
     if (window.SajjadPac) window.SajjadPac.start();
     loadPacTop();
   }
   function closePac() {
     if (!pacOverlay) return;
     pacOverlay.hidden = true;
-    document.body.style.overflow = '';
+    if (!document.querySelector('.doom-overlay:not([hidden])')) { document.body.style.overflow = ''; document.body.classList.remove('game-open'); }
     if (window.SajjadPac) window.SajjadPac.stop();
   }
   var pacClose = document.getElementById('pacClose');
@@ -658,14 +671,14 @@
   function openMario() {
     if (!marioOverlay) return;
     marioOverlay.hidden = false;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden'; document.body.classList.add('game-open');
     if (window.SajjadMario) window.SajjadMario.start();
     loadMarioTop();
   }
   function closeMario() {
     if (!marioOverlay) return;
     marioOverlay.hidden = true;
-    document.body.style.overflow = '';
+    if (!document.querySelector('.doom-overlay:not([hidden])')) { document.body.style.overflow = ''; document.body.classList.remove('game-open'); }
     if (window.SajjadMario) window.SajjadMario.stop();
   }
   var marioClose = document.getElementById('marioClose');

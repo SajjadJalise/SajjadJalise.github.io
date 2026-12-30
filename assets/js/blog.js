@@ -6,6 +6,7 @@
    commits the post to assets/data/posts.json through the GitHub API
    with Sajjad's own token, kept only in this browser if he asks. */
 (function () {
+  var BLOG_SRC = (document.currentScript && document.currentScript.src) || location.href;
   var listEl = document.getElementById('blogList');
   var overlay = document.getElementById('blogOverlay');
   if (!overlay) return;
@@ -74,7 +75,8 @@
       });
   }
   function translatePost(btn) {
-    var postEl = btn.closest('.post'); var body = postEl ? postEl.querySelector('.post-body') : null;
+    var postEl = btn.closest('.post');
+    var body = postEl ? postEl.querySelector('.post-body') : null;
     if (!body) return;
     if (body.dataset.translated) {
       body.innerHTML = body.dataset.original;
@@ -369,6 +371,46 @@
     };
   }
 
+
+  /* Offline translation in the editor: Firefox Bergamot en->fa model
+     (~16 MB compressed, downloaded once into the browser cache, then
+     fully offline). Persian result saved as bodyFa in posts.json. */
+  var bergamotPromise = null;
+  function getBergamot() {
+    if (!bergamotPromise) {
+      bergamotPromise = import(new URL('../bergamot/translator.js', BLOG_SRC).href)
+        .then(function (mod) {
+          return new mod.LatencyOptimisedTranslator({ downloadTimeout: 0 });
+        });
+    }
+    return bergamotPromise;
+  }
+  function translateOffline(body) {
+    setStatus('loading offline translator (first time ~16 MB)…');
+    return getBergamot().then(function (translator) {
+      var lines = body.split('\n');
+      var out = [];
+      var chain = Promise.resolve();
+      lines.forEach(function (line, idx) {
+        chain = chain.then(function () {
+          var t = line.trim();
+          if (!t || t.indexOf('![') === 0 || t === 'S.J' || !/[A-Za-z]{3}/.test(t)) {
+            out[idx] = line; return;
+          }
+          var prefix = '';
+          var m = line.match(/^(#{1,3}\s+|>\s+|[-*]\s+)/);
+          var text = line;
+          if (m) { prefix = m[1]; text = line.slice(prefix.length); }
+          text = text.replace(/\*\*/g, '').replace(/\*/g, '');
+          setStatus('translating to Persian offline… ' + (idx + 1) + '/' + lines.length);
+          return translator.translate({ from: 'en', to: 'fa', text: text, html: false })
+            .then(function (res) { out[idx] = prefix + res.target.text; });
+        });
+      });
+      return chain.then(function () { return out.join('\n'); });
+    });
+  }
+
   function b64encodeUtf8(s) {
     var bytes = new TextEncoder().encode(s), bin = '';
     bytes.forEach(function (b) { bin += String.fromCharCode(b); });
@@ -610,7 +652,9 @@
     };
     var api = 'https://api.github.com/repos/' + REPO + '/contents/' + POSTS_PATH;
     setStatus(attachments.length ? 'uploading ' + attachments.length + ' attachment(s), then publishing…' : 'publishing…');
-    var chain = Promise.resolve();
+    var chain = translateOffline(post.body)
+      .then(function (fa) { post.bodyFa = fa; setStatus('Persian translation ready — publishing…'); })
+      .catch(function () { setStatus('offline translation failed — publishing English only.'); });
     attachments.forEach(function (att) {
       chain = chain.then(function () { return uploadAttachment(att, headers); });
     });
